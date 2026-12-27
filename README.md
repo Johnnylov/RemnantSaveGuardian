@@ -4,6 +4,12 @@
 
 打开游戏存档，搜一件想要的装备，查看本局能走哪条路、到达后要做什么。工具保留存档备份和恢复功能。寻路页只读取存档，不会移动角色或重置世界。
 
+## 2.0.4 预览版 · 游戏地图联动
+
+[下载地图联动预览版](https://github.com/Johnnylov/RemnantSaveGuardian/releases/tag/2.0.4-preview.1) · [安装、使用和卸载说明](MapLink/README.md)
+
+在“找装备 · 看路线”点“在游戏地图追踪”，回到游戏打开大地图。游戏端需安装随包附带的可选插件。金标指向下一扇门或已加载的地面物品，蓝线显示游戏算出的路段。需要跳跃、穿墙或解谜时，路线可能提前结束。稳定版 2.0.3 仍可单独使用。
+
 ## 第一次用
 
 1. 在发布页下载 `RemnantSaveGuardian-CN-2.0.3-win-x64.zip`，把整个文件夹解压到可写目录。请保留同级的 `wwwroot` 和 `zh-Hans` 文件夹。
@@ -41,9 +47,10 @@
 
 ```powershell
 dotnet run -c Release --project tools/GuideChecks
+lua tools/MapLinkChecks.lua
 dotnet publish RemnantSaveGuardian/RemnantSaveGuardian.csproj -c Release -r win-x64 --self-contained true -p:DebugType=None -o publish
 ```
 
-如需用本机数据检查，可在第一条命令末尾加 `-- "存档副本文件夹"`。无需上传存档。检查覆盖资源键、占位符、图鉴、图片渲染、单向路线、断路回退和窗口大小计算。
+如需用本机数据检查，可在第一条命令末尾加 `-- "存档副本文件夹"`。无需上传存档。第二条命令使用 Lua 5.4 检查联动协议、世界匹配、标记投影和图层边界。游戏端脚本在 `MapLink/RSGMapLink/Scripts`。
 
 代码沿用 [GPL-3.0](LICENSE)。感谢 Razzmatazzz、crackedmind、AuriCrystal、原项目译者及所有贡献者。

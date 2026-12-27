@@ -16,6 +16,17 @@
         </div>
         <span class="trail-muted">@(Searching ? "已跨分类搜索 · " : "")@results.Count 条结果</span>
     </div>
+    @if (Link is { Status.Length: > 0 })
+    {
+        <div class="map-link" role="status">
+            @if (Link.Active)
+            {
+                <strong>正在追踪 · @Link.Title</strong>
+            }
+            <span>@Link.Status</span>
+            <button class="trail-action" @onclick="CancelTracking">@(Link.Active ? "取消追踪" : "知道了")</button>
+        </div>
+    }
     @if (NoCharacter)
     {
         <div class="trail-notice">当前未读到角色，仍可查阅图鉴。请在设置中选择包含 profile.sav 和 save_0.sav 等文件的存档文件夹。</div>
@@ -65,10 +76,19 @@
                         <div class="trail-eyebrow">@(Adventure ? "冒险" : "战役") · @(hit.CatalogOnly ? "图鉴资料" : hit.Zone == null ? "事件线索" : "本局地图")</div>
                         <h2>@hit.Title</h2>
                     </div>
-                    @if (hit.Item is { } item)
-                    {
-                        <button class="trail-action" title="在浏览器中查看获取条件" @onclick="() => OpenWiki.InvokeAsync(item)">查看百科 ↗</button>
-                    }
+                    <div class="trail-links">
+                        @if (Link != null && !NoCharacter && MapLink.Supported(hit))
+                        {
+                            <button class="track-on-map" title="需要游戏端地图联动插件。切回游戏打开大地图查看。"
+                                    disabled="@(Link.Id == hit.Id)" @onclick="() => Track.InvokeAsync(hit)">
+                                @(Link.Id == hit.Id ? "追踪中" : Link.Active ? "改为追踪此处" : "在游戏地图追踪")
+                            </button>
+                        }
+                        @if (hit.Item is { } item)
+                        {
+                            <button class="trail-action" title="在浏览器中查看获取条件" @onclick="() => OpenWiki.InvokeAsync(item)">查看百科 ↗</button>
+                        }
+                    </div>
                 </div>
                 @if (hit.Item is { } target)
                 {
@@ -227,6 +247,9 @@
     [Parameter] public bool Adventure { get; set; }
     [Parameter] public bool HasAdventure { get; set; }
     [Parameter] public bool NoCharacter { get; set; }
+    [Parameter] public MapLink? Link { get; set; }
+    [Parameter] public EventCallback<GuideIndex.Hit> Track { get; set; }
+    [Parameter] public EventCallback CancelTracking { get; set; }
     [Parameter] public EventCallback<bool> ChangeMode { get; set; }
     [Parameter] public EventCallback ClearQuery { get; set; }
     [Parameter] public EventCallback<RemnantItem> OpenWiki { get; set; }

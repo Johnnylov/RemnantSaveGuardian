@@ -55,7 +55,7 @@ public sealed class ZoneMap
 
     /// <summary>Fewest zone changes from the checkpoint or any stone marked Used. A path is a
     /// structural hint only. Gates and quest requirements are not recorded by these edges.</summary>
-    public IReadOnlyList<Step> Route(ZoneInfo goal)
+    public IReadOnlyList<Step> Route(ZoneInfo goal, ZoneInfo? walkFrom = null)
     {
         var queue = new Queue<ZoneInfo>();
         var visited = new Dictionary<ZoneInfo, (ZoneInfo? Parent, ZoneExit? Via)>();
@@ -63,8 +63,16 @@ public sealed class ZoneMap
         {
             if (visited.TryAdd(z, (null, null))) queue.Enqueue(z);
         }
-        if (Current != null) Start(Current);
-        foreach (var zone in Zones.Where(z => z.VisitedStones.Count != 0)) Start(zone);
+        if (walkFrom != null)
+        {
+            if (!Zones.Contains(walkFrom)) return Array.Empty<Step>();
+            Start(walkFrom);
+        }
+        else
+        {
+            if (Current != null) Start(Current);
+            foreach (var zone in Zones.Where(z => z.VisitedStones.Count != 0)) Start(zone);
+        }
         while (queue.TryDequeue(out var here))
         {
             if (here == goal)

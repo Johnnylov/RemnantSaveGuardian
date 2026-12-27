@@ -1,0 +1,53 @@
+-- From the repo root: lua tools/MapLinkChecks.lua (Lua 5.4, no game required).
+package.path="MapLink/RSGMapLink/Scripts/?.lua;"..package.path
+local Route=require("RsgRoute")
+local session=string.rep("a",32)
+local packet="RSG1\t100\t"..session.."\n"..
+    "target\t2\tRing_Test\t戒指\t地宫\t战役\t起点\t开门\n"..
+    "zone\t1\t1_Zone\t-15\t起点\t1_exit\t2\t2_Zone\t地宫\t支线\t起点 → 地宫\n"..
+    "zone\t2\t2_Zone\t987\t地宫\t\t\t\t\t\t地宫\nend\n"
+local req=assert(Route.parse(packet,100))
+assert(req.session==session and req.zones[2].name=="地宫")
+assert(Route.step(req,1,"1_Zone",-15)=="door")
+assert(Route.step(req,2,"2_Zone",987)=="item")
+assert(Route.step(req,2,"2_Zone",986)=="world")
+assert(Route.step(req,2,"2_Other",987)=="world")
+assert(Route.step(req,99,"unknown",0)=="travel")
+req.zones[1].nextKey="incorrect"
+assert(Route.step(req,1,"1_Zone",-15)=="travel")
+assert(not Route.parse(packet,116) and not Route.parse(packet,94))
+assert(not Route.parse(packet:sub(1,-3),100) and not Route.parse("",100))
+assert(not Route.parse(packet:gsub("Ring_Test","../fake"),100))
+assert(not Route.parse(packet:gsub("RSG1","RSG2"),100))
+assert(not Route.parse(packet:gsub("2_Zone\t987","2_Zone\t?"),100))
+assert(Route.short("隐藏地穴",3)=="隐藏地…" and Route.short("墓居者戒指",5)=="墓居者戒指")
+assert(Route.labelWidth("目标 2m")>100)
+local zero={X=0,Y=0,Z=0}
+local scale={X=.01,Y=.01,Z=.01}
+local function eq(a,b) assert(math.abs(a-b)<.001,("%f != %f"):format(a,b)) end
+for _,size in ipairs({{1280,720},{1920,1080},{2560,1440},{3440,1440},{3840,2160}}) do
+    local w,h=table.unpack(size)
+    local function camera(pitch,yaw,roll,fov)
+        return Route.projector(zero,scale,zero,{Pitch=pitch,Yaw=yaw,Roll=roll},fov,w,h)
+    end
+    local xy=camera(0,0,0,90)
+    local x,y=xy({X=200,Y=100,Z=0})
+    eq(x,.75*w); eq(y,.5*h)
+    assert(not xy({X=-1,Y=0,Z=0}))
+    x,y=camera(0,90,0,90)({X=50,Y=200,Z=0})
+    eq(x,w*.375); eq(y,h/2)
+    x,y=camera(-45,90,0,65)({X=0,Y=300,Z=-300})
+    eq(x,w/2); eq(y,h/2)
+    x,y=camera(0,0,90,90)({X=200,Y=100,Z=0})
+    eq(x,w/2); eq(y,h/2-w/4)
+    assert(camera(0,0,0,65)({X=200,Y=100,Z=0})>w*.75)
+    local a,b,c,d=Route.clip(-1,500,w+5,500,w,h)
+    eq(a,0); eq(c,w); eq(b,500); eq(d,500)
+    assert(not Route.clip(-1,3,-5,8,w,h))
+    local right,mid=Route.edge(2*w,h*.5,w,h)
+    eq(right,.96*w); eq(mid,.5*h)
+    local lx,ly=Route.labelPosition(w*.5,h*.5,200,w,h,{{x=w*.5,y=h*.5},{x=w*.85,y=h*.5}},
+        {x=.75*w,y=100,h=100})
+    assert(lx<w*.5 and ly>0)
+end
+print("MapLink protocol, stale data, world identity, Unicode, projection, clipping, labels and edges OK.")

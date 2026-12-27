@@ -50,6 +50,7 @@ namespace RemnantSaveGuardian.Saves
     public sealed class ZoneInfo
     {
         public int Id { get; init; }
+        public int? Seed { get; init; }
         /// <summary>Quest that generated this zone.</summary>
         public int QuestId { get; init; }
         public string? Label { get; init; }
@@ -255,6 +256,7 @@ namespace RemnantSaveGuardian.Saves
             var zone = new ZoneInfo
             {
                 Id = props.GetInt("ID") ?? -1,
+                Seed = props.GetInt("Seed"),
                 QuestId = props.GetInt("QuestID") ?? -1,
                 Label = props.GetString("Label"),
                 LabelText = props.GetText("Label"),

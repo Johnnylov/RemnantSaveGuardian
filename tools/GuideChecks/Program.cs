@@ -8,6 +8,7 @@ using Microsoft.Extensions.Logging;
 using RemnantSaveGuardian;
 using RemnantSaveGuardian.Components.Pages;
 using RemnantSaveGuardian.Saves;
+using RemnantSaveGuardian.Services;
 
 CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("zh-Hans");
 CultureInfo.CurrentCulture = CultureInfo.CurrentUICulture;
@@ -61,9 +62,9 @@ Check(!catalog.Search("not-a-real-item", "items").Any(), "Empty results");
 Check(!catalog.Search("", "missing").Any(), "No save must not produce current-roll results");
 Console.WriteLine($"Item notes: {all.Count}/{all.Count}. Search, fallback and prerequisites OK.");
 
-var a = new ZoneInfo { Id = 0, NameId = "a", Label = "Forlorn Coast" };
-var b = new ZoneInfo { Id = 1, NameId = "b", Label = "The Lament" };
-var c = new ZoneInfo { Id = 2, NameId = "c", Label = "Derelict Lighthouse" };
+var a = new ZoneInfo { Id = 0, NameId = "a", Seed = 11, Label = "Forlorn Coast" };
+var b = new ZoneInfo { Id = 1, NameId = "b", Seed = -12, Label = "The Lament" };
+var c = new ZoneInfo { Id = 2, NameId = "c", Seed = 13, Label = "Derelict Lighthouse" };
 var d = new ZoneInfo { Id = 3, NameId = "d", Label = "The Red Throne" };
 a.Exits.Add(new("b", true, true, false));
 a.Exits.Add(new("missing", true, false, false));
@@ -77,6 +78,21 @@ Check(map.Find("Lament") == b && map.Find("The Red Throne") == d, "Label normali
 Check(new ZoneMap([a, b, c], 2).Route(a).Count == 0, "Must not invent reverse edges");
 b.VisitedStones.Add("The Lament");
 Check(map.Route(c).First().Zone == b, "Closer visited stone");
+Check(map.Route(c, a).First().Zone == a && map.Route(c, a).Count == 3, "Live steps must not start from another stone");
+Check(map.Route(a, c).Count == 0 && map.Route(c, new ZoneInfo { Id = 1 }).Count == 0, "Must reject wrong world or direction");
+var pin = new GuideIndex.Hit("Z:2", "灯塔\t测试\n换行", "", "", null, c, null, false);
+Check(!MapLink.Supported(all[0]) && !MapLink.Supported(pin with { Zone = d }), "Reject catalog and unknown seed");
+var packet = MapLink.Describe(map, pin, false);
+Check(packet.Contains("灯塔 测试 换行") && packet.Contains("\tToSideD2\t2\tc\t") && packet.EndsWith("end\n"), "Native tracking data");
+var temp = Directory.CreateTempSubdirectory("RsgMapChecks");
+try
+{
+    var test = new MapLink(temp.FullName);
+    test.Start(catalog, all.First(), false, 0);
+    Check(!test.Active && !temp.GetFiles().Any(), "Catalog cannot start tracking");
+    Check(!MapLink.Supported(pin with { Zone = null }), "No zone pin");
+}
+finally { temp.Delete(true); }
 Check(ZoneMap.Empty.Route(c).Count == 0, "No cross-mode route");
 Check(GuideAtlas.Sheets.Select(s => s.Id).Distinct().Count() == 21, "Sheet count");
 await using var services = new ServiceCollection().AddLogging().BuildServiceProvider();
@@ -97,6 +113,7 @@ foreach (var sheet in GuideAtlas.Sheets)
 var offline = await Render<TrailGuide>(new() { ["Index"] = catalog, ["Query"] = "脉冲步枪", ["NoCharacter"] = true });
 Check(offline.Contains("图鉴资料") && offline.Contains("终点站") && offline.Contains("沉睡的涅鲁德设施"), "Offline guidance");
 Check(!offline.Contains("tieba.baidu") && !offline.Contains("原帖"), "Unexpected external post");
+Check(!offline.Contains("在游戏地图追踪"), "No tracking on offline catalog");
 Console.WriteLine("Directed routes, landmarks, disconnected zones and 21 offline maps OK.");
 
 var cases = 0;
@@ -123,6 +140,40 @@ if (args.Length > 0)
     {
         var index = new GuideIndex(character, adventure);
         var roll = index.Map;
+        if (index.Hits.FirstOrDefault(MapLink.Supported) is { } destination)
+        {
+            var box = Directory.CreateTempSubdirectory("RsgLinkLive");
+            try
+            {
+                var tracking = new MapLink(box.FullName);
+                tracking.Start(index, destination, adventure, 0);
+                var file = Path.Combine(box.FullName, "target.tsv");
+                var rows = File.ReadAllLines(file);
+                Check(tracking.Active && rows[^1] == "end" && rows[0].StartsWith("RSG1\t"), "Tracking start");
+                var session = rows[0].Split('\t')[2];
+                var ack = Path.Combine(box.FullName, "status.tsv");
+                File.WriteAllText(ack, $"RSG1\t{DateTimeOffset.UtcNow.ToUnixTimeSeconds()}\t{session}\titem_partial\n");
+                tracking.Refresh(index, adventure, 0);
+                Check(tracking.Status.Contains("蓝线"), "Plugin reply");
+                File.WriteAllText(ack, $"RSG1\t0\t{session}\titem\n");
+                tracking.Pulse();
+                Check(tracking.Status.Contains("等待"), "Ignore stale reply");
+                tracking.Refresh(index, !adventure, 0);
+                Check(!File.Exists(file) && !tracking.Active, "Mode change stops tracking");
+                tracking.Start(index, destination, adventure, 0);
+                tracking.Refresh(index, adventure, 1);
+                Check(!File.Exists(file) && !tracking.Active, "Character change stops tracking");
+                tracking.Start(index, destination, adventure, 0);
+                tracking.Refresh(catalog, adventure, 0);
+                Check(!File.Exists(file) && !tracking.Active, "Disappeared target stops tracking");
+                var visible = await Render<TrailGuide>(new() { ["Index"] = index, ["Query"] = destination.Title, ["Link"] = tracking });
+                Check(visible.Contains("在游戏地图追踪"), "Missing map tracking button");
+                var backup = await Render<TrailGuide>(new() { ["Index"] = index, ["Query"] = destination.Title });
+                Check(!backup.Contains("在游戏地图追踪"), "Backup tracking must stay off");
+                Console.WriteLine("MapLink live request, reply, mode, character and restore isolation OK.");
+            }
+            finally { box.Delete(true); }
+        }
         Check(index.Search("", "items").Count(h => h.Item!.RawName is not ("TraitBook" or "Simulacrum")) == 706, "Catalog changed by roll");
         foreach (var zone in roll.Zones)
         {

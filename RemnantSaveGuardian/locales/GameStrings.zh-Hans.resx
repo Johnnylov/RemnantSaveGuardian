@@ -4042,7 +4042,7 @@
 		<value>跳进敞开的石棺，落入地下密室后搜寻。</value>
 	</data>
 	<data name="Ring_TombDwellersRing_Notes" xml:space="preserve">
-		<value>在隐藏地穴的楼梯旁找墙缝，侧身挤进去。</value>
+		<value>穿过假墙，在楼梯旁挤过墙缝，爬梯子后跳过缺口。</value>
 	</data>
 	<data name="Amulet_NecklaceOfFlowingLife_Notes" xml:space="preserve">
 		<value>探索隐藏地穴，沿密道搜索棺室。</value>

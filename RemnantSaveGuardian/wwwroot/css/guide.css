@@ -33,6 +33,25 @@
     gap: 8px;
 }
 .trail-tools { gap: 10px 16px; }
+.trail .track-on-map, .trail .track-on-map:not(:disabled):hover {
+    background: var(--accent);
+    color: var(--mud-palette-primary-text);
+    font-weight: 600;
+}
+.trail .track-on-map:hover { filter: brightness(1.12); }
+.map-link {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 3px 12px;
+    padding: 4px 10px;
+    background: var(--tint);
+    border-left: 3px solid var(--accent);
+    border-radius: 4px;
+    font-size: .94em;
+}
+.map-link span { flex: 1 1 185px; }
+.map-link button { margin-left: auto; white-space: nowrap; }
 .trail-group { padding: 3px; border-radius: 9px; background: var(--mud-palette-action-default-hover); gap: 2px; }
 .trail-group .chosen, .trail-group button.chosen:not(:disabled):hover {
     background: var(--accent);
