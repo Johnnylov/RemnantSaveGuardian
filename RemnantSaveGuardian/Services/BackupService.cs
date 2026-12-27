@@ -78,7 +78,7 @@ namespace RemnantSaveGuardian.Services
             }
             catch (Exception ex)
             {
-                Logger.Error($"Error loading backups page: {ex}");
+                Logger.Error($"{Loc.T("Error loading backups page")}: {ex}");
             }
         }
 
@@ -282,7 +282,7 @@ namespace RemnantSaveGuardian.Services
             }
             catch (Exception ex)
             {
-                Logger.Error($"Error loading backups: {ex.Message}");
+                Logger.Error($"{Loc.T("Error loading backups")}: {ex.Message}");
                 OnUiThread(() =>
                 {
                     IsLoaded = true;
@@ -654,7 +654,7 @@ namespace RemnantSaveGuardian.Services
             }
             catch (Exception ex)
             {
-                Logger.Error($"Error importing backup: {ex.Message}");
+                Logger.Error($"{Loc.T("Error importing backup")}: {ex.Message}");
             }
             NotifyChanged();
         }

@@ -25,6 +25,9 @@ namespace RemnantSaveGuardian
 
         public string? GetLocation(ProcessMode mode) => mode == ProcessMode.Campaign ? CampaignLocation : AdventureLocation;
 
+        public ZoneMap CampaignMap { get; internal set; } = ZoneMap.Empty;
+        public ZoneMap AdventureMap { get; internal set; } = ZoneMap.Empty;
+
         public int Progression
         {
             get
@@ -83,7 +86,7 @@ namespace RemnantSaveGuardian
                 catch (Exception ex)
                 {
                     // Unrecognized layout (e.g. a newer game version): fall back to scanning the save as text.
-                    Logger.Warn($"Could not read profile as structured data ({ex.Message}); using text search instead.");
+                    Logger.Warn($"{Loc.T("Profile fallback")}: {ex.Message}");
                 }
                 charData = profile != null
                     ? GetCharactersFromProfile(remnantSave, profile)
@@ -245,7 +248,7 @@ namespace RemnantSaveGuardian
             }
             catch (Exception ex)
             {
-                Logger.Error($"Error loading world Data in CharacterData.LoadWorldData: {ex.Message} {ex.StackTrace}");
+                Logger.Error($"{Loc.T("Error loading world Data in CharacterData.LoadWorldData")}: {ex.Message} {ex.StackTrace}");
             }
         }
 

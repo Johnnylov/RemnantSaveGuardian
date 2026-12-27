@@ -1,0 +1,56 @@
+@* One local image per visible viewer. Native select also works in narrow windows. *@
+<section class="atlas @(Inline ? "atlas-inline" : "atlas-page")" aria-label="离线攻略图册">
+    <div class="atlas-bar">
+        <strong>@(Inline ? "对照地图" : "攻略图册")</strong>
+        <select aria-label="选择地图或收集图" value="@active" @onchange="Choose">
+            @foreach (var group in GuideAtlas.Sheets.GroupBy(s => s.World))
+            {
+                <optgroup label="@group.Key">
+                    @foreach (var sheet in group)
+                    {
+                        <option value="@sheet.Id">@sheet.World · @sheet.Name</option>
+                    }
+                </optgroup>
+            }
+        </select>
+        <div class="atlas-step">
+            <button type="button" aria-label="上一张图" title="上一张图" @onclick="() => Turn(-1)">‹</button>
+            <span>@(Page + 1) / @GuideAtlas.Sheets.Length</span>
+            <button type="button" aria-label="下一张图" title="下一张图" @onclick="() => Turn(1)">›</button>
+        </div>
+    </div>
+    <button class="atlas-picture" type="button" data-atlas-open data-caption="@Sheet.Caption" data-credit="@Sheet.Credit"
+            aria-label="放大查看 @Sheet.World · @Sheet.Name">
+        <img @key="Sheet.Id" src="@Sheet.Path" alt="@Sheet.World · @Sheet.Name" draggable="false" />
+        <span>放大查看</span>
+    </button>
+    <div class="atlas-explainer">
+        <p>@Sheet.Caption</p>
+        <small>@Sheet.Credit · @(Sheet.Id <= 13 ? "图中随机副本仅为示例，以本局路线为准。" : "位置示意，星号为可能出现的地点。")</small>
+    </div>
+</section>
+
+@code {
+    [Parameter] public bool Inline { get; set; }
+    [Parameter] public int Start { get; set; } = 1;
+    private int active = 1, previous;
+    private int Page => Array.FindIndex(GuideAtlas.Sheets, sheet => sheet.Id == active);
+    private GuideAtlas.Sheet Sheet => GuideAtlas.Sheets[Page];
+
+    protected override void OnParametersSet()
+    {
+        if (previous == Start) return;
+        previous = Start;
+        active = GuideAtlas.Sheets.Any(s => s.Id == Start) ? Start : 1;
+    }
+    private void Turn(int offset)
+    {
+        var pages = GuideAtlas.Sheets;
+        active = pages[(Page + offset + pages.Length) % pages.Length].Id;
+    }
+    private void Choose(ChangeEventArgs args)
+    {
+        if (int.TryParse(args.Value?.ToString(), out var id) && GuideAtlas.Sheets.Any(s => s.Id == id))
+            active = id;
+    }
+}

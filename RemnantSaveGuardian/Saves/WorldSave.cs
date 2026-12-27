@@ -43,6 +43,9 @@ namespace RemnantSaveGuardian.Saves
         public override string ToString() => $"{Id}: {ClassPath}";
     }
 
+    /// <summary>A directed transition as recorded in a generated zone, not proof that a door is unlocked.</summary>
+    public sealed record ZoneExit(string Destination, bool MainPath, bool Used, bool SideDungeon, string Door = "");
+
     /// <summary>A generated zone (an area of the map with its own name).</summary>
     public sealed class ZoneInfo
     {
@@ -55,6 +58,8 @@ namespace RemnantSaveGuardian.Saves
         public string? NameId { get; init; }
         /// <summary>Tileset and tile info assets used to build the zone.</summary>
         public List<string> TilePaths { get; } = new();
+        public List<ZoneExit> Exits { get; } = new();
+        public List<string> VisitedStones { get; } = new();
         public List<string> DynamicResources { get; } = new();
         public override string ToString() => $"{Id}: {Label}";
     }
@@ -255,6 +260,27 @@ namespace RemnantSaveGuardian.Saves
                 LabelText = props.GetText("Label"),
                 NameId = props.GetString("NameID"),
             };
+            foreach (var entry in props.GetArray<StructValue>("ZoneLinks"))
+            {
+                if (entry.Value is not PropertyBag link || link.GetValue<bool>("IsDisabled"))
+                    continue;
+                var used = link.GetValue<bool>("Used");
+                switch (link.GetString("Type"))
+                {
+                    case "EZoneLinkType::Waypoint" when used:
+                        if (link.GetString("Label") is { Length: > 0 } stone && stone != "None")
+                            zone.VisitedStones.Add(stone);
+                        break;
+                    case "EZoneLinkType::Link":
+                        if (link.GetString("DestinationZone") is { Length: > 0 } target && target != "None")
+                        {
+                            var linkNames = link.GetString("NameID") + " " + link.GetString("DestinationLink");
+                            zone.Exits.Add(new ZoneExit(target, link.GetValue<bool>("IsMainPath"),
+                                used, linkNames.Contains("SideD", System.StringComparison.OrdinalIgnoreCase), link.GetString("NameID") ?? ""));
+                        }
+                        break;
+                }
+            }
             // Tile assets are the loaded package objects referenced by the zone (tileset + tile infos).
             zone.TilePaths.AddRange(archive.Objects.Where(o => o.WasLoadedFromPackage && o.ObjectPath.StartsWith("/Game/")).Select(o => o.ObjectPath));
             zone.DynamicResources.AddRange(props.GetArray<StructValue>("DynamicResources").Select(s => s.Value).OfType<string>());

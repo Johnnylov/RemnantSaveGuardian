@@ -86,7 +86,7 @@ namespace RemnantSaveGuardian
             }
             if (Settings.Default.Language != "")
             {
-                culture = cultures.First(e => e.Name == Settings.Default.Language);
+                culture = cultures.FirstOrDefault(e => e.Name == Settings.Default.Language) ?? culture;
             }
 
             Thread.CurrentThread.CurrentCulture = culture;
@@ -126,7 +126,7 @@ namespace RemnantSaveGuardian
         /// </summary>
         private void OnDispatcherUnhandledException(object sender, DispatcherUnhandledExceptionEventArgs e)
         {
-            Logger.Error($"Unhandled error: {e.Exception}");
+            Logger.Error($"{Loc.T("Unhandled error")}: {e.Exception}");
             e.Handled = true;
         }
     }

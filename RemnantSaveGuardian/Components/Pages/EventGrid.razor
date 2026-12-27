@@ -58,6 +58,15 @@
     [Parameter]
     public EventCallback<(MouseEventArgs Args, RemnantItem Item)> OnItemContextMenu { get; set; }
 
+    [Parameter]
+    public EventCallback<RemnantItem> OnNavigate { get; set; }
+
+    private async Task SelectItem(RemnantItem item)
+    {
+        await SelectedItemChanged.InvokeAsync(item);
+        if (Loc.IsSimplifiedChinese) await OnNavigate.InvokeAsync(item);
+    }
+
     private RenderFragment ItemList(List<RemnantItem> items, bool highlight) => __builder =>
     {
         <ul class="rsg-item-list">
@@ -65,7 +74,7 @@
             {
                 var hasNotes = !string.IsNullOrEmpty(item.ItemNotes);
                 var css = $"rsg-item {(highlight ? "rsg-missing-highlight" : "")} {(hasNotes ? "rsg-has-notes" : "")} {(ReferenceEquals(item, SelectedItem) ? "rsg-selected" : "")}";
-                <li class="@css" @onclick="@(() => SelectedItemChanged.InvokeAsync(item))"
+                <li class="@css" @onclick="@(() => SelectItem(item))"
                     @oncontextmenu="@(async e => { await SelectedItemChanged.InvokeAsync(item); await OnItemContextMenu.InvokeAsync((e, item)); })">
                     @if (hasNotes)
                     {

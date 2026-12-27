@@ -96,7 +96,7 @@ namespace RemnantSaveGuardian
         /// </summary>
         public string ItemNotes
         {
-            get => _notes.Length > 0 && Loc.GameTHas($"{RawName}_Notes") ? Loc.GameT($"{RawName}_Notes") : _notes;
+            get => (_notes.Length > 0 || Loc.IsSimplifiedChinese) && Loc.GameTHas($"{RawName}_Notes") ? Loc.GameT($"{RawName}_Notes") : _notes;
             set => _notes = value ?? "";
         }
         public bool Coop { get; set;  }

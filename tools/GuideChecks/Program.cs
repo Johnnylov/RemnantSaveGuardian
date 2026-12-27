@@ -1,0 +1,151 @@
+using System.Globalization;
+using System.Text.RegularExpressions;
+using System.Xml.Linq;
+using Microsoft.AspNetCore.Components;
+using Microsoft.AspNetCore.Components.Web;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
+using RemnantSaveGuardian;
+using RemnantSaveGuardian.Components.Pages;
+using RemnantSaveGuardian.Saves;
+
+CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("zh-Hans");
+CultureInfo.CurrentCulture = CultureInfo.CurrentUICulture;
+static void Check(bool ok, string message)
+{
+    if (!ok) throw new InvalidOperationException(message);
+}
+
+var root = new DirectoryInfo(AppContext.BaseDirectory);
+while (root != null && !File.Exists(Path.Combine(root.FullName, "RemnantSaveGuardian.sln")))
+    root = root.Parent;
+if (root == null) throw new InvalidOperationException("Run from the source build.");
+var app = Path.Combine(root.FullName, "RemnantSaveGuardian");
+foreach (var group in new[] { "Strings", "GameStrings" })
+{
+    Dictionary<string, string> Read(string language) =>
+        XDocument.Load(Path.Combine(app, "locales", group + language + ".resx")).Root!.Elements("data")
+            .ToDictionary(e => e.Attribute("name")!.Value, e => e.Element("value")!.Value);
+    var english = Read("");
+    var chinese = Read(".zh-Hans");
+    foreach (var (key, value) in english)
+    {
+        Check(chinese.TryGetValue(key, out var text) && !string.IsNullOrWhiteSpace(text), "Missing: " + key);
+        if (group == "Strings")
+        {
+            static string Args(string text) => string.Join("|", Regex.Matches(text, @"\{[^{}]+\}").Select(m => m.Value).Order());
+            Check(Args(value) == Args(text!), "Placeholder mismatch: " + key);
+        }
+    }
+    Console.WriteLine($"{group}: {english.Count}/{english.Count}");
+}
+
+var catalog = new GuideIndex(null, false);
+var all = catalog.Search("", "items").ToList();
+Check(all.Count == 706, $"Expected 706 items, got {all.Count}");
+foreach (var hit in all)
+{
+    var item = hit.Item!;
+    Check(hit.CatalogOnly && !hit.Title.Contains('_') && hit.Title.Length > 0, "Unresolved name: " + hit.Title);
+    Check(Regex.IsMatch(item.ItemNotes, @"[\u4e00-\u9fff]") && !item.ItemNotes.Contains('{'), "Missing note: " + item.RawName);
+    Check(!item.Type.Contains('_'), "Missing type: " + item.RawName);
+    Check(GuideIndex.WikiTitle(item.RawName) != item.RawName, "Wiki title: " + item.RawName);
+    Check(new Uri(GuideIndex.WikiUrl(item.RawName)).Host == "remnant2.wiki.gg", "Wiki host");
+}
+Check(catalog.Search("Black Cat Band", "").First().Title == "黑猫指环", "English search");
+Check(catalog.Search("黑猫指环", "").First().Item!.ItemNotes.Contains("15"), "Unlock condition");
+Check(catalog.Search("encrypted ring", "").First().Title == "加密指环", "Wiki alias");
+Check(catalog.Requirements("Weapon_PulseRifle").Count(x => !x.Found) == 2, "Required areas");
+Check(!catalog.Search("not-a-real-item", "items").Any(), "Empty results");
+Check(!catalog.Search("", "missing").Any(), "No save must not produce current-roll results");
+Console.WriteLine($"Item notes: {all.Count}/{all.Count}. Search, fallback and prerequisites OK.");
+
+var a = new ZoneInfo { Id = 0, NameId = "a", Label = "Forlorn Coast" };
+var b = new ZoneInfo { Id = 1, NameId = "b", Label = "The Lament" };
+var c = new ZoneInfo { Id = 2, NameId = "c", Label = "Derelict Lighthouse" };
+var d = new ZoneInfo { Id = 3, NameId = "d", Label = "The Red Throne" };
+a.Exits.Add(new("b", true, true, false));
+a.Exits.Add(new("missing", true, false, false));
+b.Exits.Add(new("a", false, false, false));
+b.Exits.Add(new("c", false, false, true, "ToSideD2"));
+var map = new ZoneMap([a, b, c, d], 0);
+Check(map.Route(c).Select(s => s.Zone.Id).SequenceEqual(new[] {0, 1, 2}), "Cycle or direction");
+Check(map.Route(c)[2].Via!.SideDungeon && map.Route(c)[1].Via!.MainPath, "Entrance kinds");
+Check(map.Route(d).Count == 0 && map.Route(a).Count == 1, "Unreachable / already there");
+Check(map.Find("Lament") == b && map.Find("The Red Throne") == d, "Label normalization");
+Check(new ZoneMap([a, b, c], 2).Route(a).Count == 0, "Must not invent reverse edges");
+b.VisitedStones.Add("The Lament");
+Check(map.Route(c).First().Zone == b, "Closer visited stone");
+Check(ZoneMap.Empty.Route(c).Count == 0, "No cross-mode route");
+Check(GuideAtlas.Sheets.Select(s => s.Id).Distinct().Count() == 21, "Sheet count");
+await using var services = new ServiceCollection().AddLogging().BuildServiceProvider();
+await using var renderer = new HtmlRenderer(services, services.GetRequiredService<ILoggerFactory>());
+Task<string> Render<T>(Dictionary<string, object?> args) where T : IComponent =>
+    renderer.Dispatcher.InvokeAsync(async () =>
+    {
+        var view = await renderer.RenderComponentAsync<T>(ParameterView.FromDictionary(args));
+        return System.Net.WebUtility.HtmlDecode(view.ToHtmlString());
+    });
+foreach (var sheet in GuideAtlas.Sheets)
+{
+    var path = Path.Combine(app, "wwwroot", sheet.Path);
+    Check(File.Exists(path) && new FileInfo(path).Length > 40000, "Missing sheet: " + path);
+    var html = await Render<MapAtlas>(new() { ["Start"] = sheet.Id });
+    Check(html.Contains($"src=\"{sheet.Path}\"") && html.Contains(sheet.Caption) && !html.Contains("https://"), "Offline viewer: " + sheet.Name);
+}
+var offline = await Render<TrailGuide>(new() { ["Index"] = catalog, ["Query"] = "脉冲步枪", ["NoCharacter"] = true });
+Check(offline.Contains("图鉴资料") && offline.Contains("终点站") && offline.Contains("沉睡的涅鲁德设施"), "Offline guidance");
+Check(!offline.Contains("tieba.baidu") && !offline.Contains("原帖"), "Unexpected external post");
+Console.WriteLine("Directed routes, landmarks, disconnected zones and 21 offline maps OK.");
+
+var cases = 0;
+foreach (var (w, h) in new[] { (800, 600), (1024, 768), (1280, 720), (1366, 768), (1920, 1080), (2560, 1440), (3840, 2160) })
+foreach (double dpi in new[] { 1, 1.25, 1.5, 1.75, 2 })
+foreach (var stored in new[] { (0, 0), (640, 400), (3000, 1800) })
+{
+    double width = w / dpi, height = (h - 48) / dpi;
+    var size = WindowSizing.Fit(width, height, stored.Item1, stored.Item2);
+    Check(size.Width <= width && size.Height <= height && size.Width > 0 && size.Height > 0, "Outside work area");
+    cases++;
+}
+Check(WindowSizing.Fit(1600, 960, 920, 575) == (920, 575), "Should retain saved size");
+Console.WriteLine($"Window sizing: {cases} cases OK.");
+
+// Only use an optional local COPY; never publish player data or identifiers.
+if (args.Length > 0)
+{
+    var save = new RemnantSave(Path.GetFullPath(args[0]));
+    save.UpdateCharacters();
+    Check(save.Characters.Count > 0, "No character in supplied sample");
+    foreach (var character in save.Characters)
+    foreach (var adventure in new[] { false, true })
+    {
+        var index = new GuideIndex(character, adventure);
+        var roll = index.Map;
+        Check(index.Search("", "items").Count(h => h.Item!.RawName is not ("TraitBook" or "Simulacrum")) == 706, "Catalog changed by roll");
+        foreach (var zone in roll.Zones)
+        {
+            var path = roll.Route(zone);
+            if (path.Count > 0) Check(path.Last().Zone == zone, "Route endpoint mismatch");
+        }
+        foreach (var hit in index.Hits)
+        {
+            if (GuideAtlas.Suggest(index, hit) is int id)
+                Check(GuideAtlas.Sheets.Any(s => s.Id == id), "Bad preview ID");
+            if (hit.Zone == null) continue;
+            if (hit.Item?.RawName == "Weapon_Sparkfire")
+            {
+                Check(GuideIndex.ZoneName(hit.Zone) == "秘密灯塔", "Wrong lighthouse");
+                var guideHtml = await Render<TrailGuide>(new() { ["Index"] = index, ["Query"] = "星火霰弹枪" });
+                Check(guideHtml.Contains("秘密灯塔") && guideHtml.Contains("翻转钥匙"), "Lamp instructions");
+                if (roll.Find("ForlornCoast") != null)
+                    Check(guideHtml.Contains("img/atlas/03.png"), "Coast map not embedded");
+                Console.WriteLine("Lamp route: " + string.Join(" > ", roll.Route(hit.Zone).Select(s => GuideIndex.ZoneName(s.Zone))));
+                Console.WriteLine("Entrance: " + index.EntranceTip(hit.Zone));
+            }
+        }
+        Console.WriteLine($"{(adventure ? "Adventure" : "Campaign")}: {roll.Zones.Count} zones, " +
+            $"{roll.Zones.Sum(z => roll.Neighbors(z).Count())} exits, {roll.Zones.Sum(z => z.VisitedStones.Count)} stones, " +
+            $"{index.Hits.Count(h => !h.CatalogOnly)} indexed entries.");
+    }
+}

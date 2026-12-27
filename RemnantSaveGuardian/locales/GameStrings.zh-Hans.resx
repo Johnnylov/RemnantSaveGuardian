@@ -130,7 +130,7 @@
 		<value>沃尔特的笔记 (3)</value>
 	</data>
 	<data name="Abberation" xml:space="preserve">
-    <value>畸变</value>
+    <value>畸变怪</value>
   </data>
 	<data name="Abomination" xml:space="preserve">
     <value>丑恶</value>
@@ -142,7 +142,7 @@
     <value>深渊裂隙</value>
   </data>
 	<data name="AdventureMode" xml:space="preserve">
-    <value>冒险模式</value>
+    <value>冒险</value>
   </data>
 	<data name="Alchemist" xml:space="preserve">
     <value>炼金术师</value>
@@ -172,7 +172,7 @@
     <value>腐蚀磨石</value>
   </data>
 	<data name="Amulet_AbrasiveWhetstone_Notes" xml:space="preserve">
-    <value>{Cass35_Notes}</value>
+    <value>回 13 号实验区找卡莎，花费 1,000 废料购买。她的库存会轮换，没看到就稍后再来。</value>
   </data>
 	<data name="Amulet_AnkhOfPower" xml:space="preserve">
     <value>圣十字辉光</value>
@@ -181,13 +181,13 @@
     <value>破损怀表</value>
   </data>
 	<data name="Amulet_BrokenPocketWatch_Notes" xml:space="preserve">
-    <value>{Cass35_Notes}</value>
+    <value>回 13 号实验区找卡莎，花费 1,000 废料购买。她的库存会轮换，没看到就稍后再来。</value>
   </data>
 	<data name="Amulet_ButchersFetish" xml:space="preserve">
     <value>屠夫灵偶</value>
   </data>
 	<data name="Amulet_ButchersFetish_Notes" xml:space="preserve">
-    <value>完成战役</value>
+    <value>通关老兵或更高难度的战役，再找雷吉购买。</value>
   </data>
 	<data name="Amulet_ChainsOfAmplification" xml:space="preserve">
     <value>增效锁链</value>
@@ -202,7 +202,7 @@
     <value>勇者神符</value>
   </data>
 	<data name="Amulet_DaredevilsCharm_Notes" xml:space="preserve">
-    <value>在硬核模式下完成战役</value>
+    <value>用硬核角色击败根蔓地球最终首领，再找雷吉购买。</value>
   </data>
 	<data name="Amulet_DeathsEmbrace" xml:space="preserve">
     <value>死亡之拥</value>
@@ -211,7 +211,7 @@
     <value>腐朽边际</value>
   </data>
 	<data name="Amulet_DecayedMargin_Notes" xml:space="preserve">
-    <value>{Cass35_Notes}</value>
+    <value>回 13 号实验区找卡莎，花费 1,000 废料购买。她的库存会轮换，没看到就稍后再来。</value>
   </data>
 	<data name="Amulet_DetonationTrigger" xml:space="preserve">
     <value>引爆触发器</value>
@@ -226,7 +226,7 @@
     <value>人形吊坠</value>
   </data>
 	<data name="Amulet_EffigyPendant_Notes" xml:space="preserve">
-    <value>在木盒子里面，任务物品打开木盒子互动</value>
+    <value>在乌鸦聚集的街道尽头找到木盒，在背包里检查并打开。</value>
   </data>
 	<data name="Amulet_EffluviumEnhancer" xml:space="preserve">
     <value>扩臭器</value>
@@ -256,7 +256,7 @@
     <value>枪手神符</value>
   </data>
 	<data name="Amulet_GunslingersCharm_Notes" xml:space="preserve">
-    <value>完成与泥牙全部聊天奖励</value>
+    <value>在战役中交付第二块碎片，回 13 号实验区听完泥牙的所有故事。</value>
   </data>
 	<data name="Amulet_HallowedEgg" xml:space="preserve">
     <value>圣蛋</value>
@@ -277,7 +277,7 @@
     <value>小丑的铃铛</value>
   </data>
 	<data name="Amulet_JestersBell_Notes" xml:space="preserve">
-    <value>在小丑表演时鼓掌</value>
+    <value>在喜乐宫观看小丑表演时，对他使用鼓掌表情。表演结束前就要做。</value>
   </data>
 	<data name="Amulet_KineticShieldExchanger" xml:space="preserve">
     <value>动能护盾交换器</value>
@@ -295,7 +295,7 @@
     <value>莱托的项链</value>
   </data>
 	<data name="Amulet_LetosAmulet_Notes" xml:space="preserve">
-    <value>超重状态下飞扑100次后在老雷那里购买</value>
+    <value>穿上超重装备，做出 100 次重重扑倒的闪避，再找雷吉购买。</value>
   </data>
 	<data name="Amulet_MatriarchsInsignia" xml:space="preserve">
     <value>主母的徽记</value>
@@ -304,7 +304,7 @@
     <value>领航员吊坠</value>
   </data>
 	<data name="Amulet_NavigatorsPendant_Notes" xml:space="preserve">
-    <value>佩戴生锈的领航员吊坠被达拉裟吃掉</value>
+    <value>戴上生锈的领航员吊坠，接受达拉裟的提议让它吞下你。</value>
   </data>
 	<data name="Amulet_NeckboneNecklace" xml:space="preserve">
     <value>颈骨项链</value>
@@ -319,37 +319,37 @@
     <value>噩梦螺旋</value>
   </data>
 	<data name="Amulet_NightmareSpiral_Notes" xml:space="preserve">
-    <value>打败所有的Boss一次后在老雷那里购买</value>
+    <value>击败本体要求的全部首领后，找雷吉购买。注意不同剧情和可选首领。</value>
   </data>
 	<data name="Amulet_NightweaversGrudge" xml:space="preserve">
     <value>织夜者的仇怨</value>
   </data>
 	<data name="Amulet_NightweaversGrudge_Notes" xml:space="preserve">
-    <value>织夜者的网 - 科尔凯特的剃刀</value>
+    <value>同一战役需要耶莎的挽歌和洛斯曼的织夜者。将科尔凯特的剃刀交给蛛网，不要先变成钥匙。</value>
   </data>
 	<data name="Amulet_NimuesRibbon" xml:space="preserve">
     <value>尼姆埃缎带</value>
   </data>
 	<data name="Amulet_NimuesRibbon_Notes" xml:space="preserve">
-    <value>把银缎带和金缎带给尼姆埃</value>
+    <value>集齐金缎带和银缎带，交给尼姆埃合成。</value>
   </data>
 	<data name="Amulet_OneEyedJokerIdol" xml:space="preserve">
     <value>独眼小丑像</value>
   </data>
 	<data name="Amulet_OneEyedJokerIdol_Notes" xml:space="preserve">
-    <value>小丑卡牌门 - 面具</value>
+    <value>在邪恶宫殿小丑洗牌时盯住小丑牌，进入对应的门。</value>
   </data>
 	<data name="Amulet_OneTrueKingSigil" xml:space="preserve">
     <value>独一真皇魔符</value>
   </data>
 	<data name="Amulet_OneTrueKingSigil_Notes" xml:space="preserve">
-    <value>把翡凌魔符和翡麟魔符给尼姆埃</value>
+    <value>集齐翡凌魔符和翡麟魔符，找尼姆埃合成。通常要分别完成两次不同分支。</value>
   </data>
 	<data name="Amulet_OnyxPendulum" xml:space="preserve">
     <value>玛瑙钟摆</value>
   </data>
 	<data name="Amulet_OnyxPendulum_Notes" xml:space="preserve">
-    <value>在噩梦难度下完成战役后在老雷那里购买</value>
+    <value>通关噩梦或更高难度的战役，再找雷吉购买。</value>
   </data>
 	<data name="Amulet_RangeFinder" xml:space="preserve">
     <value>远程探头</value>
@@ -373,7 +373,7 @@
     <value>刹邸绽放水晶</value>
   </data>
 	<data name="Amulet_ShadeBloomCrystal_Notes" xml:space="preserve">
-    <value>在喜乐宫里小丑坐的骨堆上</value>
+    <value>在邪恶宫殿完成小丑的纸牌游戏，检查身后打开的区域。</value>
   </data>
 	<data name="Amulet_ShockDevice" xml:space="preserve">
     <value>电击设备</value>
@@ -400,7 +400,7 @@
     <value>扭曲神像</value>
   </data>
 	<data name="Amulet_TwistedIdol_Notes" xml:space="preserve">
-    <value>{Cass35_Notes}</value>
+    <value>回 13 号实验区找卡莎，花费 1,000 废料购买。她的库存会轮换，没看到就稍后再来。</value>
   </data>
 	<data name="Amulet_VengeanceIdol" xml:space="preserve">
     <value>复仇神像</value>
@@ -409,7 +409,7 @@
     <value>虚空神像</value>
   </data>
 	<data name="Amulet_VoidIdol_Notes" xml:space="preserve">
-    <value>在泽厄尔复制品处用闪耀精华回声制作</value>
+    <value>击败达拉裟，保留闪耀精华回响，带去泽厄尔复制品处制作。不要先交给保管人。</value>
   </data>
 	<data name="Amulet_WeightlessWeight" xml:space="preserve">
     <value>无重之重</value>
@@ -487,7 +487,7 @@
     <value>莱托 2 型护甲</value>
   </data>
 	<data name="Armor_Body_Leto2_Notes" xml:space="preserve">
-    <value>{Armor_Head_Leto2_Notes}</value>
+    <value>从迷宫变化传送门附近绕到后方，进入隐藏传送门，沿石块攀爬，用生物群落传送门钥匙开门，抵达 13 号实验区货船密室。</value>
   </data>
 	<data name="Armor_Body_Medic" xml:space="preserve">
     <value>战地医务兵大衣</value>
@@ -568,7 +568,7 @@
     <value>莱托 2 型手套</value>
   </data>
 	<data name="Armor_Gloves_Leto2_Notes" xml:space="preserve">
-    <value>{Armor_Head_Leto2_Notes}</value>
+    <value>从迷宫变化传送门附近绕到后方，进入隐藏传送门，沿石块攀爬，用生物群落传送门钥匙开门，抵达 13 号实验区货船密室。</value>
   </data>
 	<data name="Armor_Gloves_Medic" xml:space="preserve">
     <value>战地医务兵手套</value>
@@ -646,13 +646,13 @@
     <value>莱托 2 型头盔</value>
   </data>
 	<data name="Armor_Head_Leto2_Notes" xml:space="preserve">
-    <value>货船传送门</value>
+    <value>从迷宫变化传送门附近绕到后方，进入隐藏传送门，沿石块攀爬，用生物群落传送门钥匙开门，抵达 13 号实验区货船密室。</value>
   </data>
 	<data name="Armor_Head_LodestoneCrown" xml:space="preserve">
     <value>磁石王冠</value>
   </data>
 	<data name="Armor_Head_LodestoneCrown_Notes" xml:space="preserve">
-    <value>在科尔凯特上锁房间头顶的船上</value>
+    <value>在挽歌沿隐形桥过深坑，进入墓室，穿过幻墙登上悬船。</value>
   </data>
 	<data name="Armor_Head_Medic" xml:space="preserve">
     <value>战地医务兵面具</value>
@@ -670,7 +670,7 @@
     <value>红王子的王冠</value>
   </data>
 	<data name="Armor_Head_RedPrince_Notes" xml:space="preserve">
-    <value>用近战武器刺客匕首给红王子最后一击</value>
+    <value>用刺客匕首对红王子打出致命一击。注意别让其他伤害抢先击杀。</value>
   </data>
 	<data name="Armor_Head_RedWidow" xml:space="preserve">
     <value>红寡妇头饰</value>
@@ -748,7 +748,7 @@
     <value>莱托 2 型护腿</value>
   </data>
 	<data name="Armor_Legs_Leto2_Notes" xml:space="preserve">
-    <value>{Armor_Head_Leto2_Notes}</value>
+    <value>从迷宫变化传送门附近绕到后方，进入隐藏传送门，沿石块攀爬，用生物群落传送门钥匙开门，抵达 13 号实验区货船密室。</value>
   </data>
 	<data name="Armor_Legs_Medic" xml:space="preserve">
     <value>战地医务兵裤子</value>
@@ -1024,7 +1024,7 @@
     <value>火红墓地</value>
   </data>
 	<data name="Flautist" xml:space="preserve">
-    <value>根蔓中枢</value>
+    <value>吹笛人</value>
   </data>
 	<data name="Foesaken Quarter" xml:space="preserve">
     <value>废弃区</value>
@@ -1075,7 +1075,7 @@
     <value>隐藏的迷宫</value>
   </data>
 	<data name="Home" xml:space="preserve">
-    <value>家</value>
+    <value>基地</value>
   </data>
 	<data name="Hunter" xml:space="preserve">
     <value>猎人</value>
@@ -1123,7 +1123,7 @@
     <value>挑战者</value>
   </data>
 	<data name="Item_HiddenContainer_Material_Engram_Challenger_Notes" xml:space="preserve">
-    <value>从老雷那里购买旧金属工具</value>
+    <value>向雷吉购买旧金属工具，交给华莱士制作职业心痕。</value>
   </data>
 	<data name="Item_HiddenContainer_Material_Engram_Engineer" xml:space="preserve">
     <value>工程师</value>
@@ -1132,19 +1132,19 @@
     <value>枪手</value>
   </data>
 	<data name="Item_HiddenContainer_Material_Engram_Gunslinger_Notes" xml:space="preserve">
-    <value>{Amulet_GunslingersCharm_Notes}</value>
+    <value>在战役中把第二块碎片交给迷宫守卫，回 13 号实验区听完泥牙的故事，拿铁制弹巢找华莱士。</value>
   </data>
 	<data name="Item_HiddenContainer_Material_Engram_Handler" xml:space="preserve">
     <value>驯兽师</value>
   </data>
 	<data name="Item_HiddenContainer_Material_Engram_Handler_Notes" xml:space="preserve">
-    <value>从泥牙那里购买古老哨子</value>
+    <value>向泥牙购买旧口哨，交给华莱士制作职业心痕。</value>
   </data>
 	<data name="Item_HiddenContainer_Material_Engram_Hunter" xml:space="preserve">
     <value>猎人</value>
   </data>
 	<data name="Item_HiddenContainer_Material_Engram_Hunter_Notes" xml:space="preserve">
-    <value>从布拉巴斯那里购买锈蚀奖章</value>
+    <value>向布拉巴斯购买生锈的奖章，交给华莱士制作职业心痕。</value>
   </data>
 	<data name="Item_HiddenContainer_Material_Engram_Invader" xml:space="preserve">
     <value>入侵者</value>
@@ -1153,7 +1153,7 @@
     <value>医务兵</value>
   </data>
 	<data name="Item_HiddenContainer_Material_Engram_Medic_Notes" xml:space="preserve">
-    <value>从诺拉那里购买医务兵饰针</value>
+    <value>在 13 号实验区向医生购买医生徽章，交给华莱士制作心痕。</value>
   </data>
 	<data name="Item_HiddenContainer_Material_Engram_Summoner" xml:space="preserve">
     <value>召唤师</value>
@@ -1270,7 +1270,7 @@
     <value>不幸</value>
   </data>
 	<data name="MetaGem_Misfortune_Notes" xml:space="preserve">
-    <value>小丑卡牌门 - 双角恶魔</value>
+    <value>在邪恶宫殿小丑洗牌时跟住恶魔牌，进门击败畸变怪。</value>
   </data>
 	<data name="MetaGem_Momentum" xml:space="preserve">
     <value>动量</value>
@@ -1324,7 +1324,7 @@
     <value>武器之王</value>
   </data>
 	<data name="Miniboss" xml:space="preserve">
-    <value>小Boss</value>
+    <value>区域首领</value>
   </data>
 	<data name="Mods" xml:space="preserve">
     <value>改装配件</value>
@@ -1354,7 +1354,7 @@
     <value>使魔</value>
   </data>
 	<data name="Mod_Familiar_Notes" xml:space="preserve">
-    <value>对熟睡中的女猎人使用捕梦者</value>
+    <value>用捕梦者攻击熟睡的女猎人，在她的梦中击败她，带材料找麦凯布。</value>
   </data>
 	<data name="Mod_Fargazer" xml:space="preserve">
     <value>千里眼</value>
@@ -1375,7 +1375,7 @@
     <value>喷溢</value>
   </data>
 	<data name="Mod_Overflow_Notes" xml:space="preserve">
-    <value>乘坐泽厄尔复制品右边的电梯，然后沿着桥右侧的小路走，你会看到制作材料在机器上</value>
+    <value>在升天尖塔下层人工智能核心右边找升级电路，带回麦凯布处制作。</value>
   </data>
 	<data name="Mod_PrismaticDriver" xml:space="preserve">
     <value>棱镜驱动器</value>
@@ -1474,7 +1474,7 @@
     <value>地图迷雾</value>
   </data>
 	<data name="OverworldPOI" xml:space="preserve">
-    <value>地图兴趣点</value>
+    <value>大地图地标</value>
   </data>
 	<data name="Overworld_Zone2" xml:space="preserve">
     <value>地图区域2</value>
@@ -1495,7 +1495,7 @@
     <value>幽影荒原</value>
   </data>
 	<data name="Point of Interest" xml:space="preserve">
-    <value>兴趣点</value>
+    <value>地标</value>
   </data>
 	<data name="ProvingGrounds" xml:space="preserve">
     <value>鹤立鸡群</value>
@@ -1561,19 +1561,19 @@
     <value>转变之心</value>
   </data>
 	<data name="Relic_Consumable_DivertingHeart_Notes" xml:space="preserve">
-    <value>打败30个世界Boss后在卡沙那里购买</value>
+    <value>累计击败 30 个世界首领后，去找卡莎购买。</value>
   </data>
 	<data name="Relic_Consumable_EnlargedHeart" xml:space="preserve">
     <value>膨大心脏</value>
   </data>
 	<data name="Relic_Consumable_EnlargedHeart_Notes" xml:space="preserve">
-    <value>到达根蔓地球后在卡沙那里购买</value>
+    <value>累计击败 5 个世界首领后，去 13 号实验区找卡莎购买。</value>
   </data>
 	<data name="Relic_Consumable_LifelessHeart" xml:space="preserve">
     <value>萎靡之心</value>
   </data>
 	<data name="Relic_Consumable_LifelessHeart_Notes" xml:space="preserve">
-    <value>吃死亡之果3次</value>
+    <value>戴上劫掠者标记靠近禁林的狼鹿雕像，进暗道拿死亡之果，连续吃三次。</value>
   </data>
 	<data name="Relic_Consumable_PulsingHeart" xml:space="preserve">
     <value>跳动之心</value>
@@ -1591,7 +1591,7 @@
     <value>成熟之心</value>
   </data>
 	<data name="Relic_Consumable_RipenedHeart_Notes" xml:space="preserve">
-    <value>塞恩树完全长大，结出神圣塞恩果3次后，再次成熟获得</value>
+    <value>把华丽锁箱中的塞恩种子种在 13 号实验区，等果实完全成熟再摘，重复至第四轮。</value>
   </data>
 	<data name="Relic_Consumable_RunedHeart" xml:space="preserve">
     <value>符文之心</value>
@@ -1606,25 +1606,25 @@
     <value>汲取之心</value>
   </data>
 	<data name="Relic_Consumable_SiphonHeart_Notes" xml:space="preserve">
-    <value>把闪耀精华回声给保管人</value>
+    <value>击败达拉裟后，把闪耀精华回响交给升天尖塔的保管人。会消耗材料。</value>
   </data>
 	<data name="Relic_Consumable_TormentedHeart" xml:space="preserve">
     <value>折磨之心</value>
   </data>
 	<data name="Relic_Consumable_TormentedHeart_Notes" xml:space="preserve">
-    <value>织夜者的网 - Override Pin (涅鲁德)</value>
+    <value>同一战役需要涅鲁德的超载钥匙和洛斯曼的织夜者。把钥匙交给蛛网，不要先用于首领战。</value>
   </data>
 	<data name="Relic_Consumable_TranquilHeart" xml:space="preserve">
     <value>平稳之心</value>
   </data>
 	<data name="Relic_Consumable_TranquilHeart_Notes" xml:space="preserve">
-    <value>把圣物折磨之心给尼姆埃</value>
+    <value>将折磨之心交给尼姆埃换取。会消耗原圣物。</value>
   </data>
 	<data name="Relic_Consumable_UnsulliedHeart" xml:space="preserve">
     <value>清白之心</value>
   </data>
 	<data name="Relic_Consumable_UnsulliedHeart_Notes" xml:space="preserve">
-    <value>在宫殿庭院里同时佩戴独一真皇魔符(项链)、翡凌魔符(戒指)、翡麟魔符(戒指)</value>
+    <value>戴上独一真皇魔符，回喜乐宫庭院靠近巨大的雕像。</value>
   </data>
 	<data name="Relic_Consumable_VoidHeart" xml:space="preserve">
     <value>虚空之心</value>
@@ -1645,7 +1645,7 @@
     <value>阿卡里战争指环</value>
   </data>
 	<data name="Ring_AkariWarBand_Notes" xml:space="preserve">
-    <value>{Cass65_Notes}</value>
+    <value>回 13 号实验区找卡莎，花费 500 废料购买。她的库存会轮换，没看到就稍后再来。</value>
   </data>
 	<data name="Ring_AlchemyStone" xml:space="preserve">
     <value>炼金术之石</value>
@@ -1657,7 +1657,7 @@
     <value>琥珀月光石</value>
   </data>
 	<data name="Ring_AmberMoonstone_Notes" xml:space="preserve">
-    <value>{Cass75_Notes}</value>
+    <value>回 13 号实验区找卡莎，花费 500 废料购买。她的库存会轮换，没看到就稍后再来。</value>
   </data>
 	<data name="Ring_AnastasijasInspiration" xml:space="preserve">
     <value>阿纳斯塔西娅的灵感</value>
@@ -1669,7 +1669,7 @@
     <value>刺客封印</value>
   </data>
 	<data name="Ring_AssassinsSeal_Notes" xml:space="preserve">
-    <value>击杀议会成员</value>
+    <value>进入议会法庭，解开座位机关，在独一真皇的王座后方搜寻。</value>
   </data>
 	<data name="Ring_BandBand" xml:space="preserve">
     <value>团队指环</value>
@@ -1678,7 +1678,7 @@
     <value>协调指环</value>
   </data>
 	<data name="Ring_BandOfAccord_Notes" xml:space="preserve">
-    <value>联机中与队友完成击掌后在老雷那里购买</value>
+    <value>联机和另一位玩家完成击掌表情后，找雷吉购买。</value>
   </data>
 	<data name="Ring_BerserkersCrest" xml:space="preserve">
     <value>狂战士纹章</value>
@@ -1690,7 +1690,7 @@
     <value>黑猫指环</value>
   </data>
 	<data name="Ring_BlackCatBand_Notes" xml:space="preserve">
-    <value>死亡15次后在老雷那里购买</value>
+    <value>累计死亡 15 次后，回 13 号实验区找雷吉，花费 500 废料购买。</value>
   </data>
 	<data name="Ring_BlackoutRing" xml:space="preserve">
     <value>遮光戒指</value>
@@ -1705,7 +1705,7 @@
     <value>祝福戒指</value>
   </data>
 	<data name="Ring_BlessedRing_Notes" xml:space="preserve">
-    <value>{Cass65_Notes}</value>
+    <value>回 13 号实验区找卡莎，花费 500 废料购买。她的库存会轮换，没看到就稍后再来。</value>
   </data>
 	<data name="Ring_BloodJewel" xml:space="preserve">
     <value>鲜血珠宝</value>
@@ -1723,25 +1723,25 @@
     <value>编织棘刺</value>
   </data>
 	<data name="Ring_BraidedThorns_Notes" xml:space="preserve">
-    <value>{Cass65_Notes}</value>
+    <value>回 13 号实验区找卡莎，花费 500 废料购买。她的库存会轮换，没看到就稍后再来。</value>
   </data>
 	<data name="Ring_BrightSteelRing" xml:space="preserve">
     <value>暗淡钢戒</value>
   </data>
 	<data name="Ring_BrightSteelRing_Notes" xml:space="preserve">
-    <value>完成至少15个世界故事后在老雷那里购买</value>
+    <value>累计击败 15 个世界首领后，找雷吉购买。</value>
   </data>
 	<data name="Ring_BurdenOfTheAudacious" xml:space="preserve">
     <value>冒险者之负担</value>
   </data>
 	<data name="Ring_BurdenOfTheAudacious_Notes" xml:space="preserve">
-    <value>{Cass35_Notes}</value>
+    <value>回 13 号实验区找卡莎，花费 500 废料购买。她的库存会轮换，没看到就稍后再来。</value>
   </data>
 	<data name="Ring_BurdenOfTheDestroyer" xml:space="preserve">
     <value>破坏者之负担</value>
   </data>
 	<data name="Ring_BurdenOfTheDestroyer_Notes" xml:space="preserve">
-    <value>{Cass35_Notes}</value>
+    <value>回 13 号实验区找卡莎，花费 500 废料购买。她的库存会轮换，没看到就稍后再来。</value>
   </data>
 	<data name="Ring_BurdenOfTheDivine" xml:space="preserve">
     <value>神职者之负担</value>
@@ -1753,7 +1753,7 @@
     <value>赌徒之负担</value>
   </data>
 	<data name="Ring_BurdenOfTheGambler_Notes" xml:space="preserve">
-    <value>{Cass35_Notes}</value>
+    <value>回 13 号实验区找卡莎，花费 500 废料购买。她的库存会轮换，没看到就稍后再来。</value>
   </data>
 	<data name="Ring_BurdenOfTheMariner" xml:space="preserve">
     <value>水手之负担</value>
@@ -1774,7 +1774,7 @@
     <value>编目员珠宝</value>
   </data>
 	<data name="Ring_CatalogersJewel_Notes" xml:space="preserve">
-    <value>在喜乐宫的巨型下水道入口附近</value>
+    <value>先在邪恶宫殿打开对应的门，再切换到喜乐宫进入同一房间。</value>
   </data>
 	<data name="Ring_CelerityStone" xml:space="preserve">
     <value>迅捷之石</value>
@@ -1783,7 +1783,7 @@
     <value>强制之环</value>
   </data>
 	<data name="Ring_CompulsionLoop_Notes" xml:space="preserve">
-    <value>{Cass65_Notes}</value>
+    <value>回 13 号实验区找卡莎，花费 500 废料购买。她的库存会轮换，没看到就稍后再来。</value>
   </data>
 	<data name="Ring_ConservationSeal" xml:space="preserve">
     <value>保存封印</value>
@@ -1795,13 +1795,13 @@
     <value>先王的纪念品</value>
   </data>
 	<data name="Ring_DeadKingsMemento_Notes" xml:space="preserve">
-    <value>{Cass65_Notes}</value>
+    <value>回 13 号实验区找卡莎，花费 500 废料购买。她的库存会轮换，没看到就稍后再来。</value>
   </data>
 	<data name="Ring_DeceiversBand" xml:space="preserve">
     <value>欺骗者指环</value>
   </data>
 	<data name="Ring_DeceiversBand_Notes" xml:space="preserve">
-    <value>{Cass65_Notes}</value>
+    <value>回 13 号实验区找卡莎，花费 500 废料购买。她的库存会轮换，没看到就稍后再来。</value>
   </data>
 	<data name="Ring_DeepPocketRing" xml:space="preserve">
     <value>深袋戒指</value>
@@ -1816,7 +1816,7 @@
     <value>吞噬指环</value>
   </data>
 	<data name="Ring_DevouringLoop_Notes" xml:space="preserve">
-    <value>在末日难度下完成战役后在老雷那里购买（进战役后打通前不进冒险）</value>
+    <value>通关末日难度战役后，找雷吉购买。</value>
   </data>
 	<data name="Ring_DowngradedRing" xml:space="preserve">
     <value>沙哈拉的拥抱</value>
@@ -1831,7 +1831,7 @@
     <value>德兰拾荒者戒指</value>
   </data>
 	<data name="Ring_DranScavengerSigil_Notes" xml:space="preserve">
-    <value>在硬核模式下完成洛斯曼</value>
+    <value>用硬核角色击败洛斯曼世界首领，再找雷吉购买。</value>
   </data>
 	<data name="Ring_DreadFont" xml:space="preserve">
     <value>恐惧之泉</value>
@@ -1840,7 +1840,7 @@
     <value>泽厄尔狙击手魔符</value>
   </data>
 	<data name="Ring_DrzyrSniperSigil_Notes" xml:space="preserve">
-    <value>在硬核模式下完成涅鲁德</value>
+    <value>用硬核角色击败涅鲁德世界首领，再找雷吉购买。</value>
   </data>
 	<data name="Ring_DyingEmber" xml:space="preserve">
     <value>将熄余烬</value>
@@ -1912,7 +1912,7 @@
     <value>枪手戒指</value>
   </data>
 	<data name="Ring_GunslingersRing_Notes" xml:space="preserve">
-    <value>完成与泥牙一半聊天奖励</value>
+    <value>在战役中击败迷宫哨兵并和守卫交谈，回去听完泥牙当时能讲的故事。</value>
   </data>
 	<data name="Ring_HardcoreMetalBand" xml:space="preserve">
     <value>硬核金属指环</value>
@@ -1951,7 +1951,7 @@
     <value>机械师的齿轮</value>
   </data>
 	<data name="Ring_MechanicsCog_Notes" xml:space="preserve">
-    <value>{Cass65_Notes}</value>
+    <value>回 13 号实验区找卡莎，花费 500 废料购买。她的库存会轮换，没看到就稍后再来。</value>
   </data>
 	<data name="Ring_MetalDriver" xml:space="preserve">
     <value>金属驱动</value>
@@ -1972,7 +1972,7 @@
     <value>阿哈内水晶</value>
   </data>
 	<data name="Ring_PanMageSigil_Notes" xml:space="preserve">
-    <value>在硬核模式下完成耶莎</value>
+    <value>用硬核角色完成任意一条耶莎主线，再找雷吉购买。</value>
   </data>
 	<data name="Ring_PointFocusRing" xml:space="preserve">
     <value>对焦戒指</value>
@@ -1990,7 +1990,7 @@
     <value>供应者戒指</value>
   </data>
 	<data name="Ring_ProvisionerRing_Notes" xml:space="preserve">
-    <value>在硬核模式下完成迷宫</value>
+    <value>用硬核角色击败迷宫哨兵，再找雷吉购买。</value>
   </data>
 	<data name="Ring_ReapingStone" xml:space="preserve">
     <value>收割之石</value>
@@ -2014,13 +2014,13 @@
     <value>缺陷美戒指</value>
   </data>
 	<data name="Ring_RingOfFlawedBeauty_Notes" xml:space="preserve">
-    <value>{Cass65_Notes}</value>
+    <value>回 13 号实验区找卡莎，花费 500 废料购买。她的库存会轮换，没看到就稍后再来。</value>
   </data>
 	<data name="Ring_RingOfGrace" xml:space="preserve">
     <value>优雅戒指</value>
   </data>
 	<data name="Ring_RingOfGrace_Notes" xml:space="preserve">
-    <value>把德瑞雅的脚链给瑞文</value>
+    <value>在收获者领域取回德里娅的脚链，交给世界之石旁的男子。交给蛛网会改得另一件奖励。</value>
   </data>
 	<data name="Ring_RingOfOmens" xml:space="preserve">
     <value>预兆戒指</value>
@@ -2032,7 +2032,7 @@
     <value>报应戒指</value>
   </data>
 	<data name="Ring_RingOfRetribution_Notes" xml:space="preserve">
-    <value>织夜者的网 - 德瑞雅的脚链</value>
+    <value>在收获者领域取得德里娅的脚链，交给苦痛精神病院的织夜者之网。</value>
   </data>
 	<data name="Ring_RingOfTheAdmiral" xml:space="preserve">
     <value>破损的上将戒指</value>
@@ -2047,7 +2047,7 @@
     <value>痛苦之岩</value>
   </data>
 	<data name="Ring_RockOfAnguish_Notes" xml:space="preserve">
-    <value>{Cass65_Notes}</value>
+    <value>回 13 号实验区找卡莎，花费 500 废料购买。她的库存会轮换，没看到就稍后再来。</value>
   </data>
 	<data name="Ring_Rotward" xml:space="preserve">
     <value>腐坏之区</value>
@@ -2119,7 +2119,7 @@
     <value>污秽戒指</value>
   </data>
 	<data name="Ring_TarnishedRing_Notes" xml:space="preserve">
-    <value>听睡觉哥讲完兔子的故事</value>
+    <value>去 13 号实验区低语楼上，趁睡觉的男子醒来时与他交谈。</value>
   </data>
 	<data name="Ring_TearOfKaeula" xml:space="preserve">
     <value>库埃拉之泪</value>
@@ -2203,7 +2203,7 @@
     <value>精明</value>
   </data>
 	<data name="SideD" xml:space="preserve">
-    <value>地宫</value>
+    <value>支线地宫</value>
   </data>
 	<data name="Siege" xml:space="preserve">
 		<value>围攻</value>
@@ -2224,7 +2224,7 @@
     <value>幼体</value>
   </data>
 	<data name="Story" xml:space="preserve">
-    <value>故事</value>
+    <value>主线</value>
   </data>
 	<data name="Summoner" xml:space="preserve">
     <value>召唤师</value>
@@ -2272,7 +2272,7 @@
     <value>巨型机械爪</value>
   </data>
 	<data name="TheCoreStory" xml:space="preserve">
-    <value>核心故事</value>
+    <value>追寻者的休憩 · 沙哈拉</value>
   </data>
 	<data name="TheCustodian" xml:space="preserve">
     <value>保管人</value>
@@ -2476,7 +2476,7 @@
     <value>刺客匕首</value>
   </data>
 	<data name="Weapon_AssassinsDagger_Notes" xml:space="preserve">
-    <value>把在议会厅镜子世界获得的刺客匕首给尼姆埃</value>
+    <value>从议会法庭的王座取得刺客匕首任务物品，交给尼姆埃制作武器。不要先交给议会。</value>
   </data>
 	<data name="Weapon_AssaultRifle" xml:space="preserve">
     <value>黑噬 AR-47</value>
@@ -2506,7 +2506,7 @@
     <value>新月</value>
   </data>
 	<data name="Weapon_CrescentMoon_Notes" xml:space="preserve">
-    <value>对熟睡中的尼姆埃使用捕梦者</value>
+    <value>等尼姆埃睡着，用捕梦者攻击手腕，使用梦境道具进入梦中。拾取材料后找麦凯布。</value>
   </data>
 	<data name="Weapon_Crossbow" xml:space="preserve">
     <value>弩</value>
@@ -2521,7 +2521,7 @@
     <value>捕梦者</value>
   </data>
 	<data name="Weapon_Dreamcatcher_Notes" xml:space="preserve">
-    <value>织夜者的网 - 织夜者石像</value>
+    <value>集齐三尊石雕交给地下室的医生，开门取织夜者石像，再交给苦痛精神病院的蛛网。</value>
   </data>
 	<data name="Weapon_EdgeOfTheForest" xml:space="preserve">
     <value>森之缘</value>
@@ -2551,7 +2551,7 @@
     <value>英雄长剑</value>
   </data>
 	<data name="Weapon_HerosSword_Notes" xml:space="preserve">
-    <value>完成战役</value>
+    <value>以噩梦或更高难度通关战役，再找布拉巴斯购买。</value>
   </data>
 	<data name="Weapon_HuntingPistol" xml:space="preserve">
     <value>弹无虚发</value>
@@ -2587,7 +2587,7 @@
     <value>巅峰</value>
   </data>
 	<data name="Weapon_Meridian_Notes" xml:space="preserve">
-    <value>打掉堵塞排水口的怪物，等待90分钟等到大水灌满</value>
+    <value>在下水道找木板封住的石管，打破木板疏通水流。等水位升高再沿浮台跳过去。</value>
   </data>
 	<data name="Weapon_Nebula" xml:space="preserve">
     <value>星云</value>
@@ -2626,7 +2626,7 @@
     <value>符文手枪</value>
   </data>
 	<data name="Weapon_RunePistol_Notes" xml:space="preserve">
-    <value>织夜者的网 - 贪婪勋章</value>
+    <value>同一世界需要大厅和织夜者。把贪婪勋章交给蛛网，带换来的符文找尼姆埃制作。</value>
   </data>
 	<data name="Weapon_RuptureCannon" xml:space="preserve">
     <value>破裂炮</value>
@@ -2638,7 +2638,7 @@
     <value>拯救者</value>
   </data>
 	<data name="Weapon_Savior_Notes" xml:space="preserve">
-    <value>在硬核老手难度下完成战役</value>
+    <value>用硬核角色以老兵或更高难度通关战役，再找布拉巴斯购买。</value>
   </data>
 	<data name="Weapon_ServicePistol" xml:space="preserve">
     <value>服役手枪</value>
@@ -2653,13 +2653,13 @@
     <value>MP60—R</value>
   </data>
 	<data name="Weapon_SMG_Notes" xml:space="preserve">
-    <value>货船</value>
+    <value>在 13 号实验区到福特房间，输入手电筒底部的 0415 开箱，拿钥匙去码头开货船的门。</value>
   </data>
 	<data name="Weapon_Smolder" xml:space="preserve">
     <value>阴燃</value>
   </data>
 	<data name="Weapon_Smolder_Notes" xml:space="preserve">
-    <value>完成战役</value>
+    <value>以老兵或更高难度通关战役，再找布拉巴斯购买。</value>
   </data>
 	<data name="Weapon_Sorrow" xml:space="preserve">
     <value>哀痛</value>
@@ -2668,19 +2668,19 @@
     <value>幽灵利刃</value>
   </data>
 	<data name="Weapon_SpectralBlade_Notes" xml:space="preserve">
-    <value>不插入超载钥匙</value>
+    <value>不插超载钥匙，直接启动控制台击败沙哈拉，带材料找麦凯布。</value>
   </data>
 	<data name="Weapon_Sporebloom" xml:space="preserve">
     <value>孢子喷射</value>
   </data>
 	<data name="Weapon_Sporebloom_Notes" xml:space="preserve">
-    <value>在老手难度下完成战役</value>
+    <value>以老兵或更高难度通关战役，再找布拉巴斯购买。</value>
   </data>
 	<data name="Weapon_Starkiller" xml:space="preserve">
     <value>弑星者</value>
   </data>
 	<data name="Weapon_Starkiller_Notes" xml:space="preserve">
-    <value>在末日难度下完成战役</value>
+    <value>以末日难度通关战役，再找布拉巴斯购买。</value>
   </data>
 	<data name="Weapon_StarShot" xml:space="preserve">
     <value>星辰射击</value>
@@ -2692,13 +2692,13 @@
     <value>气巨人</value>
   </data>
 	<data name="Weapon_TalRatha_Hammer_Notes" xml:space="preserve">
-    <value>被达拉裟吃掉</value>
+    <value>在遗忘监牢同意被吞下，击败另一形态的达拉裟，带材料找麦凯布。</value>
   </data>
 	<data name="Weapon_TommyGun" xml:space="preserve">
     <value>芝加哥打字机</value>
   </data>
 	<data name="Weapon_TommyGun_Notes" xml:space="preserve">
-    <value>{Armor_Head_Leto2_Notes}</value>
+    <value>从迷宫变化传送门附近绕到后方，进入隐藏传送门，沿石块攀爬，用生物群落传送门钥匙开门，抵达 13 号实验区货船密室。</value>
   </data>
 	<data name="Weapon_TwistedArbalest" xml:space="preserve">
     <value>扭曲劲弩</value>
@@ -2710,7 +2710,7 @@
     <value>世界之刃</value>
   </data>
 	<data name="Weapon_WorldsEdge_Notes" xml:space="preserve">
-    <value>在末日难度下完成战役</value>
+    <value>以末日难度通关战役，再找布拉巴斯购买。</value>
   </data>
 	<data name="Whispers" xml:space="preserve">
     <value>低语</value>
@@ -2725,7 +2725,7 @@
     <value>凋零</value>
   </data>
 	<data name="WorldBoss" xml:space="preserve">
-    <value>世界Boss</value>
+    <value>世界首领</value>
   </data>
 	<data name="World_Earth" xml:space="preserve">
     <value>地球</value>
@@ -2827,40 +2827,40 @@
     <value>重装上阵</value>
   </data>
 	<data name="MetaGem_BottomFeeder_Notes" xml:space="preserve">
-    <value>畸变怪物随机掉落</value>
+    <value>击败随机出现的游荡畸变怪，或在首领车轮战中开启稀有宝箱。掉落有随机性。</value>
   </data>
 	<data name="MetaGem_BottomHeavy_Notes" xml:space="preserve">
-    <value>畸变怪物随机掉落</value>
+    <value>击败随机出现的游荡畸变怪，或在首领车轮战中开启稀有宝箱。掉落有随机性。</value>
   </data>
 	<data name="MetaGem_Edgelord_Notes" xml:space="preserve">
-    <value>畸变怪物随机掉落</value>
+    <value>击败随机出现的游荡畸变怪，或在首领车轮战中开启稀有宝箱。掉落有随机性。</value>
   </data>
 	<data name="MetaGem_Ingenuity_Notes" xml:space="preserve">
-    <value>畸变怪物随机掉落</value>
+    <value>击败随机出现的游荡畸变怪，或在首领车轮战中开启稀有宝箱。掉落有随机性。</value>
   </data>
 	<data name="MetaGem_KillSwitch_Notes" xml:space="preserve">
-    <value>畸变怪物随机掉落</value>
+    <value>击败随机出现的游荡畸变怪，或在首领车轮战中开启稀有宝箱。掉落有随机性。</value>
   </data>
 	<data name="MetaGem_Latency_Notes" xml:space="preserve">
-    <value>畸变怪物随机掉落</value>
+    <value>击败随机出现的游荡畸变怪，或在首领车轮战中开启稀有宝箱。掉落有随机性。</value>
   </data>
 	<data name="MetaGem_Opportunist_Notes" xml:space="preserve">
-    <value>畸变怪物随机掉落</value>
+    <value>击败随机出现的游荡畸变怪，或在首领车轮战中开启稀有宝箱。掉落有随机性。</value>
   </data>
 	<data name="MetaGem_SequencedShot_Notes" xml:space="preserve">
-    <value>畸变怪物随机掉落</value>
+    <value>击败随机出现的游荡畸变怪，或在首领车轮战中开启稀有宝箱。掉落有随机性。</value>
   </data>
 	<data name="MetaGem_Shocker_Notes" xml:space="preserve">
-    <value>畸变怪物随机掉落</value>
+    <value>击败随机出现的游荡畸变怪，或在首领车轮战中开启稀有宝箱。掉落有随机性。</value>
   </data>
 	<data name="MetaGem_Stormbringer_Notes" xml:space="preserve">
-    <value>畸变怪物随机掉落</value>
+    <value>击败随机出现的游荡畸变怪，或在首领车轮战中开启稀有宝箱。掉落有随机性。</value>
   </data>
 	<data name="MetaGem_TopHeavy_Notes" xml:space="preserve">
-    <value>畸变怪物随机掉落</value>
+    <value>击败随机出现的游荡畸变怪，或在首领车轮战中开启稀有宝箱。掉落有随机性。</value>
   </data>
 	<data name="MetaGem_SpiritHealer_Notes" xml:space="preserve">
-    <value>畸变怪物随机掉落</value>
+    <value>击败随机出现的游荡畸变怪，或在首领车轮战中开启稀有宝箱。掉落有随机性。</value>
   </data>
 	<data name="Weapon_CorruptedAphelion" xml:space="preserve">
     <value>腐化远日点</value>
@@ -2902,25 +2902,25 @@
     <value>破碎之心</value>
   </data>
 	<data name="Relic_Consumable_BrokenHeart_Notes" xml:space="preserve">
-    <value>答应独一真皇杀死尼姆埃，与尼姆埃交谈并杀死她</value>
+    <value>接受真皇的任务，用他交给你的道具杀死尼姆埃。</value>
   </data>
 	<data name="Relic_Consumable_PaperHeart" xml:space="preserve">
     <value>纸之心</value>
   </data>
 	<data name="Relic_Consumable_PaperHeart_Notes" xml:space="preserve">
-    <value>互动打开错置的回忆录获得书缘勋章，打开无信者之间锁着的门</value>
+    <value>检查遗失的回忆录，取出书中勋章，用它打开无信者之间的密室。</value>
   </data>
 	<data name="Trait_DarkPact" xml:space="preserve">
     <value>黑暗契约</value>
   </data>
 	<data name="Trait_DarkPact_Notes" xml:space="preserve">
-    <value>在凄凉海岸找到并敲响三个钟</value>
+    <value>敲响凄凉海岸分散的三口钟，每次敲钟后清掉出现的敌人。</value>
   </data>
 	<data name="Weapon_Sparkfire" xml:space="preserve">
     <value>星火霰弹枪</value>
   </data>
 	<data name="Weapon_Sparkfire_Notes" xml:space="preserve">
-    <value>互动灯塔钥匙打开秘密灯塔外锁着的地下室</value>
+    <value>取得灯塔钥匙后，在背包里检查并翻转钥匙，打开秘密灯塔下方洞穴的门。与楼上戒指二选一。</value>
   </data>
 	<data name="Weapon_Monarch" xml:space="preserve">
     <value>君王</value>
@@ -2935,13 +2935,13 @@
     <value>痛苦</value>
   </data>
 	<data name="Weapon_Anguish_Notes" xml:space="preserve">
-    <value>使用德兰人的梦中找到的神秘容器制作</value>
+    <value>完成德兰人的梦，使用最后获得的梦境道具，取回材料交给麦凯布。寻找各地德兰人期间不能死亡。</value>
   </data>
 	<data name="Weapon_Wrathbringer" xml:space="preserve">
     <value>狂怒使者</value>
   </data>
 	<data name="Weapon_Wrathbringer_Notes" xml:space="preserve">
-    <value>在锤子被打碎的时候击杀独一真皇</value>
+    <value>先击碎独一真皇的锤子，在锤子恢复前击杀他，带材料找麦凯布。</value>
   </data>
 	<data name="Weapon_AbyssalHook" xml:space="preserve">
     <value>深渊之钩</value>
@@ -2956,7 +2956,7 @@
     <value>越战越勇</value>
   </data>
 	<data name="MetaGem_Guts_Notes" xml:space="preserve">
-    <value>打败地图中两个被玷污的祭坛后击败哭泣女NPC变成的被诅咒的小人</value>
+    <value>在被遗忘的公社击败畸变怪受诅咒的可怜虫。</value>
   </data>
 	<data name="MetaGem_TaintedBlade" xml:space="preserve">
     <value>污秽之刃</value>
@@ -2986,7 +2986,7 @@
     <value>骑士守卫</value>
   </data>
 	<data name="Mod_KnightGuard_Notes" xml:space="preserve">
-    <value>使用纪念章钥匙打开纪念之行中的塔楼门并佩戴红王子的王冠</value>
+    <value>在纪念之行用纪念章钥匙开门，戴红王子的王冠或真正的绯红皇冠打开第二道门，带材料找麦凯布。</value>
   </data>
 	<data name="Mod_RingOfSpears" xml:space="preserve">
     <value>长矛戒指</value>
@@ -3004,7 +3004,7 @@
     <value>背叛的代价</value>
   </data>
 	<data name="Amulet_CostOfBetrayal_Notes" xml:space="preserve">
-    <value>射击无信者之间里的三个议员尸体</value>
+    <value>在无信者之间射击悬挂的议员尸体，直到掉落戒指。</value>
   </data>
 	<data name="Amulet_DeathSoakedIdol" xml:space="preserve">
     <value>浸透死亡的神像</value>
@@ -3013,31 +3013,31 @@
     <value>极乐的礼物</value>
   </data>
 	<data name="Amulet_GiftOfEuphoria_Notes" xml:space="preserve">
-    <value>使用纪念章钥匙打开纪念之行中的塔楼门</value>
+    <value>从堕落之路画后进入纪念之行，用纪念章钥匙打开明亮世界的门。</value>
   </data>
 	<data name="Amulet_GiftOfMelancholy" xml:space="preserve">
     <value>忧郁的礼物</value>
   </data>
 	<data name="Amulet_GiftOfMelancholy_Notes" xml:space="preserve">
-    <value>使用纪念章钥匙打开堕落之路中的塔楼门</value>
+    <value>在堕落之路击败迷宫尽头的敌人，拿纪念章钥匙打开暗世界的门。</value>
   </data>
 	<data name="Amulet_GiftOfTheUnbound" xml:space="preserve">
     <value>不羁者的礼物</value>
   </data>
 	<data name="Amulet_GiftOfTheUnbound_Notes" xml:space="preserve">
-    <value>答应独一真皇杀死尼姆埃，与尼姆埃交谈并放过她，返回击杀独一真皇后与尼姆埃交谈</value>
+    <value>接受真皇刺杀尼姆埃的任务，改为帮助尼姆埃，击败真皇后回去找她。</value>
   </data>
 	<data name="Amulet_IndexOfTheScribe" xml:space="preserve">
     <value>抄写员的索引</value>
   </data>
 	<data name="Amulet_IndexOfTheScribe_Notes" xml:space="preserve">
-    <value>不互动打开错置的回忆录直接交给雷维斯</value>
+    <value>将遗失的回忆录完整交给雷维斯。别在背包中拆开。</value>
   </data>
 	<data name="Amulet_ParticipationMedal" xml:space="preserve">
     <value>参与奖章</value>
   </data>
 	<data name="Amulet_ParticipationMedal_Notes" xml:space="preserve">
-    <value>在末日难度被同一个世界Boss杀死10次</value>
+    <value>在末日难度下累计 10 次死于首领战。</value>
   </data>
 	<data name="Amulet_WhisperingMarble" xml:space="preserve">
     <value>低语大理石</value>
@@ -3052,49 +3052,49 @@
     <value>赎罪皱襞</value>
   </data>
 	<data name="Ring_AtonementFold_Notes" xml:space="preserve">
-    <value>在雷维斯那里购买</value>
+    <value>在凄凉海岸找记录员雷维斯，花费 500 废料购买。</value>
   </data>
 	<data name="Ring_BandOfTheFanatic" xml:space="preserve">
     <value>狂热者指环</value>
   </data>
 	<data name="Ring_BandOfTheFanatic_Notes" xml:space="preserve">
-    <value>装备狂热者套装听完传道士的演讲，与传道士交谈</value>
+    <value>穿齐狂热者或学者套装，听完传教士布道后再交谈。</value>
   </data>
 	<data name="Ring_BitterMemento" xml:space="preserve">
     <value>苦涩的纪念品</value>
   </data>
 	<data name="Ring_BitterMemento_Notes" xml:space="preserve">
-    <value>织夜者的网 - 纪念章钥匙</value>
+    <value>同一世界需要堕落之路和苦痛精神病院。把纪念章钥匙交给织夜者的网，不要先拿去开门。</value>
   </data>
 	<data name="Ring_BridgeWardensCrest" xml:space="preserve">
     <value>守桥者纹章</value>
   </data>
 	<data name="Ring_BridgeWardensCrest_Notes" xml:space="preserve">
-    <value>与守桥者交谈前不杀害任何翡族</value>
+    <value>从凄凉海岸出发，沿途不杀翡族，到哀悼长廊附近的桥上与守桥人交谈。</value>
   </data>
 	<data name="Ring_BurdenOfTheDeparted" xml:space="preserve">
     <value>逝去者之负担</value>
   </data>
 	<data name="Ring_BurdenOfTheDeparted_Notes" xml:space="preserve">
-    <value>装备神职者之负担击败独一真皇</value>
+    <value>戴着神职者之负担击败独一真皇。</value>
   </data>
 	<data name="Ring_BurdenOfTheSciolist" xml:space="preserve">
     <value>伪智者之负担</value>
   </data>
 	<data name="Ring_BurdenOfTheSciolist_Notes" xml:space="preserve">
-    <value>互动打开错置的回忆录获得书缘勋章，直接交给雷维斯</value>
+    <value>检查并打开遗失的回忆录，取出书中勋章，在雷维斯第一次索要时交给他。</value>
   </data>
 	<data name="Ring_CrimsonDreamstone" xml:space="preserve">
     <value>绯红梦石</value>
   </data>
 	<data name="Ring_CrimsonDreamstone_Notes" xml:space="preserve">
-    <value>在飘渺庄园使用水遁进入祝圣王座</value>
+    <value>在庄园二楼被抓后进入梦境，在梦中死亡，前往王座拾取。</value>
   </data>
 	<data name="Ring_DigestedHogLure" xml:space="preserve">
     <value>已消化的猪饵料</value>
   </data>
 	<data name="Ring_DigestedHogLure_Notes" xml:space="preserve">
-    <value>杀死船锚雕像旁的所有猪</value>
+    <value>找到水井附近躲在雕像后的猪并击杀。</value>
   </data>
 	<data name="Ring_DriedClayRing" xml:space="preserve">
     <value>干陶戒指</value>
@@ -3103,13 +3103,13 @@
     <value>高升戒指</value>
   </data>
 	<data name="Ring_ElevatedRing_Notes" xml:space="preserve">
-    <value>哀悼长廊坐电梯下去</value>
+    <value>从哀悼长廊过桥，沿木架下去再上坡，启动电梯，检查升降机下方。</value>
   </data>
 	<data name="Ring_JewelOfTheBeholden" xml:space="preserve">
     <value>感恩珠宝</value>
   </data>
 	<data name="Ring_JewelOfTheBeholden_Notes" xml:space="preserve">
-    <value>直接击杀独一真皇，然后与尼姆埃交谈</value>
+    <value>拒绝刺杀尼姆埃，直接击败独一真皇，随后和尼姆埃交谈。</value>
   </data>
 	<data name="Ring_OfferingStone" xml:space="preserve">
     <value>祭品之石</value>
@@ -3124,7 +3124,7 @@
     <value>无限伤害戒指</value>
   </data>
 	<data name="Ring_RingOfInfiniteDamage_Notes" xml:space="preserve">
-    <value>互动打开错置的回忆录获得书缘勋章，找到雷维斯后第一次拒绝雷维斯，第二次交给雷维斯</value>
+    <value>取出书中勋章，第一次先拒绝雷维斯，等他再次索要时再交出。</value>
   </data>
 	<data name="Ring_RingOfTheCastaway" xml:space="preserve">
     <value>放逐者戒指</value>
@@ -3139,13 +3139,13 @@
     <value>刹邸之石</value>
   </data>
 	<data name="Ring_ShaedStone_Notes" xml:space="preserve">
-    <value>射击镜子地面中金色瓶子对应的空位置</value>
+    <value>在镜面地板房间找仅在倒影里出现的罐子，打破对应位置的罐子。</value>
   </data>
 	<data name="Ring_WhiteGlassBead" xml:space="preserve">
     <value>白色玻璃珠</value>
   </data>
 	<data name="Ring_WhiteGlassBead_Notes" xml:space="preserve">
-    <value>坚持让雷维斯收下宴会领事的残羹冷炙</value>
+    <value>先在凄凉海岸认识雷维斯，再去大厅找盛宴主人拿剩菜，带回交给雷维斯。</value>
   </data>
 	<data name="Ring_WoodRing" xml:space="preserve">
     <value>木质戒指</value>
@@ -3166,7 +3166,7 @@
     <value>折磨</value>
   </data>
 	<data name="World_DLC1" xml:space="preserve">
-    <value>真皇的苏醒DLC</value>
+    <value>洛斯曼 · 真皇的苏醒</value>
   </data>
 	<data name="Lighthouse" xml:space="preserve">
     <value>秘密灯塔</value>
@@ -3208,7 +3208,7 @@
     <value>进入梦境</value>
   </data>
 	<data name="Quest_Item_DLC_DreamLevel_Notes" xml:space="preserve">
-    <value>在飘渺庄园使用水遁进入祝圣王座，摸水晶返回13区</value>
+    <value>在庄园二楼被抓入梦后，在梦中使用液态逃脱，触碰王座的水晶离开。接下来依次到 13 号实验区、红王座、迷宫、遗忘监牢、灰烬荒原、苦痛精神病院找德兰人，中途不能死亡。</value>
   </data>
 	<data name="Dranception" xml:space="preserve">
     <value>德兰人的梦事件</value>
@@ -3812,5 +3812,1985 @@
 	</data>
 	<data name="Weapon_RepairTool" xml:space="preserve">
 		<value>修理工具</value>
+	</data>
+	<data name="IAmLegendStory" xml:space="preserve">
+		<value>遗忘监牢 · 达拉裟</value>
+	</data>
+	<data name="Sewers" xml:space="preserve">
+		<value>下水道</value>
+	</data>
+	<data name="Towers_ElevatorShaft" xml:space="preserve">
+		<value>电梯井</value>
+	</data>
+	<data name="Quest_Story_OTK" xml:space="preserve">
+		<value>洛斯曼 · 凄凉海岸</value>
+	</data>
+	<data name="Ziggurat_DLC" xml:space="preserve">
+		<value>月亮路径谜题</value>
+	</data>
+	<data name="Island_DLC" xml:space="preserve">
+		<value>红鹿雕像</value>
+	</data>
+	<data name="Kiln" xml:space="preserve">
+		<value>熔炉石碑</value>
+	</data>
+	<data name="LuminousValeStory" xml:space="preserve">
+		<value>主线 · 辉光谷地</value>
+	</data>
+	<data name="AncientCanopyStory" xml:space="preserve">
+		<value>主线 · 古代穹顶</value>
+	</data>
+	<data name="ForlornCoastStory" xml:space="preserve">
+		<value>主线 · 凄凉海岸</value>
+	</data>
+	<data name="Crypt_DLC" xml:space="preserve">
+		<value>藏宝室</value>
+	</data>
+	<data name="LydusaTemple" xml:space="preserve">
+		<value>莉杜莎的神庙</value>
+	</data>
+	<data name="CargoBelt" xml:space="preserve">
+		<value>列车站台</value>
+	</data>
+	<data name="GasChamber" xml:space="preserve">
+		<value>毒气室迷宫</value>
+	</data>
+	<data name="Overload_DLC" xml:space="preserve">
+		<value>电路谜题</value>
+	</data>
+	<data name="SecurityDrone_DLC" xml:space="preserve">
+		<value>安保无人机迷宫</value>
+	</data>
+	<data name="ShiftingCitadel" xml:space="preserve">
+		<value>移形城塞</value>
+	</data>
+	<data name="Tower_DLC" xml:space="preserve">
+		<value>植物研究塔</value>
+	</data>
+	<data name="Quest_Hidden_Item_SparkWard13" xml:space="preserve">
+		<value>营救火花</value>
+	</data>
+	<data name="ThaenLeaf" xml:space="preserve">
+		<value>塞恩叶片</value>
+	</data>
+	<data name="PanRootNexus" xml:space="preserve">
+		<value>根蔓中枢</value>
+	</data>
+	<data name="Amulet_ConductivePadding" xml:space="preserve">
+		<value>电击设备</value>
+	</data>
+	<data name="Ring_SealResinLoop" xml:space="preserve">
+		<value>封印的树脂戒</value>
+	</data>
+	<data name="Ring_StoneOfRevalation" xml:space="preserve">
+		<value>启示之石</value>
+	</data>
+	<data name="Duane" xml:space="preserve">
+		<value>杜安</value>
+	</data>
+	<data name="Spark" xml:space="preserve">
+		<value>火花</value>
+	</data>
+	<data name="Uncategorized" xml:space="preserve">
+		<value>其他来源</value>
+	</data>
+	<data name="Warden" xml:space="preserve">
+		<value>护卫者</value>
+	</data>
+	<data name="Invoker" xml:space="preserve">
+		<value>祈求者</value>
+	</data>
+	<data name="Unknown" xml:space="preserve">
+		<value>未知</value>
+	</data>
+	<data name="World_DLC2" xml:space="preserve">
+		<value>耶莎 · 失落的王国</value>
+	</data>
+	<data name="World_DLC3" xml:space="preserve">
+		<value>涅鲁德 · 黑暗的视界</value>
+	</data>
+	<data name="World_Base" xml:space="preserve">
+		<value>13 号实验区</value>
+	</data>
+	<data name="Dungeon" xml:space="preserve">
+		<value>地宫</value>
+	</data>
+	<data name="POI" xml:space="preserve">
+		<value>地标</value>
+	</data>
+	<data name="Zone" xml:space="preserve">
+		<value>区域</value>
+	</data>
+	<data name="DLC3" xml:space="preserve">
+		<value>黑暗的视界</value>
+	</data>
+	<data name="PointOfInterest" xml:space="preserve">
+		<value>地标</value>
+	</data>
+	<data name="Aberration" xml:space="preserve">
+		<value>畸变怪</value>
+	</data>
+	<data name="SideDungeon" xml:space="preserve">
+		<value>支线地宫</value>
+	</data>
+	<data name="MetaGem_VampireBlade_Notes" xml:space="preserve">
+		<value>在恩达瑞亚的终结进入隐藏迷宫，击败畸变怪溃烂。</value>
+	</data>
+	<data name="MetaGem_Overdrive_Notes" xml:space="preserve">
+		<value>在挽歌解开转盘机关，开棺找到并击败凋零。</value>
+	</data>
+	<data name="Amulet_ScavengersBauble_Notes" xml:space="preserve">
+		<value>耶莎随机掉落。进入存档标出的区域，沿岔路寻找紫色拾取光柱。没有固定坐标。</value>
+	</data>
+	<data name="Amulet_StalkersBrand_Notes" xml:space="preserve">
+		<value>耶莎随机掉落。进入存档标出的区域，沿岔路寻找紫色拾取光柱。没有固定坐标。</value>
+	</data>
+	<data name="Amulet_VengeanceIdol_Notes" xml:space="preserve">
+		<value>耶莎随机掉落。进入存档标出的区域，沿岔路寻找紫色拾取光柱。没有固定坐标。</value>
+	</data>
+	<data name="Ring_WaxSealedRing_Notes" xml:space="preserve">
+		<value>耶莎随机掉落。进入存档标出的区域，沿岔路寻找紫色拾取光柱。没有固定坐标。</value>
+	</data>
+	<data name="Ring_CelerityStone_Notes" xml:space="preserve">
+		<value>耶莎随机掉落。进入存档标出的区域，沿岔路寻找紫色拾取光柱。没有固定坐标。</value>
+	</data>
+	<data name="Ring_VestigeOfPower_Notes" xml:space="preserve">
+		<value>耶莎随机掉落。进入存档标出的区域，沿岔路寻找紫色拾取光柱。没有固定坐标。</value>
+	</data>
+	<data name="Ring_GuardiansRing_Notes" xml:space="preserve">
+		<value>耶莎随机掉落。进入存档标出的区域，沿岔路寻找紫色拾取光柱。没有固定坐标。</value>
+	</data>
+	<data name="Ring_HeartOfTheWolf_Notes" xml:space="preserve">
+		<value>耶莎随机掉落。进入存档标出的区域，沿岔路寻找紫色拾取光柱。没有固定坐标。</value>
+	</data>
+	<data name="Ring_RingOfTheForestSpirit_Notes" xml:space="preserve">
+		<value>耶莎随机掉落。进入存档标出的区域，沿岔路寻找紫色拾取光柱。没有固定坐标。</value>
+	</data>
+	<data name="Ring_Sagestone_Notes" xml:space="preserve">
+		<value>耶莎随机掉落。进入存档标出的区域，沿岔路寻找紫色拾取光柱。没有固定坐标。</value>
+	</data>
+	<data name="Ring_SoulLink_Notes" xml:space="preserve">
+		<value>耶莎随机掉落。进入存档标出的区域，沿岔路寻找紫色拾取光柱。没有固定坐标。</value>
+	</data>
+	<data name="Ring_SpiritStone_Notes" xml:space="preserve">
+		<value>耶莎随机掉落。进入存档标出的区域，沿岔路寻找紫色拾取光柱。没有固定坐标。</value>
+	</data>
+	<data name="Ring_StoneOfBalance_Notes" xml:space="preserve">
+		<value>耶莎随机掉落。进入存档标出的区域，沿岔路寻找紫色拾取光柱。没有固定坐标。</value>
+	</data>
+	<data name="Ring_LithicSignet_Notes" xml:space="preserve">
+		<value>找到四尊潘族战士雕像，打碎额头的水晶，走中央暗梯到尽头。</value>
+	</data>
+	<data name="Weapon_RoyalBroadsword_Notes" xml:space="preserve">
+		<value>在红王座拒绝女皇并败给守卫。入狱后沿逃生路线搜寻。</value>
+	</data>
+	<data name="Weapon_Shotgun_Notes" xml:space="preserve">
+		<value>戴上女皇封印，走上红王座图书室的地毯，进入下方暗室。</value>
+	</data>
+	<data name="Ring_SealOfTheEmpress_Notes" xml:space="preserve">
+		<value>恭敬接下女皇的任务，击败腐化者后回红王座复命，选择下跪。</value>
+	</data>
+	<data name="Amulet_RedDoeSigil_Notes" xml:space="preserve">
+		<value>在红寡妇王庭找到华丽锁箱，原封不动交给女皇。开箱会失去这条分支。</value>
+	</data>
+	<data name="Ring_ZoheesRing_Notes" xml:space="preserve">
+		<value>拒绝女皇并败给守卫入狱。击败腐化者后，回红王座找佐曦。</value>
+	</data>
+	<data name="Ring_BurdenOfTheRebel_Notes" xml:space="preserve">
+		<value>友好接下女皇的任务。打开华丽锁箱，把塞恩种子交给女皇。与红鹿魔符二选一。</value>
+	</data>
+	<data name="Ring_FrivolousBand_Notes" xml:space="preserve">
+		<value>在禁林和贝德尔交谈时选调侃回答并接任务。救鹿杀狼后回去，问起救鹿时选“也许”。</value>
+	</data>
+	<data name="Ring_LodestoneRing_Notes" xml:space="preserve">
+		<value>戴上磁石王冠，回禁林和贝德尔对话。</value>
+	</data>
+	<data name="Weapon_RebellionSpear_Notes" xml:space="preserve">
+		<value>用圣物救起红鹿，击败劫掠者，再回禁林找贝德尔。</value>
+	</data>
+	<data name="Ring_BloodJewel_Notes" xml:space="preserve">
+		<value>到禁林的失落神庙，在水琴附近找向下的梯子，进入水道拾取。</value>
+	</data>
+	<data name="Mod_SongOfEafir_Notes" xml:space="preserve">
+		<value>在水琴奏出隐藏旋律，找吹笛人领取卷轴，再交给麦凯布制作。</value>
+	</data>
+	<data name="Weapon_BoltDriver_Notes" xml:space="preserve">
+		<value>启动水琴动力后，按八行依次设置 1、4、空、2、5、空、3、空。拉动开关，拿走升起的武器。</value>
+	</data>
+	<data name="Amulet_RavagersMark_Notes" xml:space="preserve">
+		<value>在劫掠者的巢穴听从劫掠者的要求，直接杀死红鹿。会放弃其他击杀奖励。</value>
+	</data>
+	<data name="Weapon_FeralJudgment_Notes" xml:space="preserve">
+		<value>先攻击狼开战，在它吃掉红鹿前亲手杀鹿，再杀狼。将掉落材料交给麦凯布。</value>
+	</data>
+	<data name="Weapon_RedDoeStaff_Notes" xml:space="preserve">
+		<value>先用圣物救鹿，再击败劫掠者。带鹿角去找麦凯布制作。</value>
+	</data>
+	<data name="Weapon_Merciless_Notes" xml:space="preserve">
+		<value>攻击狼开战，等它吃掉红鹿后再击杀。将掉落材料交给麦凯布。</value>
+	</data>
+	<data name="Weapon_TwistedArbalest_Notes" xml:space="preserve">
+		<value>在巨树让腐化者至少复活一次石像守卫，再击败腐化者，找麦凯布制作。</value>
+	</data>
+	<data name="Weapon_Stonebreaker_Notes" xml:space="preserve">
+		<value>在巨树直接击败腐化者，别让它复活石像守卫。拿材料找麦凯布制作。</value>
+	</data>
+	<data name="MetaGem_Extender_Notes" xml:space="preserve">
+		<value>找到可以跳入的空石棺，进入地下，击败畸变怪腐坏。</value>
+	</data>
+	<data name="Ring_BerserkersCrest_Notes" xml:space="preserve">
+		<value>跳进敞开的石棺，落入地下密室后搜寻。</value>
+	</data>
+	<data name="Ring_TombDwellersRing_Notes" xml:space="preserve">
+		<value>在隐藏地穴的楼梯旁找墙缝，侧身挤进去。</value>
+	</data>
+	<data name="Amulet_NecklaceOfFlowingLife_Notes" xml:space="preserve">
+		<value>探索隐藏地穴，沿密道搜索棺室。</value>
+	</data>
+	<data name="Ring_HardenedCoil_Notes" xml:space="preserve">
+		<value>在断墓的两尊雕像之间走下斜坡，搜寻下层。</value>
+	</data>
+	<data name="MetaGem_Bandit_Notes" xml:space="preserve">
+		<value>在断墓同时击败旷野潜行者和枝节弓箭手。</value>
+	</data>
+	<data name="Amulet_TalismanOfTheSun_Notes" xml:space="preserve">
+		<value>沿浮岛跳至雕像前，打开脚边的宝箱。</value>
+	</data>
+	<data name="Ring_SlayersCrest_Notes" xml:space="preserve">
+		<value>乘高塔电梯到顶，在宝箱附近拾取。</value>
+	</data>
+	<data name="Relic_Consumable_BloomingHeart_Notes" xml:space="preserve">
+		<value>查看升降机移动时露出的符号，在塔底穿过幻墙，按顺序解开转盘。</value>
+	</data>
+	<data name="Amulet_HallowedEgg_Notes" xml:space="preserve">
+		<value>摧毁耶莎野外的根蔓中枢，进入树根内部拾取。</value>
+	</data>
+	<data name="Ring_WindHollowCirclet_Notes" xml:space="preserve">
+		<value>在风塔附近找到乐谱，按第一段旋律依次踩响塔上的音孔。</value>
+	</data>
+	<data name="Ring_BandBand_Notes" xml:space="preserve">
+		<value>需要两名玩家。在风塔按双人乐谱分工，同时踩响对应音孔。</value>
+	</data>
+	<data name="MetaGem_Bulletweaver_Notes" xml:space="preserve">
+		<value>在图书室的隐藏区域击败畸变怪萎缩。</value>
+	</data>
+	<data name="Ring_BurdenOfTheFollower_Notes" xml:space="preserve">
+		<value>在图书室搜寻隐藏的下层通道，进入后拾取。</value>
+	</data>
+	<data name="Mod_Tremor_Notes" xml:space="preserve">
+		<value>在无名巢穴击败灵智之母，带材料找麦凯布制作。</value>
+	</data>
+	<data name="Mod_Fargazer_Notes" xml:space="preserve">
+		<value>在扭曲教堂击败军团，带材料找麦凯布制作。</value>
+	</data>
+	<data name="Ring_TearOfKaeula_Notes" xml:space="preserve">
+		<value>在卡尤拉的休憩走到瀑布下的雕像前。捡起戒指会触发战斗。</value>
+	</data>
+	<data name="Mod_Rootlash_Notes" xml:space="preserve">
+		<value>拾取库埃拉之泪后击败卡尤拉之影，带材料找麦凯布制作。</value>
+	</data>
+	<data name="Mod_RottedArrow_Notes" xml:space="preserve">
+		<value>在扩张的林地击败精明，带材料找麦凯布制作。</value>
+	</data>
+	<data name="Amulet_DeathsEmbrace_Notes" xml:space="preserve">
+		<value>在禁林找贝德尔，花费 1,000 废料购买。</value>
+	</data>
+	<data name="Weapon_BladeOfGul_Notes" xml:space="preserve">
+		<value>在血月祭坛用 10 个血月精华和 1,250 废料兑换。</value>
+	</data>
+	<data name="Armor_Head_Summoner_Notes" xml:space="preserve">
+		<value>在血月祭坛用 5 个血月精华和 300 废料兑换。</value>
+	</data>
+	<data name="Armor_Body_Summoner_Notes" xml:space="preserve">
+		<value>在血月祭坛用 10 个血月精华和 800 废料兑换。</value>
+	</data>
+	<data name="Armor_Legs_Summoner_Notes" xml:space="preserve">
+		<value>在血月祭坛用 7 个血月精华和 600 废料兑换。</value>
+	</data>
+	<data name="Armor_Gloves_Summoner_Notes" xml:space="preserve">
+		<value>在血月祭坛用 3 个血月精华和 250 废料兑换。</value>
+	</data>
+	<data name="Item_HiddenContainer_Material_Engram_Summoner_Notes" xml:space="preserve">
+		<value>血月期间射击紫色光球收集精华，在血月祭坛换取褪色的魔典，再找华莱士制作职业心痕。</value>
+	</data>
+	<data name="Amulet_SoulAnchor_Notes" xml:space="preserve">
+		<value>在血月祭坛用 10 个血月精华、3 个流光水晶和 1,000 废料兑换。</value>
+	</data>
+	<data name="Weapon_Sorrow_Notes" xml:space="preserve">
+		<value>在斑驳林地将库埃拉之泪交给梅德拉。会消耗这枚戒指。</value>
+	</data>
+	<data name="Trait_Barkskin_Notes" xml:space="preserve">
+		<value>回答梅德拉的问题时，多选仁慈、无私的答案，走红鹿路线。</value>
+	</data>
+	<data name="Trait_Bloodstream_Notes" xml:space="preserve">
+		<value>回答梅德拉的问题时，多选自利、报复的答案，走劫掠者路线。</value>
+	</data>
+	<data name="Trait_BloodBond_Notes" xml:space="preserve">
+		<value>摧毁耶莎野外的根蔓中枢。</value>
+	</data>
+	<data name="Amulet_KuriKuriCharm_Notes" xml:space="preserve">
+		<value>先靠近鸟巢让大鸟扇退你。在同一片区域探索，听见鸟鸣后返回巢穴。</value>
+	</data>
+	<data name="Mod_AstralBurst_Notes" xml:space="preserve">
+		<value>在预兆教堂解开灾祸谜题，取得材料后找麦凯布制作。</value>
+	</data>
+	<data name="Ring_RingOfOmens_Notes" xml:space="preserve">
+		<value>血月期间在预兆教堂解开血月谜题，进入侧门，跳下红色活板门。</value>
+	</data>
+	<data name="Weapon_Sagittarius_Notes" xml:space="preserve">
+		<value>在预兆教堂解开希望谜题，从中央升起的台座取走弓。</value>
+	</data>
+	<data name="Ring_TempestConduit_Notes" xml:space="preserve">
+		<value>穿过恩达瑞亚的终结的隐藏迷宫，在尽头拾取。</value>
+	</data>
+	<data name="Ring_CaptainsInsignia_Notes" xml:space="preserve">
+		<value>需要两名玩家。一人踩住隐藏迷宫的机关，另一人穿过打开的门。</value>
+	</data>
+	<data name="Ring_EndairasEndlessLoop_Notes" xml:space="preserve">
+		<value>在恩达瑞亚的终结深处寻找尽头的房间。</value>
+	</data>
+	<data name="Weapon_KrellAxe_Notes" xml:space="preserve">
+		<value>在遗体附近踩下隐藏地板机关，进入迷宫，逐间检查侧室。</value>
+	</data>
+	<data name="Relic_Consumable_PulsingHeart_Notes" xml:space="preserve">
+		<value>通过恩达瑞亚的隐藏迷宫或双人机关后，在尽头穿过幻墙。</value>
+	</data>
+	<data name="Ring_ArchersCrest_Notes" xml:space="preserve">
+		<value>寻找有瀑布和浅水的房间，翻过水边的假墙，到暗室开箱。</value>
+	</data>
+	<data name="Mod_Soulbinder_Notes" xml:space="preserve">
+		<value>完成烟囱的水晶升降机事件，将取得的材料交给麦凯布。</value>
+	</data>
+	<data name="Amulet_DownwardSpiral_Notes" xml:space="preserve">
+		<value>沿烟囱楼梯向下时射断悬挂物品的树根，在下层捡起掉落物。</value>
+	</data>
+	<data name="Ring_BloodTingedRing_Notes" xml:space="preserve">
+		<value>根据书页图案与裹尸布匹配符号，解开挽歌转盘后进墓室拾取。</value>
+	</data>
+	<data name="Ring_RingOfDiversion_Notes" xml:space="preserve">
+		<value>在挽歌用枪试探隐形路，走到对面。检查科尔凯特的剃刀并展开成钥匙开门。</value>
+	</data>
+	<data name="Armor_Head_RedWidow_Notes" xml:space="preserve">
+		<value>在挽歌检查存档点附近可打破的罐子，进入暗道找钥匙，通过锯片机关后打开金棺。</value>
+	</data>
+	<data name="Armor_Body_RedWidow_Notes" xml:space="preserve">
+		<value>在挽歌检查存档点附近可打破的罐子，进入暗道找钥匙，通过锯片机关后打开金棺。</value>
+	</data>
+	<data name="Armor_Legs_RedWidow_Notes" xml:space="preserve">
+		<value>在挽歌检查存档点附近可打破的罐子，进入暗道找钥匙，通过锯片机关后打开金棺。</value>
+	</data>
+	<data name="Armor_Gloves_RedWidow_Notes" xml:space="preserve">
+		<value>在挽歌检查存档点附近可打破的罐子，进入暗道找钥匙，通过锯片机关后打开金棺。</value>
+	</data>
+	<data name="Amulet_FullMoonCirclet_Notes" xml:space="preserve">
+		<value>血月期间前往皇家花园，找雕像脚下带满月标志的活板门，下去拾取。</value>
+	</data>
+	<data name="Weapon_EdgeOfTheForest_Notes" xml:space="preserve">
+		<value>在皇家花园射击封路荆棘的发光核心，搜查后方的小凹室。</value>
+	</data>
+	<data name="Weapon_Crossbow_Notes" xml:space="preserve">
+		<value>在皇家花园寻找四个符号，在中央转盘输入组合后进入地下密室。</value>
+	</data>
+	<data name="MetaGem_Momentum_Notes" xml:space="preserve">
+		<value>在皇家花园抬头寻找飞行的曼陀罗，击败它。</value>
+	</data>
+	<data name="Amulet_LaemirCenser_Notes" xml:space="preserve">
+		<value>解救忘却之地的莱米尔后，和他交谈直到台词重复。</value>
+	</data>
+	<data name="Amulet_NecklaceOfSupremacy_Notes" xml:space="preserve">
+		<value>在忘却之地先摧毁根蔓中枢，期间不要杀它召唤的小怪。</value>
+	</data>
+	<data name="MetaGem_Reinvigorate_Notes" xml:space="preserve">
+		<value>在忘却之地攻击根蔓中枢，击败出现的亵渎者。</value>
+	</data>
+	<data name="Trait_Rugged_Notes" xml:space="preserve">
+		<value>在忘却之地击败亵渎者，和获救的莱米尔交谈。</value>
+	</data>
+	<data name="MetaGem_GhostShell_Notes" xml:space="preserve">
+		<value>戴上红鹿魔符靠近红寡妇王庭的狼鹿雕像。进入暗道拿腐烂的塞恩果实，检查并互动。</value>
+	</data>
+	<data name="Amulet_MatriarchsInsignia_Notes" xml:space="preserve">
+		<value>到红寡妇王庭瀑布旁的水中找钥匙，回入口楼梯上方开门。</value>
+	</data>
+	<data name="MetaGem_TwistingWounds_Notes" xml:space="preserve">
+		<value>在洛斯曼燃烧街区寻找猪群和下方的坑洞，击败畸变怪胃。</value>
+	</data>
+	<data name="Ring_ShinyHogLure_Notes" xml:space="preserve">
+		<value>在燃烧街区找到猪圈塌陷的地面，下到坑道搜寻。</value>
+	</data>
+	<data name="MetaGem_Striker_Notes" xml:space="preserve">
+		<value>到莫洛疗养院院子，打开棚屋门并击败链锯。</value>
+	</data>
+	<data name="MetaGem_Lithely_Notes" xml:space="preserve">
+		<value>在收获者领域破坏骨堆，找到并击败卑鄙犬魔。</value>
+	</data>
+	<data name="Trait_ArcaneStrike_Notes" xml:space="preserve">
+		<value>清掉收获者领域的五堆骨头，并击败出现的白骨收获者。</value>
+	</data>
+	<data name="MetaGem_Steadfast_Notes" xml:space="preserve">
+		<value>在翡族宫殿找画后的密道，击败行刑者。</value>
+	</data>
+	<data name="Weapon_OrnateFlail_Notes" xml:space="preserve">
+		<value>打破油画进入暗道，在上锁的门前检查侧洞。</value>
+	</data>
+	<data name="Ring_SapphireDreamstone_Notes" xml:space="preserve">
+		<value>破坏翡族宫殿的可疑油画，钻进暗道，在行刑者附近搜寻。</value>
+	</data>
+	<data name="Ring_AlchemyStone_Notes" xml:space="preserve">
+		<value>洛斯曼随机掉落。进入存档标出的区域，沿岔路寻找紫色拾取光柱。没有固定坐标。</value>
+	</data>
+	<data name="Ring_AlumniRing_Notes" xml:space="preserve">
+		<value>击败织夜者后，回莫洛疗养院世界之石旁的墓碑拾取。</value>
+	</data>
+	<data name="Ring_BoosterRing_Notes" xml:space="preserve">
+		<value>洛斯曼随机掉落。进入存档标出的区域，沿岔路寻找紫色拾取光柱。没有固定坐标。</value>
+	</data>
+	<data name="Ring_BurdenOfTheDivine_Notes" xml:space="preserve">
+		<value>在下水道涨水事件中，检查木栈道上的尸体。</value>
+	</data>
+	<data name="Ring_BurdenOfTheWarlock_Notes" xml:space="preserve">
+		<value>在燃烧街区找到火红墓地，在墓地中搜寻。</value>
+	</data>
+	<data name="Ring_DranMemento_Notes" xml:space="preserve">
+		<value>在屠夫区阻止处刑，保护被吊起的德兰人存活，再和他交谈。</value>
+	</data>
+	<data name="Ring_FaeShamanRing_Notes" xml:space="preserve">
+		<value>洛斯曼随机掉落。进入存档标出的区域，沿岔路寻找紫色拾取光柱。没有固定坐标。</value>
+	</data>
+	<data name="Ring_FaeBruiserRing_Notes" xml:space="preserve">
+		<value>洛斯曼随机掉落。进入存档标出的区域，沿岔路寻找紫色拾取光柱。没有固定坐标。</value>
+	</data>
+	<data name="Ring_FaeHunterRing_Notes" xml:space="preserve">
+		<value>洛斯曼随机掉落。进入存档标出的区域，沿岔路寻找紫色拾取光柱。没有固定坐标。</value>
+	</data>
+	<data name="Ring_FaeProtectorSignet_Notes" xml:space="preserve">
+		<value>在议会厅指认错误的议员，然后击败议会成员。会放弃正确指认的奖励。</value>
+	</data>
+	<data name="Ring_FaeWarriorRing_Notes" xml:space="preserve">
+		<value>洛斯曼随机掉落。进入存档标出的区域，沿岔路寻找紫色拾取光柱。没有固定坐标。</value>
+	</data>
+	<data name="Ring_FeastmastersSignet_Notes" xml:space="preserve">
+		<value>用贪婪勋章打开大厅，蹲下穿过壁炉后面的洞。</value>
+	</data>
+	<data name="Ring_FireStone_Notes" xml:space="preserve">
+		<value>回 13 号实验区，找雷吉花费 500 废料购买。</value>
+	</data>
+	<data name="Ring_GroundingStone_Notes" xml:space="preserve">
+		<value>回 13 号实验区，找雷吉花费 500 废料购买。</value>
+	</data>
+	<data name="Ring_OutcastRing_Notes" xml:space="preserve">
+		<value>在耕作者之息把光灵带回下水道男子处，将魂光项链交给他交换。</value>
+	</data>
+	<data name="Ring_RingOfTheRobust_Notes" xml:space="preserve">
+		<value>洛斯曼随机掉落。进入存档标出的区域，沿岔路寻找紫色拾取光柱。没有固定坐标。</value>
+	</data>
+	<data name="Ring_StoneOfMalevolence_Notes" xml:space="preserve">
+		<value>洛斯曼随机掉落。进入存档标出的区域，沿岔路寻找紫色拾取光柱。没有固定坐标。</value>
+	</data>
+	<data name="Ring_DreadFont_Notes" xml:space="preserve">
+		<value>洛斯曼随机掉落。进入存档标出的区域，沿岔路寻找紫色拾取光柱。没有固定坐标。</value>
+	</data>
+	<data name="Ring_StreamCoupler_Notes" xml:space="preserve">
+		<value>洛斯曼随机掉落。进入存档标出的区域，沿岔路寻找紫色拾取光柱。没有固定坐标。</value>
+	</data>
+	<data name="Amulet_WeightlessWeight_Notes" xml:space="preserve">
+		<value>洛斯曼随机掉落。进入存档标出的区域，沿岔路寻找紫色拾取光柱。没有固定坐标。</value>
+	</data>
+	<data name="Amulet_ChainsOfAmplification_Notes" xml:space="preserve">
+		<value>洛斯曼随机掉落。进入存档标出的区域，沿岔路寻找紫色拾取光柱。没有固定坐标。</value>
+	</data>
+	<data name="Amulet_ShockDevice_Notes" xml:space="preserve">
+		<value>在莫洛疗养院进入地下室，检查入口附近的房间。</value>
+	</data>
+	<data name="Amulet_NeckboneNecklace_Notes" xml:space="preserve">
+		<value>用贪婪勋章开门，吃下桌上的食物，撑过盛宴后再次和主人交谈。</value>
+	</data>
+	<data name="Amulet_IndignantFetish_Notes" xml:space="preserve">
+		<value>洛斯曼随机掉落。进入存档标出的区域，沿岔路寻找紫色拾取光柱。没有固定坐标。</value>
+	</data>
+	<data name="Amulet_SpiritWispAmulet_Notes" xml:space="preserve">
+		<value>在耕作者之息先和下水道男子交谈，让光灵附身后回到他身边。想保留项链就别交换。</value>
+	</data>
+	<data name="Ring_HexWard_Notes" xml:space="preserve">
+		<value>在凄凉海岸向记录员购买，或带 3 个流光水晶找尼姆埃制作。</value>
+	</data>
+	<data name="Armor_Head_TrueCrimsonCrown_Notes" xml:space="preserve">
+		<value>将红王子的王冠和绯红守卫兜帽交给尼姆埃合成。</value>
+	</data>
+	<data name="Ring_DrakestonePearl_Notes" xml:space="preserve">
+		<value>在下水道被排水口的怪物拖走，进入巢穴后搜寻。</value>
+	</data>
+	<data name="Item_HiddenContainer_Material_Engram_Alchemist_Notes" xml:space="preserve">
+		<value>在洛斯曼街道靠近破损排水口，被拖入后击败怪物。带神秘之石找华莱士。</value>
+	</data>
+	<data name="Armor_Head_Alchemist_Notes" xml:space="preserve">
+		<value>在下水道靠近破损排水口，被怪物拖进巢穴后搜查尸体。街上的同类事件奖励不同。</value>
+	</data>
+	<data name="Armor_Body_Alchemist_Notes" xml:space="preserve">
+		<value>在下水道靠近破损排水口，被怪物拖进巢穴后搜查尸体。街上的同类事件奖励不同。</value>
+	</data>
+	<data name="Armor_Legs_Alchemist_Notes" xml:space="preserve">
+		<value>在下水道靠近破损排水口，被怪物拖进巢穴后搜查尸体。街上的同类事件奖励不同。</value>
+	</data>
+	<data name="Armor_Gloves_Alchemist_Notes" xml:space="preserve">
+		<value>在下水道靠近破损排水口，被怪物拖进巢穴后搜查尸体。街上的同类事件奖励不同。</value>
+	</data>
+	<data name="Trait_Shadeskin_Notes" xml:space="preserve">
+		<value>在屠夫区完成吊刑事件，无论是否救下德兰人都可以获得。</value>
+	</data>
+	<data name="Ring_SingedRing_Notes" xml:space="preserve">
+		<value>在屠夫区让处刑结束，离开再回来，检查火刑架下方。</value>
+	</data>
+	<data name="Mod_VoltaicRondure_Notes" xml:space="preserve">
+		<value>在巨型下水道击败腐胀之王，带材料找麦凯布。</value>
+	</data>
+	<data name="Ring_BlackPawnStamp_Notes" xml:space="preserve">
+		<value>射击宫殿两侧的火焰，让它们全部变蓝。与白卒印记二选一。</value>
+	</data>
+	<data name="Ring_WhitePawnStamp_Notes" xml:space="preserve">
+		<value>射击宫殿两侧的火焰，让它们全部变白。与黑卒印记二选一。</value>
+	</data>
+	<data name="Ring_StockpileCharger_Notes" xml:space="preserve">
+		<value>在下水道翡族巢穴爬到最上层搜索。</value>
+	</data>
+	<data name="Ring_StrongArmBand_Notes" xml:space="preserve">
+		<value>射下悬挂的断手，在背包里检查断手，互动取下戒指。</value>
+	</data>
+	<data name="Weapon_BoneChopper_Notes" xml:space="preserve">
+		<value>完成大厅盛宴后，乘送餐升降机下到厨房搜寻。</value>
+	</data>
+	<data name="Trait_Glutton_Notes" xml:space="preserve">
+		<value>需要联机。在大厅盛宴期间，尝试救起一名倒地的队友。</value>
+	</data>
+	<data name="Amulet_SilverRibbon_Notes" xml:space="preserve">
+		<value>在暗色宫殿找到两尊牵手雕像，系上缎带，离开区域再回来领取。</value>
+	</data>
+	<data name="Amulet_GoldenRibbon_Notes" xml:space="preserve">
+		<value>在明亮宫殿找到两尊牵手雕像，系上缎带，离开区域再回来领取。</value>
+	</data>
+	<data name="Mod_Witchfire_Notes" xml:space="preserve">
+		<value>在棉花炉击败不燃者格温迪尔，带材料找麦凯布。</value>
+	</data>
+	<data name="Relic_Consumable_QuiltedHeart_Notes" xml:space="preserve">
+		<value>把两名走失的孩子带回先知的庇护所，完成先知拼布上一半的事件，再找她领取。</value>
+	</data>
+	<data name="Trait_Recovery_Notes" xml:space="preserve">
+		<value>找回两个走失的德兰孩子，回到先知的庇护所与先知交谈。</value>
+	</data>
+	<data name="Weapon_HuntressSpear_Notes" xml:space="preserve">
+		<value>在现实中击败女猎人，把矛头带给麦凯布制作。</value>
+	</data>
+	<data name="Amulet_CleansingStone_Notes" xml:space="preserve">
+		<value>在乌鸦聚集的死路深处检查地面。</value>
+	</data>
+	<data name="Mod_CorrosiveRounds_Notes" xml:space="preserve">
+		<value>在破碎画廊击败执政官杜莱恩，带材料找麦凯布。</value>
+	</data>
+	<data name="Ring_TimekeepersJewel_Notes" xml:space="preserve">
+		<value>爬到赫达斯时钟顶层，打开宝箱。</value>
+	</data>
+	<data name="Mod_TimeLapse_Notes" xml:space="preserve">
+		<value>看清大钟指针，在莱马克区把小钟调到相同时间。取齿轮修好大钟，带掉落材料找麦凯布。</value>
+	</data>
+	<data name="Armor_Head_FaeRoyalGuard_Notes" xml:space="preserve">
+		<value>在发愿者的客厅操作棋盘，用白棋打开右上角对应房间，检查里面的盔甲架。</value>
+	</data>
+	<data name="Armor_Body_FaeRoyalGuard_Notes" xml:space="preserve">
+		<value>在发愿者的客厅操作棋盘，用白棋打开右上角对应房间，检查里面的盔甲架。</value>
+	</data>
+	<data name="Armor_Legs_FaeRoyalGuard_Notes" xml:space="preserve">
+		<value>在发愿者的客厅操作棋盘，用白棋打开右上角对应房间，检查里面的盔甲架。</value>
+	</data>
+	<data name="Armor_Gloves_FaeRoyalGuard_Notes" xml:space="preserve">
+		<value>在发愿者的客厅操作棋盘，用白棋打开右上角对应房间，检查里面的盔甲架。</value>
+	</data>
+	<data name="Ring_GameMastersPride_Notes" xml:space="preserve">
+		<value>需要联机。一人进入左下角房间，另一人操作棋盘改变门的开关，让队友进入暗室。</value>
+	</data>
+	<data name="Weapon_Bow_Notes" xml:space="preserve">
+		<value>在发愿者的客厅赢下棋局，进入对手身后的房间，在祭坛上取弓。</value>
+	</data>
+	<data name="Mod_Firestorm_Notes" xml:space="preserve">
+		<value>在鎏金大厅与红王子正面战斗并击败他，拿材料找麦凯布。</value>
+	</data>
+	<data name="Mod_BloodDraw_Notes" xml:space="preserve">
+		<value>收集 3 枚绯红王硬币，一次性交给红王子，献祭后带材料找麦凯布。</value>
+	</data>
+	<data name="Weapon_Nightfall_Notes" xml:space="preserve">
+		<value>正常击败织夜者并保留她的心脏，带材料找麦凯布。</value>
+	</data>
+	<data name="Weapon_Nightshade_Notes" xml:space="preserve">
+		<value>攻击织夜者召唤小怪时露出的心脏，破坏后别让她抓住你恢复心脏。击杀后找麦凯布。</value>
+	</data>
+	<data name="Weapon_Deceit_Notes" xml:space="preserve">
+		<value>在幸福画廊击败翡凌，带冒名顶替者之心找麦凯布。</value>
+	</data>
+	<data name="Ring_FaelinsSigil_Notes" xml:space="preserve">
+		<value>在邪恶画廊击败翡麟，再到幸福画廊向翡凌复命。</value>
+	</data>
+	<data name="Weapon_Godsplitter_Notes" xml:space="preserve">
+		<value>在邪恶画廊击败翡麟，拿材料找麦凯布。</value>
+	</data>
+	<data name="Ring_FaerinsSigil_Notes" xml:space="preserve">
+		<value>在幸福画廊击败翡凌，再到邪恶画廊向翡麟复命。</value>
+	</data>
+	<data name="Weapon_OrnateBlade_Notes" xml:space="preserve">
+		<value>取回刺客匕首，检查柄上图案，对照议员座位并正确指认叛徒。</value>
+	</data>
+	<data name="Weapon_ShortBarrel_Notes" xml:space="preserve">
+		<value>在莫洛疗养院一楼办公室找到保险箱，输入 2971。</value>
+	</data>
+	<data name="Ring_RustedHeirloom_Notes" xml:space="preserve">
+		<value>在下水道找到保险箱，观察墙上发光的数字及各自位置，组合成四位密码。</value>
+	</data>
+	<data name="Mod_StasisBeam_Notes" xml:space="preserve">
+		<value>在万古地下室寻找破损的地下设施，取静滞核心，带给麦凯布制作。</value>
+	</data>
+	<data name="Ring_DowngradedRing_Notes" xml:space="preserve">
+		<value>击败沙哈拉后，在涅鲁德关闭前返回升天尖塔，与保管人交谈。</value>
+	</data>
+	<data name="Mod_EnergyWall_Notes" xml:space="preserve">
+		<value>在永恒地平线的无名高塔里找离子水晶，交给麦凯布制作。</value>
+	</data>
+	<data name="Relic_Consumable_VoidHeart_Notes" xml:space="preserve">
+		<value>走追寻者路线，不插超载钥匙击败沙哈拉。先完成其他收集，等约 24 小时后查看阿莱普西斯-陶拉传送点。</value>
+	</data>
+	<data name="Amulet_KineticShieldExchanger_Notes" xml:space="preserve">
+		<value>涅鲁德随机掉落。进入存档标出的区域，沿岔路寻找紫色拾取光柱。没有固定坐标。</value>
+	</data>
+	<data name="Amulet_InertOvercharger_Notes" xml:space="preserve">
+		<value>涅鲁德随机掉落。进入存档标出的区域，沿岔路寻找紫色拾取光柱。没有固定坐标。</value>
+	</data>
+	<data name="Amulet_EmergencySwitch_Notes" xml:space="preserve">
+		<value>涅鲁德随机掉落。进入存档标出的区域，沿岔路寻找紫色拾取光柱。没有固定坐标。</value>
+	</data>
+	<data name="Ring_ConservationSeal_Notes" xml:space="preserve">
+		<value>涅鲁德随机掉落。进入存档标出的区域，沿岔路寻找紫色拾取光柱。没有固定坐标。</value>
+	</data>
+	<data name="Ring_DeepPocketRing_Notes" xml:space="preserve">
+		<value>涅鲁德随机掉落。进入存档标出的区域，沿岔路寻找紫色拾取光柱。没有固定坐标。</value>
+	</data>
+	<data name="Ring_DefensiveActionLoop_Notes" xml:space="preserve">
+		<value>涅鲁德随机掉落。进入存档标出的区域，沿岔路寻找紫色拾取光柱。没有固定坐标。</value>
+	</data>
+	<data name="Ring_FeedbackLoop_Notes" xml:space="preserve">
+		<value>涅鲁德随机掉落。优先搜索存档标出的区域，没有固定坐标。</value>
+	</data>
+	<data name="Ring_PointFocusRing_Notes" xml:space="preserve">
+		<value>涅鲁德随机掉落。进入存档标出的区域，沿岔路寻找紫色拾取光柱。没有固定坐标。</value>
+	</data>
+	<data name="Ring_ReserveBoostingGem_Notes" xml:space="preserve">
+		<value>涅鲁德随机掉落。进入存档标出的区域，沿岔路寻找紫色拾取光柱。没有固定坐标。</value>
+	</data>
+	<data name="Ring_RingOfRestocking_Notes" xml:space="preserve">
+		<value>涅鲁德随机掉落。进入存档标出的区域，沿岔路寻找紫色拾取光柱。没有固定坐标。</value>
+	</data>
+	<data name="Ring_StoneOfExpanse_Notes" xml:space="preserve">
+		<value>涅鲁德随机掉落。进入存档标出的区域，沿岔路寻找紫色拾取光柱。没有固定坐标。</value>
+	</data>
+	<data name="Ring_TargetingJewel_Notes" xml:space="preserve">
+		<value>涅鲁德随机掉落。进入存档标出的区域，沿岔路寻找紫色拾取光柱。没有固定坐标。</value>
+	</data>
+	<data name="Ring_VacuumSeal_Notes" xml:space="preserve">
+		<value>涅鲁德随机掉落。进入存档标出的区域，沿岔路寻找紫色拾取光柱。没有固定坐标。</value>
+	</data>
+	<data name="Ring_PropulsionLoop_Notes" xml:space="preserve">
+		<value>找到上下叠放的双层电梯。让下面一层先降下，乘上面一层到顶。</value>
+	</data>
+	<data name="Ring_LowYieldRecoveryRing_Notes" xml:space="preserve">
+		<value>乘电梯经过井壁缺口时跳入夹层。</value>
+	</data>
+	<data name="Ring_ConstantVariableRing_Notes" xml:space="preserve">
+		<value>在高塔地宫寻找通往下层的隐藏通道，进入不安的灵魂所在区域。</value>
+	</data>
+	<data name="MetaGem_Timewave_Notes" xml:space="preserve">
+		<value>在高塔隐藏的下层击败不安的灵魂。</value>
+	</data>
+	<data name="Ring_BurdenOfTheStargazer_Notes" xml:space="preserve">
+		<value>在高塔内寻找占星师的墓室，进入后搜寻。</value>
+	</data>
+	<data name="Ring_RingOfDeflection_Notes" xml:space="preserve">
+		<value>触发黑洞追逐后边躲避边检查沿途地面。</value>
+	</data>
+	<data name="Ring_FocusedJewel_Notes" xml:space="preserve">
+		<value>在黑洞追逐区域搜寻，小心被吸入。</value>
+	</data>
+	<data name="Ring_ExcessCoil_Notes" xml:space="preserve">
+		<value>引出 W.D. 109 后先别杀它，带它靠近入口的门，去停用的无人机旁拾取。</value>
+	</data>
+	<data name="MetaGem_Transpose_Notes" xml:space="preserve">
+		<value>击败 W.D. 109。若还想拿超额指圈，先把它引到入口开门。</value>
+	</data>
+	<data name="Amulet_InsulationDriver_Notes" xml:space="preserve">
+		<value>启动排水设施后水位会持续上升。沿梯子和平台快速搜寻，本轮只有一次机会。</value>
+	</data>
+	<data name="Ring_GeneratingBand_Notes" xml:space="preserve">
+		<value>启动排水设施后水位会持续上升。沿梯子和平台快速搜寻，本轮只有一次机会。</value>
+	</data>
+	<data name="Ring_SubterfugeLink_Notes" xml:space="preserve">
+		<value>涨水事件中，爬到第三架梯子后搜查箱子旁边。淹没后无法重来。</value>
+	</data>
+	<data name="Ring_BlackoutRing_Notes" xml:space="preserve">
+		<value>射击断线附近的罐子恢复供电，进门拾取。</value>
+	</data>
+	<data name="Ring_ReroutingCable_Notes" xml:space="preserve">
+		<value>沿断裂电线追到另一端，搜索隐藏通道。</value>
+	</data>
+	<data name="Ring_RingOfCrisis_Notes" xml:space="preserve">
+		<value>在储藏室事件中沿通道登到上层，检查地面。</value>
+	</data>
+	<data name="MetaGem_Disengage_Notes" xml:space="preserve">
+		<value>进入储藏室并击败畸变怪幼体。</value>
+	</data>
+	<data name="Ring_MomentumDriver_Notes" xml:space="preserve">
+		<value>在有巨型机械爪搬运静滞舱的房间搜寻。</value>
+	</data>
+	<data name="Weapon_AtomSplitter_Notes" xml:space="preserve">
+		<value>等机械爪抬起舱体，跳到舱体上，再跳到断裂的平台，沿通道进入。</value>
+	</data>
+	<data name="Mod_Bore_Notes" xml:space="preserve">
+		<value>在腐烂领域击败丑恶，带材料找麦凯布。</value>
+	</data>
+	<data name="Mod_PrismaticDriver_Notes" xml:space="preserve">
+		<value>在光谱中枢击败保管人之眼，带材料找麦凯布。</value>
+	</data>
+	<data name="Mod_SpaceCrabs_Notes" xml:space="preserve">
+		<value>在孵化体击败始祖，带材料找麦凯布。</value>
+	</data>
+	<data name="Amulet_RustedNavigatorsPendant_Notes" xml:space="preserve">
+		<value>在星语者的喘息前往首领战场上方，在尸体旁拾取。</value>
+	</data>
+	<data name="Mod_Helix_Notes" xml:space="preserve">
+		<value>在星语者的喘息击败星语者，带材料找麦凯布。</value>
+	</data>
+	<data name="Quest_Item_Extermination_AICore_Notes" xml:space="preserve">
+		<value>在沉睡的涅鲁德设施寻找生物控制纹饰，返回入口附近打开纹饰门。</value>
+	</data>
+	<data name="Amulet_ToxicReleaseValve_Notes" xml:space="preserve">
+		<value>在沉睡的涅鲁德设施取得生物控制纹饰，回到入口打开锁门。</value>
+	</data>
+	<data name="MetaGem_Failsafe_Notes" xml:space="preserve">
+		<value>在沉睡的涅鲁德设施启动控制室的清除程序，击败出现的 S.D. 0A7。</value>
+	</data>
+	<data name="Trait_Siphoner_Notes" xml:space="preserve">
+		<value>在沉睡的涅鲁德设施的倒计时结束前，亲手清空敌人。</value>
+	</data>
+	<data name="Trait_Leech_Notes" xml:space="preserve">
+		<value>需要联机。自己留在清除区，让队友在控制室启动清除程序，自己被清除时解锁。</value>
+	</data>
+	<data name="Ring_GalvanizedResupplyBand_Notes" xml:space="preserve">
+		<value>在大地图启动 3 个补给舱，在黑暗之渠恢复供电，回回收装置处领取。</value>
+	</data>
+	<data name="Amulet_DifferenceEngine_Notes" xml:space="preserve">
+		<value>在大地图启动 4 个补给舱，在黑暗之渠恢复供电，回回收装置处领取。</value>
+	</data>
+	<data name="Weapon_StarShot_Notes" xml:space="preserve">
+		<value>在大地图找齐 5 个补给舱并逐个启动。在黑暗之渠修好电源，回回收装置处领取。</value>
+	</data>
+	<data name="Relic_Consumable_CrystalHeart_Notes" xml:space="preserve">
+		<value>到黑暗之渠末端，把松脱的保险丝推回去，进开启的门。</value>
+	</data>
+	<data name="Ring_MetalDriver_Notes" xml:space="preserve">
+		<value>在无形者的地下室寻找旋转通道，检查纹饰附近的暗道。</value>
+	</data>
+	<data name="Weapon_RuptureCannon_Notes" xml:space="preserve">
+		<value>在无形者的地下室停在旋转通道中，等它转向隐藏房间，取纹饰打开终点的门。</value>
+	</data>
+	<data name="Trait_Fitness_Notes" xml:space="preserve">
+		<value>完成无形者的地下室的生存战。</value>
+	</data>
+	<data name="Armor_Head_SpaceWorker_Notes" xml:space="preserve">
+		<value>在虚空躯壳建筑末端用控制台释放舱中敌人，取得静滞舱纹饰，回起点房间二层开门。</value>
+	</data>
+	<data name="Armor_Body_SpaceWorker_Notes" xml:space="preserve">
+		<value>在虚空躯壳建筑末端用控制台释放舱中敌人，取得静滞舱纹饰，回起点房间二层开门。</value>
+	</data>
+	<data name="Armor_Legs_SpaceWorker_Notes" xml:space="preserve">
+		<value>在虚空躯壳建筑末端用控制台释放舱中敌人，取得静滞舱纹饰，回起点房间二层开门。</value>
+	</data>
+	<data name="Armor_Gloves_SpaceWorker_Notes" xml:space="preserve">
+		<value>在虚空躯壳建筑末端用控制台释放舱中敌人，取得静滞舱纹饰，回起点房间二层开门。</value>
+	</data>
+	<data name="MetaGem_Transference_Notes" xml:space="preserve">
+		<value>在虚空躯壳建筑进入可以互动的静滞舱，醒来后击败腐臭尸体。</value>
+	</data>
+	<data name="Ring_TightlyWoundCoil_Notes" xml:space="preserve">
+		<value>在虚空躯壳建筑开启静滞舱，搜查里面的僵尸。</value>
+	</data>
+	<data name="Amulet_Samoflange_Notes" xml:space="preserve">
+		<value>在不可见之塔收集两块能量电池，调整供电，进入原本锁住的房间。</value>
+	</data>
+	<data name="Ring_StoneOfContinuance_Notes" xml:space="preserve">
+		<value>探索不可见之塔，注意电梯和各层平台的岔路。</value>
+	</data>
+	<data name="MetaGem_Refunder_Notes" xml:space="preserve">
+		<value>在不可见之塔击败工程无人机阿尔法。</value>
+	</data>
+	<data name="Relic_Consumable_ShieldedHeart_Notes" xml:space="preserve">
+		<value>绕到不可见之塔雕像背后，装入能量电池，进入开启的门。</value>
+	</data>
+	<data name="Quest_Item_Train_AICore_Notes" xml:space="preserve">
+		<value>在终点站完成列车战。沿存档点旁暗道爬梯子，从车顶舱口进入第一节车厢。</value>
+	</data>
+	<data name="Weapon_AtomSmasher_Notes" xml:space="preserve">
+		<value>列车停下后从存档点附近电缆下钻过，爬梯子到车顶，进入车厢。</value>
+	</data>
+	<data name="Amulet_Hyperconductor_Notes" xml:space="preserve">
+		<value>在行驶中的列车上，上梯子前打破左侧障碍物，蹲下进入夹层。</value>
+	</data>
+	<data name="Trait_Footwork_Notes" xml:space="preserve">
+		<value>在终点站完成限时列车战。</value>
+	</data>
+	<data name="Ring_HardcoreMetalBand_Notes" xml:space="preserve">
+		<value>到泰坦领域坠毁飞船的驾驶室搜查。</value>
+	</data>
+	<data name="Weapon_PlasmaCutter_Notes" xml:space="preserve">
+		<value>戴上领航员头盔，进入泰坦领域的坠毁飞船，让舱门扫描你后进门。</value>
+	</data>
+	<data name="Armor_Head_PilotsHelm_Notes" xml:space="preserve">
+		<value>到开采中枢观察巨型活塞，趁活塞抬起钻入地洞，击败戴头盔的敌人。</value>
+	</data>
+	<data name="Amulet_DetonationTrigger_Notes" xml:space="preserve">
+		<value>在开采中枢找下方有洞的活塞，等它升起后跳入地下探索。</value>
+	</data>
+	<data name="Ring_BlastingCapRing_Notes" xml:space="preserve">
+		<value>在开采中枢找下方有洞的活塞，等它升起后跳入地下探索。</value>
+	</data>
+	<data name="Amulet_CoreBooster_Notes" xml:space="preserve">
+		<value>在升天尖塔下层的装置插入记忆核心 II 或礼仪密码，穿过第一道屏障。</value>
+	</data>
+	<data name="Weapon_PulseRifle_Notes" xml:space="preserve">
+		<value>本局需同时有终点站和沉睡的涅鲁德设施。分别取礼仪密码和记忆核心 II，回到保管人下方的装置，左右两槽都插满。</value>
+	</data>
+	<data name="Ring_PowerSaver_Notes" xml:space="preserve">
+		<value>在哨兵要塞乘坐通往沙哈拉的长电梯之前，检查附近的通道。</value>
+	</data>
+	<data name="Ring_MeteoriteShardRing_Notes" xml:space="preserve">
+		<value>到升天尖塔，在保管人下方找泽厄尔复制品，查看配方并兑换。</value>
+	</data>
+	<data name="Ring_Microcompressor_Notes" xml:space="preserve">
+		<value>到升天尖塔，在保管人下方找泽厄尔复制品，查看配方并兑换。</value>
+	</data>
+	<data name="Amulet_EnergyDiverter_Notes" xml:space="preserve">
+		<value>到升天尖塔，在保管人下方找泽厄尔复制品，查看配方并兑换。</value>
+	</data>
+	<data name="Relic_Consumable_SalvagedHeart_Notes" xml:space="preserve">
+		<value>到升天尖塔，在保管人下方找泽厄尔复制品，查看配方并兑换。</value>
+	</data>
+	<data name="Weapon_ViceGrips_Notes" xml:space="preserve">
+		<value>到升天尖塔，在保管人下方找泽厄尔复制品，查看配方并兑换。</value>
+	</data>
+	<data name="Amulet_RangeFinder_Notes" xml:space="preserve">
+		<value>到升天尖塔，在保管人下方找泽厄尔复制品，查看配方并兑换。</value>
+	</data>
+	<data name="Amulet_EffluviumEnhancer_Notes" xml:space="preserve">
+		<value>到升天尖塔，在保管人下方找泽厄尔复制品，查看配方并兑换。</value>
+	</data>
+	<data name="Ring_BurdenOfTheMariner_Notes" xml:space="preserve">
+		<value>到升天尖塔，在保管人下方找泽厄尔复制品，查看配方并兑换。</value>
+	</data>
+	<data name="Ring_SuppressionWard_Notes" xml:space="preserve">
+		<value>到升天尖塔，在保管人下方找泽厄尔复制品，查看配方并兑换。</value>
+	</data>
+	<data name="Weapon_Aphelion_Notes" xml:space="preserve">
+		<value>在永恒地平线塔内拿超载钥匙，插入首领战控制台后再击败沙哈拉。此分支会关闭本世界，先完成其他收集。</value>
+	</data>
+	<data name="Weapon_Nebula_Notes" xml:space="preserve">
+		<value>在遗忘监牢拒绝被达拉裟吞下，打败它，带材料找麦凯布。</value>
+	</data>
+	<data name="Item_HiddenContainer_Material_Engram_Engineer_Notes" xml:space="preserve">
+		<value>在万古地下室或永恒地平线沿毒雾边界找尖石地形。跳过缺口后向下找外星装置，再交给华莱士。</value>
+	</data>
+	<data name="Armor_Head_Engineer_Notes" xml:space="preserve">
+		<value>在万古地下室或永恒地平线沿毒雾边界寻找尖石地形，跳过缺口，在尸体旁拾取套装。附近下层还有工程师职业道具。</value>
+	</data>
+	<data name="Armor_Body_Engineer_Notes" xml:space="preserve">
+		<value>在万古地下室或永恒地平线沿毒雾边界寻找尖石地形，跳过缺口，在尸体旁拾取套装。附近下层还有工程师职业道具。</value>
+	</data>
+	<data name="Armor_Legs_Engineer_Notes" xml:space="preserve">
+		<value>在万古地下室或永恒地平线沿毒雾边界寻找尖石地形，跳过缺口，在尸体旁拾取套装。附近下层还有工程师职业道具。</value>
+	</data>
+	<data name="Armor_Gloves_Engineer_Notes" xml:space="preserve">
+		<value>在万古地下室或永恒地平线沿毒雾边界寻找尖石地形，跳过缺口，在尸体旁拾取套装。附近下层还有工程师职业道具。</value>
+	</data>
+	<data name="Amulet_BrewmastersCork_Notes" xml:space="preserve">
+		<value>洛斯曼随机掉落。进入存档标出的区域，沿岔路寻找紫色拾取光柱。没有固定坐标。</value>
+	</data>
+	<data name="Amulet_BirthrightOfTheLost_Notes" xml:space="preserve">
+		<value>洛斯曼随机掉落。进入存档标出的区域，沿岔路寻找紫色拾取光柱。没有固定坐标。</value>
+	</data>
+	<data name="Amulet_LegacyProtocol_Notes" xml:space="preserve">
+		<value>涅鲁德随机掉落。进入存档标出的区域，沿岔路寻找紫色拾取光柱。没有固定坐标。</value>
+	</data>
+	<data name="Amulet_SinisterTotem_Notes" xml:space="preserve">
+		<value>耶莎随机掉落。进入存档标出的区域，沿岔路寻找紫色拾取光柱。没有固定坐标。</value>
+	</data>
+	<data name="Amulet_WhisperingMarble_Notes" xml:space="preserve">
+		<value>洛斯曼随机掉落。进入存档标出的区域，沿岔路寻找紫色拾取光柱。没有固定坐标。</value>
+	</data>
+	<data name="Ring_ATaeriiBooster_Notes" xml:space="preserve">
+		<value>涅鲁德随机掉落。进入存档标出的区域，沿岔路寻找紫色拾取光柱。没有固定坐标。</value>
+	</data>
+	<data name="Ring_BrawlersPride_Notes" xml:space="preserve">
+		<value>耶莎随机掉落。进入存档标出的区域，沿岔路寻找紫色拾取光柱。没有固定坐标。</value>
+	</data>
+	<data name="Ring_DriedClayRing_Notes" xml:space="preserve">
+		<value>洛斯曼随机掉落。进入存档标出的区域，沿岔路寻找紫色拾取光柱。没有固定坐标。</value>
+	</data>
+	<data name="Ring_OfferingStone_Notes" xml:space="preserve">
+		<value>洛斯曼随机掉落。进入存档标出的区域，沿岔路寻找紫色拾取光柱。没有固定坐标。</value>
+	</data>
+	<data name="Ring_PainlessObsidian_Notes" xml:space="preserve">
+		<value>洛斯曼随机掉落。进入存档标出的区域，沿岔路寻找紫色拾取光柱。没有固定坐标。</value>
+	</data>
+	<data name="Ring_PowerComplex_Notes" xml:space="preserve">
+		<value>涅鲁德随机掉落。进入存档标出的区域，沿岔路寻找紫色拾取光柱。没有固定坐标。</value>
+	</data>
+	<data name="Ring_RedRingOfDeath_Notes" xml:space="preserve">
+		<value>洛斯曼随机掉落。进入存档标出的区域，沿岔路寻找紫色拾取光柱。没有固定坐标。</value>
+	</data>
+	<data name="Ring_RingOfTheVain_Notes" xml:space="preserve">
+		<value>洛斯曼随机掉落。进入存档标出的区域，沿岔路寻找紫色拾取光柱。没有固定坐标。</value>
+	</data>
+	<data name="Ring_RingOfTheCastaway_Notes" xml:space="preserve">
+		<value>在下水道的悬挂尸体房间爬到最高处拾取。</value>
+	</data>
+	<data name="Ring_ShadowOfMisery_Notes" xml:space="preserve">
+		<value>洛斯曼随机掉落。进入存档标出的区域，沿岔路寻找紫色拾取光柱。没有固定坐标。</value>
+	</data>
+	<data name="Ring_SoulShard_Notes" xml:space="preserve">
+		<value>耶莎随机掉落。进入存档标出的区域，沿岔路寻找紫色拾取光柱。没有固定坐标。</value>
+	</data>
+	<data name="Ring_WoodRing_Notes" xml:space="preserve">
+		<value>洛斯曼随机掉落。优先搜索存档标出的区域，没有固定坐标。</value>
+	</data>
+	<data name="Amulet_DeathSoakedIdol_Notes" xml:space="preserve">
+		<value>在庄园梦境中透过门找发光目标，连续五次拿到护符，避免被抓住。</value>
+	</data>
+	<data name="Mod_RingOfSpears_Notes" xml:space="preserve">
+		<value>在闪光回廊击败国王之刃布鲁恩，把材料交给麦凯布。</value>
+	</data>
+	<data name="Mod_CreepingMist_Notes" xml:space="preserve">
+		<value>击败失落女巫，带材料找麦凯布。</value>
+	</data>
+	<data name="MetaGem_Prophecy_Notes" xml:space="preserve">
+		<value>在堕落之路走到迷宫尽头，击败守护钥匙的畸变怪。</value>
+	</data>
+	<data name="MetaGem_Sleeper_Notes" xml:space="preserve">
+		<value>在秘密灯塔击败两只守护钥匙的畸变怪。</value>
+	</data>
+	<data name="Ring_LightHouseKeepersRing_Notes" xml:space="preserve">
+		<value>击败两只畸变怪拿灯塔钥匙，开灯塔楼上的门。想要下层的枪就保留钥匙。</value>
+	</data>
+	<data name="Weapon_RitualistScythe_Notes" xml:space="preserve">
+		<value>在被遗忘的公社摧毁两座祭坛。检查镰刀柄的顶端，装上刀刃。</value>
+	</data>
+	<data name="Armor_Head_Ritualist_Notes" xml:space="preserve">
+		<value>在凄凉海岸通往尼姆埃的长桥下，射断吊着尸体的绳子，搜查尸体。</value>
+	</data>
+	<data name="Armor_Body_Ritualist_Notes" xml:space="preserve">
+		<value>在凄凉海岸通往尼姆埃的长桥下，射断吊着尸体的绳子，搜查尸体。</value>
+	</data>
+	<data name="Armor_Legs_Ritualist_Notes" xml:space="preserve">
+		<value>在凄凉海岸通往尼姆埃的长桥下，射断吊着尸体的绳子，搜查尸体。</value>
+	</data>
+	<data name="Armor_Gloves_Ritualist_Notes" xml:space="preserve">
+		<value>在凄凉海岸通往尼姆埃的长桥下，射断吊着尸体的绳子，搜查尸体。</value>
+	</data>
+	<data name="Weapon_AbyssalHook_Notes" xml:space="preserve">
+		<value>从淹没之城附近的水井进入下水道，搜查怪物巢穴。</value>
+	</data>
+	<data name="MetaGem_Executor_Notes" xml:space="preserve">
+		<value>在凄凉海岸码头下的洞穴找到破布娃娃附近的敌人，击败小峡谷。</value>
+	</data>
+	<data name="MetaGem_Dreadful_Notes" xml:space="preserve">
+		<value>激怒凄凉海岸的传教士，击败出现的畸变怪。</value>
+	</data>
+	<data name="Armor_Head_TopHat_Notes" xml:space="preserve">
+		<value>从远处射落凄凉海岸传教士头上的帽子。</value>
+	</data>
+	<data name="MetaGem_Maelstrom_Notes" xml:space="preserve">
+		<value>从独一真皇的宫殿下层出口返回海岸，击败通向尼姆埃路上的畸变怪。</value>
+	</data>
+	<data name="Armor_Head_CrimsonGuard_Notes" xml:space="preserve">
+		<value>同一世界需要独一真皇和鎏金大厅。给红王子 3 枚绯红王硬币，击败独一真皇后回王座找红王子。</value>
+	</data>
+	<data name="Armor_Body_CrimsonGuard_Notes" xml:space="preserve">
+		<value>同一世界需要独一真皇和鎏金大厅。给红王子 3 枚绯红王硬币，击败独一真皇后回王座找红王子。</value>
+	</data>
+	<data name="Armor_Legs_CrimsonGuard_Notes" xml:space="preserve">
+		<value>同一世界需要独一真皇和鎏金大厅。给红王子 3 枚绯红王硬币，击败独一真皇后回王座找红王子。</value>
+	</data>
+	<data name="Armor_Gloves_CrimsonGuard_Notes" xml:space="preserve">
+		<value>同一世界需要独一真皇和鎏金大厅。给红王子 3 枚绯红王硬币，击败独一真皇后回王座找红王子。</value>
+	</data>
+	<data name="Weapon_Monarch_Notes" xml:space="preserve">
+		<value>在独一真皇的锤子完好时击杀他，带材料找麦凯布。</value>
+	</data>
+	<data name="Amulet_InsipidTalon_Notes" xml:space="preserve">
+		<value>无伤击败独一真皇，注意自己的爆炸和持续伤害也会破坏条件。</value>
+	</data>
+	<data name="Amulet_ZeroDivide_Notes" xml:space="preserve">
+		<value>涅鲁德随机掉落。进入存档标出的区域，沿岔路寻找紫色拾取光柱。没有固定坐标。</value>
+	</data>
+	<data name="Amulet_WornDogTags_Notes" xml:space="preserve">
+		<value>莉杜莎的结局确定后，回辉光谷地找士兵杰克。</value>
+	</data>
+	<data name="Amulet_ReedOfTheVaunnt_Notes" xml:space="preserve">
+		<value>耶莎随机掉落。进入存档标出的区域，沿岔路寻找紫色拾取光柱。没有固定坐标。</value>
+	</data>
+	<data name="Amulet_MagnifyingGlass_Notes" xml:space="preserve">
+		<value>洛斯曼随机掉落。进入存档标出的区域，沿岔路寻找紫色拾取光柱。没有固定坐标。</value>
+	</data>
+	<data name="Amulet_FragrantThorn_Notes" xml:space="preserve">
+		<value>耶莎随机掉落。进入存档标出的区域，沿岔路寻找紫色拾取光柱。没有固定坐标。</value>
+	</data>
+	<data name="Amulet_BeadsOfTheValorous_Notes" xml:space="preserve">
+		<value>耶莎随机掉落。进入存档标出的区域，沿岔路寻找紫色拾取光柱。没有固定坐标。</value>
+	</data>
+	<data name="Ring_ThalosEyelet_Notes" xml:space="preserve">
+		<value>耶莎随机掉落。进入存档标出的区域，沿岔路寻找紫色拾取光柱。没有固定坐标。</value>
+	</data>
+	<data name="Ring_SoulFeast_Notes" xml:space="preserve">
+		<value>耶莎随机掉落。进入存档标出的区域，沿岔路寻找紫色拾取光柱。没有固定坐标。</value>
+	</data>
+	<data name="Ring_SealedResinLoop_Notes" xml:space="preserve">
+		<value>耶莎随机掉落。进入存档标出的区域，沿岔路寻找紫色拾取光柱。没有固定坐标。</value>
+	</data>
+	<data name="Ring_RingOfOrdnance_Notes" xml:space="preserve">
+		<value>涅鲁德随机掉落。进入存档标出的区域，沿岔路寻找紫色拾取光柱。没有固定坐标。</value>
+	</data>
+	<data name="Ring_MatriarchsRing_Notes" xml:space="preserve">
+		<value>耶莎随机掉落。优先搜索存档标出的区域，没有固定坐标。</value>
+	</data>
+	<data name="Ring_KolketEyelet_Notes" xml:space="preserve">
+		<value>耶莎随机掉落。进入存档标出的区域，沿岔路寻找紫色拾取光柱。没有固定坐标。</value>
+	</data>
+	<data name="Ring_LeakingGemstone_Notes" xml:space="preserve">
+		<value>洛斯曼随机掉落。进入存档标出的区域，沿岔路寻找紫色拾取光柱。没有固定坐标。</value>
+	</data>
+	<data name="Ring_GulSignet_Notes" xml:space="preserve">
+		<value>耶莎随机掉落。进入存档标出的区域，沿岔路寻找紫色拾取光柱。没有固定坐标。</value>
+	</data>
+	<data name="Ring_ClosedLoop_Notes" xml:space="preserve">
+		<value>涅鲁德随机掉落。进入存档标出的区域，沿岔路寻找紫色拾取光柱。没有固定坐标。</value>
+	</data>
+	<data name="Ring_BlackSpinel_Notes" xml:space="preserve">
+		<value>洛斯曼随机掉落。进入存档标出的区域，沿岔路寻找紫色拾取光柱。没有固定坐标。</value>
+	</data>
+	<data name="Amulet_ProfaneSoulStone_Notes" xml:space="preserve">
+		<value>在危兽深渊尽头和使者交谈，接受它的力量。</value>
+	</data>
+	<data name="Ring_ConjurersCircle_Notes" xml:space="preserve">
+		<value>在危兽深渊的近路门和第三处根蔓中枢之间搜寻。</value>
+	</data>
+	<data name="Weapon_CrystalStaff_Notes" xml:space="preserve">
+		<value>在危兽深渊打完连续战斗，打开尽头的石棺。</value>
+	</data>
+	<data name="MetaGem_NearSighted_Notes" xml:space="preserve">
+		<value>在危兽深渊尽头拒绝接受力量，击败使者。</value>
+	</data>
+	<data name="Ring_RallyBand_Notes" xml:space="preserve">
+		<value>在辉光谷地经跳台进入隐蔽区域，和士兵杰克交谈。</value>
+	</data>
+	<data name="Ring_BurdenOfTheMason_Notes" xml:space="preserve">
+		<value>在辉光谷地乘电梯时观察井壁，从半途的洞口跳进去。</value>
+	</data>
+	<data name="MetaGem_FarSighted_Notes" xml:space="preserve">
+		<value>在辉光谷地找到并击败石翼潜伏者。</value>
+	</data>
+	<data name="Amulet_EchoOfTheForest_Notes" xml:space="preserve">
+		<value>先找叨沃接任务，分三轮收集三件三位一体信物，带回给他。</value>
+	</data>
+	<data name="Amulet_StoneshapersChisel_Notes" xml:space="preserve">
+		<value>受到莉杜莎的诅咒后，回古代穹顶听完巨型石像的对话。</value>
+	</data>
+	<data name="Armor_Head_Invoker_Notes" xml:space="preserve">
+		<value>打完第一座主线地宫，拉杆放下大石像，沿螺旋阶梯下行，穿过小门进入沙室。</value>
+	</data>
+	<data name="Armor_Body_Invoker_Notes" xml:space="preserve">
+		<value>打完第一座主线地宫，拉杆放下大石像，沿螺旋阶梯下行，穿过小门进入沙室。</value>
+	</data>
+	<data name="Armor_Gloves_Invoker_Notes" xml:space="preserve">
+		<value>打完第一座主线地宫，拉杆放下大石像，沿螺旋阶梯下行，穿过小门进入沙室。</value>
+	</data>
+	<data name="Armor_Legs_Invoker_Notes" xml:space="preserve">
+		<value>打完第一座主线地宫，拉杆放下大石像，沿螺旋阶梯下行，穿过小门进入沙室。</value>
+	</data>
+	<data name="Weapon_Thorn_Notes" xml:space="preserve">
+		<value>靠近闪耀洞穴的鸟蛋，别捡走。推进到辉光谷地听到鸟鸣后回巢，取材料找麦凯布。</value>
+	</data>
+	<data name="Weapon_TrinityCrossbow_Notes" xml:space="preserve">
+		<value>祈求者的初始武器。解锁后也可去 13 号实验区找布拉巴斯购买。</value>
+	</data>
+	<data name="MetaGem_PressurePoint_Notes" xml:space="preserve">
+		<value>在古代穹顶击败焦黑哨兵。</value>
+	</data>
+	<data name="Mod_Heatwave_Notes" xml:space="preserve">
+		<value>在荒废的工作室击败熔炉首领，带材料找麦凯布。</value>
+	</data>
+	<data name="Ring_BloodlessKingsVow_Notes" xml:space="preserve">
+		<value>点亮女神之息的五个火盆，未携带珍贵碎片时与碗互动，击败出现的断血继承者。</value>
+	</data>
+	<data name="Armor_Head_BloodlessCrown_Notes" xml:space="preserve">
+		<value>点亮女神之息的五个火盆，进正门在莉杜莎雕像下拾取。</value>
+	</data>
+	<data name="MetaGem_SearingWounds_Notes" xml:space="preserve">
+		<value>点亮女神之息的五个火盆，不带珍贵碎片和祭坛的碗互动，击败断血继承者。</value>
+	</data>
+	<data name="Relic_Consumable_BloodlessHeart_Notes" xml:space="preserve">
+		<value>在女神之息下层左侧走入深水洞，穿过尽头幻墙，乘电梯上到寝室。</value>
+	</data>
+	<data name="Weapon_Mirage_Notes" xml:space="preserve">
+		<value>点亮女神之息的五个火盆，在祭坛献上珍贵碎片，带材料找麦凯布。会改变莉杜莎结局。</value>
+	</data>
+	<data name="Armor_Head_Army_Notes" xml:space="preserve">
+		<value>在鹤立鸡群完成试炼，拉下第一根排水杆，返回水位下降的区域搜寻。</value>
+	</data>
+	<data name="Armor_Body_Army_Notes" xml:space="preserve">
+		<value>在鹤立鸡群完成试炼，拉下第一根排水杆，返回水位下降的区域搜寻。</value>
+	</data>
+	<data name="Armor_Gloves_Army_Notes" xml:space="preserve">
+		<value>在鹤立鸡群完成试炼，拉下第一根排水杆，返回水位下降的区域搜寻。</value>
+	</data>
+	<data name="Armor_Legs_Army_Notes" xml:space="preserve">
+		<value>在鹤立鸡群完成试炼，拉下第一根排水杆，返回水位下降的区域搜寻。</value>
+	</data>
+	<data name="Ring_FloodlitDiamond_Notes" xml:space="preserve">
+		<value>在鹤立鸡群第二段箭阵中找到隐藏的压力板，踩下后进入密室。</value>
+	</data>
+	<data name="Ring_DarkSeaArmadaCrest_Notes" xml:space="preserve">
+		<value>在鹤立鸡群第三间锯片室踩红色压力板，查看开启的暗道。</value>
+	</data>
+	<data name="MetaGem_Gladiator_Notes" xml:space="preserve">
+		<value>在鹤立鸡群首次出现锯片的试炼房踩机关，探索隐藏区域。</value>
+	</data>
+	<data name="Mod_FlyingBombTrap_Notes" xml:space="preserve">
+		<value>完成鹤立鸡群试炼，带陶瓷瓶找麦凯布。</value>
+	</data>
+	<data name="Amulet_MoonStone_Notes" xml:space="preserve">
+		<value>在月亮路径谜题内走向分岔路，探查正前方的隐藏路线。</value>
+	</data>
+	<data name="Ring_MarkOfTheDestroyer_Notes" xml:space="preserve">
+		<value>沿月亮路径解谜走到终点拾取。</value>
+	</data>
+	<data name="Ring_TokenOfFavor_Notes" xml:space="preserve">
+		<value>红鹿祭坛附近穿过破墙，走过粗树枝右转下洞，检查瀑布前雕像右侧。</value>
+	</data>
+	<data name="Amulet_CervineKeepsake_Notes" xml:space="preserve">
+		<value>戴上红鹿魔符靠近红鹿祭坛的雕像，进入暗门。</value>
+	</data>
+	<data name="MetaGem_ThousandCuts_Notes" xml:space="preserve">
+		<value>在红鹿祭坛激怒并击败树林守护者。</value>
+	</data>
+	<data name="Mod_AbrasiveRounds_Notes" xml:space="preserve">
+		<value>在土石竞技场击败石卫，带材料找麦凯布。</value>
+	</data>
+	<data name="Ring_RingOfSpirits_Notes" xml:space="preserve">
+		<value>在石柱大厅搭乘升起的石柱，跳进上方的幻墙。</value>
+	</data>
+	<data name="Ring_PanWarBand_Notes" xml:space="preserve">
+		<value>需要联机。一人踩住石柱大厅的压力板，另一人利用下降的石柱进入暗道。</value>
+	</data>
+	<data name="Ring_BurdenOfTheMesmer_Notes" xml:space="preserve">
+		<value>找沃尔特购买。在四处壁画前都与他充分交谈，成为朋友后价格会大幅降低。</value>
+	</data>
+	<data name="Ring_RavagersBargain_Notes" xml:space="preserve">
+		<value>找沃尔特，花费 500 废料购买。</value>
+	</data>
+	<data name="Ring_FeatheryBinding_Notes" xml:space="preserve">
+		<value>在四幅壁画前分别和沃尔特交谈到商店开放。解决莉杜莎事件后再找他。</value>
+	</data>
+	<data name="Amulet_SoulStone_Notes" xml:space="preserve">
+		<value>在危兽深渊取得渎魂石，交给迷宫的守卫净化。</value>
+	</data>
+	<data name="Relic_Consumable_ProfaneHeart_Notes" xml:space="preserve">
+		<value>带渎魂石去迷宫，拒绝守卫的净化提议，再回危兽深渊向使者复命。</value>
+	</data>
+	<data name="Ring_TearOfLydusa_Notes" xml:space="preserve">
+		<value>完成莉杜莎的任意结局后，回断血王座的战斗场地拾取。</value>
+	</data>
+	<data name="Armor_Head_MudtoothsHat_Notes" xml:space="preserve">
+		<value>完成失落的王国剧情，回 13 号实验区和泥牙交谈。</value>
+	</data>
+	<data name="Weapon_Monolith_Notes" xml:space="preserve">
+		<value>在断血王座击败莉杜莎，将她的眼睛交给麦凯布制作。</value>
+	</data>
+	<data name="Weapon_Polygun_Notes" xml:space="preserve">
+		<value>在战役迷宫中找齐并射击 13 个发光方块，再去隐藏祭坛取枪。</value>
+	</data>
+	<data name="Trait_Resolute_Notes" xml:space="preserve">
+		<value>受到莉杜莎诅咒后，死亡会留下石像。亲手打碎 15 尊旅行者石像。</value>
+	</data>
+	<data name="Amulet_CanineKeepsake_Notes" xml:space="preserve">
+		<value>耶莎随机掉落。进入存档标出的区域，沿岔路寻找紫色拾取光柱。没有固定坐标。</value>
+	</data>
+	<data name="Amulet_CrisisCore_Notes" xml:space="preserve">
+		<value>涅鲁德随机掉落，沿存档标出的区域寻找紫色光柱。</value>
+	</data>
+	<data name="Amulet_HangmansNoose_Notes" xml:space="preserve">
+		<value>洛斯曼随机掉落。进入存档标出的区域，沿岔路寻找紫色拾取光柱。没有固定坐标。</value>
+	</data>
+	<data name="Amulet_ReactionChain_Notes" xml:space="preserve">
+		<value>涅鲁德随机掉落，沿存档标出的区域寻找紫色光柱。</value>
+	</data>
+	<data name="Amulet_ZeroHour_Notes" xml:space="preserve">
+		<value>涅鲁德随机掉落。进入存档标出的区域，沿岔路寻找紫色拾取光柱。没有固定坐标。</value>
+	</data>
+	<data name="MetaGem_ChargedWounds_Notes" xml:space="preserve">
+		<value>在农艺区和枯萎墓地找齐原型的头、手臂、爪和记忆核心。保持核心红色，组装后击败原型。</value>
+	</data>
+	<data name="MetaGem_HiddenPower_Notes" xml:space="preserve">
+		<value>到 13 号实验区找叨沃，用 75 个圣物粉尘和 500 废料购买。</value>
+	</data>
+	<data name="MetaGem_VolatileStrike_Notes" xml:space="preserve">
+		<value>到 13 号实验区找叨沃，用 75 个圣物粉尘和 500 废料购买。</value>
+	</data>
+	<data name="Mod_HarvesterBots_Notes" xml:space="preserve">
+		<value>在碎料铸造厂击败涅鲁德收割者，带材料找麦凯布。</value>
+	</data>
+	<data name="Mod_Voidlight_Notes" xml:space="preserve">
+		<value>在黏液容器击败双首领，带材料找麦凯布。</value>
+	</data>
+	<data name="Ring_DemolitionCoil_Notes" xml:space="preserve">
+		<value>涅鲁德随机掉落。进入存档标出的区域，沿岔路寻找紫色拾取光柱。没有固定坐标。</value>
+	</data>
+	<data name="Ring_DetonatingCord_Notes" xml:space="preserve">
+		<value>涅鲁德随机掉落。进入存档标出的区域，沿岔路寻找紫色拾取光柱。没有固定坐标。</value>
+	</data>
+	<data name="Ring_EmpoweringLoop_Notes" xml:space="preserve">
+		<value>耶莎随机掉落。进入存档标出的区域，沿岔路寻找紫色拾取光柱。没有固定坐标。</value>
+	</data>
+	<data name="Ring_FeedingTube_Notes" xml:space="preserve">
+		<value>涅鲁德随机掉落。进入存档标出的区域，沿岔路寻找紫色拾取光柱。没有固定坐标。</value>
+	</data>
+	<data name="Ring_ImpactAugment_Notes" xml:space="preserve">
+		<value>涅鲁德随机掉落，沿存档标出的区域寻找紫色光柱。</value>
+	</data>
+	<data name="Ring_InfinityPocket_Notes" xml:space="preserve">
+		<value>涅鲁德随机掉落。进入存档标出的区域，沿岔路寻找紫色拾取光柱。没有固定坐标。</value>
+	</data>
+	<data name="Ring_NanoFiberStrand_Notes" xml:space="preserve">
+		<value>涅鲁德随机掉落。进入存档标出的区域，沿岔路寻找紫色拾取光柱。没有固定坐标。</value>
+	</data>
+	<data name="Ring_NightmareSigil_Notes" xml:space="preserve">
+		<value>洛斯曼随机掉落。进入存档标出的区域，沿岔路寻找紫色拾取光柱。没有固定坐标。</value>
+	</data>
+	<data name="Ring_RingOfBones_Notes" xml:space="preserve">
+		<value>耶莎随机掉落。进入存档标出的区域，沿岔路寻找紫色拾取光柱。没有固定坐标。</value>
+	</data>
+	<data name="Ring_ShieldAlternator_Notes" xml:space="preserve">
+		<value>涅鲁德随机掉落，沿存档标出的区域寻找紫色光柱。</value>
+	</data>
+	<data name="Ring_SpiritAlternator_Notes" xml:space="preserve">
+		<value>找齐原型的头、手臂、爪和记忆核心。检查核心并切换到蓝色，再到维修实验室组装。</value>
+	</data>
+	<data name="Ring_StoneOfRevelation_Notes" xml:space="preserve">
+		<value>洛斯曼随机掉落。进入存档标出的区域，沿岔路寻找紫色拾取光柱。没有固定坐标。</value>
+	</data>
+	<data name="Ring_ToleranceBand_Notes" xml:space="preserve">
+		<value>涅鲁德随机掉落。进入存档标出的区域，沿岔路寻找紫色拾取光柱。没有固定坐标。</value>
+	</data>
+	<data name="Ring_TransientCord_Notes" xml:space="preserve">
+		<value>涅鲁德随机掉落。进入存档标出的区域，沿岔路寻找紫色拾取光柱。没有固定坐标。</value>
+	</data>
+	<data name="Trait_Barrier_Notes" xml:space="preserve">
+		<value>装备护卫者心痕即可使用。把护卫者升到 10 级后，其他职业也可使用。</value>
+	</data>
+	<data name="Trait_Insight_Notes" xml:space="preserve">
+		<value>在黑暗的视界中保留至少一个首领分身，进入融合并击败最终首领。</value>
+	</data>
+	<data name="Quest_Hidden_Item_SparkWard13_Notes" xml:space="preserve">
+		<value>和火花交谈，答应带它回家。击败黑暗的视界最终首领后，在纳米镀层套装附近再与它交谈，让它返回 13 号实验区。</value>
+	</data>
+	<data name="MetaGem_Detonator_Notes" xml:space="preserve">
+		<value>从农艺区中央湖面低空滑翔穿过洞口，击败星界收割者。</value>
+	</data>
+	<data name="Trait_Preservation_Notes" xml:space="preserve">
+		<value>在农艺区和枯萎墓地找齐三根紫色立柱，操作控制台并击退敌群，逐一恢复供电。</value>
+	</data>
+	<data name="Ring_BreachAccelerator_Notes" xml:space="preserve">
+		<value>在农艺区首次滑翔的落点附近回头，沿岔路返回搜寻。</value>
+	</data>
+	<data name="Ring_DisasterConverter_Notes" xml:space="preserve">
+		<value>先与起点的轨道车互动，再从农艺区内的世界之石传送回起点搜寻。</value>
+	</data>
+	<data name="Ring_SecurityHalfMeasure_Notes" xml:space="preserve">
+		<value>从枯萎墓地破败礼堂附近起飞，沿左侧悬崖绕行到背面的平台。</value>
+	</data>
+	<data name="Weapon_HarvesterScythe_Notes" xml:space="preserve">
+		<value>在农艺区中央湖泊低空滑行，钻入隐藏的洞穴，搜查尸体。</value>
+	</data>
+	<data name="Relic_Consumable_LatentHeart_Notes" xml:space="preserve">
+		<value>同一世界集齐记忆核心 II 和礼仪密码，插入农艺区控制台，穿过两道紫色屏障。</value>
+	</data>
+	<data name="Weapon_RepairTool_Notes" xml:space="preserve">
+		<value>在农艺区的控制台插入记忆核心 II 或礼仪密码，进入两道紫色屏障间的通道。</value>
+	</data>
+	<data name="Armor_Head_Warden_Notes" xml:space="preserve">
+		<value>在枯萎墓地从园丁左侧走到滑翔机，飞向右下方平台，进入走廊旁的房间。</value>
+	</data>
+	<data name="Armor_Body_Warden_Notes" xml:space="preserve">
+		<value>在枯萎墓地从园丁左侧走到滑翔机，飞向右下方平台，进入走廊旁的房间。</value>
+	</data>
+	<data name="Armor_Gloves_Warden_Notes" xml:space="preserve">
+		<value>在枯萎墓地从园丁左侧走到滑翔机，飞向右下方平台，进入走廊旁的房间。</value>
+	</data>
+	<data name="Armor_Legs_Warden_Notes" xml:space="preserve">
+		<value>在枯萎墓地从园丁左侧走到滑翔机，飞向右下方平台，进入走廊旁的房间。</value>
+	</data>
+	<data name="Item_HiddenContainer_Material_Engram_Warden_Notes" xml:space="preserve">
+		<value>从枯萎墓地园丁旁滑翔进入峡谷，出峡谷右转，乘气流升到洞口，过桥向下取风化装置，带回给华莱士。</value>
+	</data>
+	<data name="Amulet_RelayDevice_Notes" xml:space="preserve">
+		<value>在枯萎墓地温室旁乘最近的滑翔机，起飞后立刻向右下方滑行。</value>
+	</data>
+	<data name="Weapon_Genesis_Notes" xml:space="preserve">
+		<value>在枯萎墓地温室附近寻找隐藏的保险库，按门上的符号解锁。</value>
+	</data>
+	<data name="Ring_CustodiansBastion_Notes" xml:space="preserve">
+		<value>先破坏至少一处黑色菱形装置，与园丁交谈至重复。击败最终首领后再回来交谈。</value>
+	</data>
+	<data name="Weapon_DarkMatterGauntlets_Notes" xml:space="preserve">
+		<value>先摧毁至少一个分身，再去融合击败最终首领，带黑色物质找麦凯布。</value>
+	</data>
+	<data name="Weapon_Monorail_Notes" xml:space="preserve">
+		<value>两个分身都保留，直接前往融合击败最终首领，拿材料找麦凯布。与暗物质护手二选一。</value>
+	</data>
+	<data name="Armor_Head_NerudWarrior_Notes" xml:space="preserve">
+		<value>从物流桥最后一个存档点下楼，穿过列车轨道，检查对面的隐藏路线。</value>
+	</data>
+	<data name="Armor_Body_NerudWarrior_Notes" xml:space="preserve">
+		<value>从物流桥最后一个存档点下楼，穿过列车轨道，检查对面的隐藏路线。</value>
+	</data>
+	<data name="Armor_Gloves_NerudWarrior_Notes" xml:space="preserve">
+		<value>从物流桥最后一个存档点下楼，穿过列车轨道，检查对面的隐藏路线。</value>
+	</data>
+	<data name="Armor_Legs_NerudWarrior_Notes" xml:space="preserve">
+		<value>从物流桥最后一个存档点下楼，穿过列车轨道，检查对面的隐藏路线。</value>
+	</data>
+	<data name="MetaGem_HyperCharger_Notes" xml:space="preserve">
+		<value>在物流桥击败虚空融合体。</value>
+	</data>
+	<data name="Amulet_BrazenAlloy_Notes" xml:space="preserve">
+		<value>通过物流桥第一段横穿列车轨道的跳台后，检查尽头。</value>
+	</data>
+	<data name="Ring_BurdenOfTheExcavator_Notes" xml:space="preserve">
+		<value>完成物流桥，前往末端领取。</value>
+	</data>
+	<data name="Ring_SiphonFilter_Notes" xml:space="preserve">
+		<value>从物流桥最后一个小存档点出发，打碎挡路容器再向里走。</value>
+	</data>
+	<data name="MetaGem_SuperHeated_Notes" xml:space="preserve">
+		<value>通关停滞工厂后，返回第一个小存档点，进入右侧新开放的门，击败哨兵。</value>
+	</data>
+	<data name="Amulet_ExhaustValve_Notes" xml:space="preserve">
+		<value>在停滞工厂毒气室最后一段，钻进右侧角落的舱口。</value>
+	</data>
+	<data name="Trait_Perception_Notes" xml:space="preserve">
+		<value>在停滞工厂尽头启动控制台。</value>
+	</data>
+	<data name="Amulet_ShortCircuit_Notes" xml:space="preserve">
+		<value>用电击武器向断开的电缆供电，依次打开电路谜题的门，进入最后一间。</value>
+	</data>
+	<data name="Ring_CombatShieldGenerator_Notes" xml:space="preserve">
+		<value>用电击武器向断开的电缆供电，进入电路谜题第二间上锁的房间。</value>
+	</data>
+	<data name="Ring_BurdenOfTheProtector_Notes" xml:space="preserve">
+		<value>第一次通过安保无人机迷宫时全程避免被发现。失败后本轮可能无法再拿。</value>
+	</data>
+	<data name="Ring_BypassPrimer_Notes" xml:space="preserve">
+		<value>进入安保无人机迷宫，绕开扫描范围并搜寻岔路。</value>
+	</data>
+	<data name="MetaGem_Insulator_Notes" xml:space="preserve">
+		<value>在威克圣院阅览室先插入指令球再启动控制台，完成电梯战，击败出现的幽灵。</value>
+	</data>
+	<data name="Mod_ShieldingShot_Notes" xml:space="preserve">
+		<value>让威克圣院阅览室的电梯先上升，钻进底部暗道，拿离子棒找麦凯布。</value>
+	</data>
+	<data name="Amulet_EchoChamber_Notes" xml:space="preserve">
+		<value>不放指令球，直接启动控制台，完成电梯战。与清除光环二选一。</value>
+	</data>
+	<data name="Ring_ClearHalo_Notes" xml:space="preserve">
+		<value>乘右侧单块六边形电梯拿指令球，放入装置再启动控制台，完成电梯战。</value>
+	</data>
+	<data name="MetaGem_Repercussion_Notes" xml:space="preserve">
+		<value>将作物样本种在红色雕像旁，击败出现的敌人。</value>
+	</data>
+	<data name="Relic_Consumable_GossamerHeart_Notes" xml:space="preserve">
+		<value>将作物样本种在蓝色雕像旁，离开区域后返回拾取。</value>
+	</data>
+	<data name="Amulet_QuantumMemory_Notes" xml:space="preserve">
+		<value>从作物样本所在层乘电梯向下，在下层搜寻。</value>
+	</data>
+	<data name="Armor_Head_Invader_Notes" xml:space="preserve">
+		<value>从灰烬荒原第一块世界之石下到公路，贴左走到水泥墙，钻过缝隙进入仓库，登高跳到隐藏平台。</value>
+	</data>
+	<data name="Armor_Body_Invader_Notes" xml:space="preserve">
+		<value>从灰烬荒原第一块世界之石下到公路，贴左走到水泥墙，钻过缝隙进入仓库，登高跳到隐藏平台。</value>
+	</data>
+	<data name="Armor_Gloves_Invader_Notes" xml:space="preserve">
+		<value>从灰烬荒原第一块世界之石下到公路，贴左走到水泥墙，钻过缝隙进入仓库，登高跳到隐藏平台。</value>
+	</data>
+	<data name="Armor_Legs_Invader_Notes" xml:space="preserve">
+		<value>从灰烬荒原第一块世界之石下到公路，贴左走到水泥墙，钻过缝隙进入仓库，登高跳到隐藏平台。</value>
+	</data>
+	<data name="Amulet_AnkhOfPower_Notes" xml:space="preserve">
+		<value>火车场战斗结束后，从第二个小存档点进入右侧有 ULTHANE 标志的建筑，上楼拾取。</value>
+	</data>
+	<data name="Relic_Consumable_ResonatingHeart_Notes" xml:space="preserve">
+		<value>在灰烬荒原第一个小存档点旁进入侧房，从地洞向下两层。</value>
+	</data>
+	<data name="Weapon_Katana_Notes" xml:space="preserve">
+		<value>走灰烬荒原起点左侧仓库路线，钻过墙缝，从上层跳到枯木套装旁的平台。</value>
+	</data>
+	<data name="Ring_ZaniasMalice_Notes" xml:space="preserve">
+		<value>从灰烬荒原第一个小存档点走向下坡，蹲下钻过墙上的小洞。</value>
+	</data>
+	<data name="Ring_HaymakersRing_Notes" xml:space="preserve">
+		<value>在火车场最左侧穿过车厢，检查车后的区域。</value>
+	</data>
+	<data name="Ring_DyingEmber_Notes" xml:space="preserve">
+		<value>通过火车场后进入右侧有 ULTHANE 标志的建筑，从地面破洞下去搜寻。</value>
+	</data>
+	<data name="Weapon_Hellfire_Notes" xml:space="preserve">
+		<value>在灰烬荒原穿过中空的树根，绕到翻倒的卡车旁拾取。</value>
+	</data>
+	<data name="Trait_Handling_Notes" xml:space="preserve">
+		<value>从灰烬荒原第一个小存档点下坡，穿过雾门，守住火车场。</value>
+	</data>
+	<data name="Ring_ReapingStone_Notes" xml:space="preserve">
+		<value>在灰烬荒原起点左侧的仓库里探索，注意上层能跳过去的地方。</value>
+	</data>
+	<data name="Mod_Defrag_Notes" xml:space="preserve">
+		<value>在灰烬荒原击败癌殇，带材料找麦凯布。</value>
+	</data>
+	<data name="Amulet_EscalationProtocol_Notes" xml:space="preserve">
+		<value>在腐败港湾货船上完成防守战，沿底层右侧出口走到空地，检查石化的根蔓生物。</value>
+	</data>
+	<data name="Ring_KineticCycleStone_Notes" xml:space="preserve">
+		<value>在腐败港湾前往毒液之前的最后一个存档点，检查楼梯下方。</value>
+	</data>
+	<data name="Ring_FlyweightsSting_Notes" xml:space="preserve">
+		<value>在腐败港湾检查货运集装箱内部。</value>
+	</data>
+	<data name="Ring_ProbabilityCord_Notes" xml:space="preserve">
+		<value>完成货船防守后，在最后一段楼梯处沿右边树根走到尽头跳下。</value>
+	</data>
+	<data name="Item_HiddenContainer_Material_Engram_Invader_Notes" xml:space="preserve">
+		<value>用捕梦者攻击腐败港湾空地上的石化生物，使用梦境道具。击败梦中首领取木刀，交给华莱士。</value>
+	</data>
+	<data name="Mod_Skewer_Notes" xml:space="preserve">
+		<value>在腐败港湾击败毒液，带材料找麦凯布。</value>
+	</data>
+	<data name="MetaGem_Supercharger_Notes" xml:space="preserve">
+		<value>用捕梦者从腐败港湾的石化生物取得梦境道具，进入暮光谷并击败首领。</value>
+	</data>
+	<data name="Relic_Consumable_DecayedHeart_Notes" xml:space="preserve">
+		<value>在腐败港湾入口的两道大型树根之间寻找小路。</value>
+	</data>
+	<data name="Trait_Chakra_Notes" xml:space="preserve">
+		<value>在腐败港湾登上货船并完成防守战。</value>
+	</data>
+	<data name="Weapon_DecayedClaws_Notes" xml:space="preserve">
+		<value>完成货船防守后，沿最后一段楼梯右侧的树根跳下，钻过荆棘缝隙。</value>
+	</data>
+	<data name="Amulet_CessationBulbel_Notes" xml:space="preserve">
+		<value>在 13 号实验区把作物样本和尼姆埃染血的誓言喂给根蔓荆棘。</value>
+	</data>
+	<data name="Weapon_HuntingPistol_Notes" xml:space="preserve">
+		<value>回 13 号实验区找布拉巴斯，花费 1,000 废料购买。</value>
+	</data>
+	<data name="Weapon_Magnum_Notes" xml:space="preserve">
+		<value>到 13 号实验区找布拉巴斯，花费 1,000 废料购买。</value>
+	</data>
+	<data name="Weapon_Repeater_Rusty_Notes" xml:space="preserve">
+		<value>新角色开始教学流程时自动取得。</value>
+	</data>
+	<data name="Weapon_Repeater_Notes" xml:space="preserve">
+		<value>到 13 号实验区找布拉巴斯，花费 1,000 废料购买。</value>
+	</data>
+	<data name="Weapon_Revolver_Notes" xml:space="preserve">
+		<value>回 13 号实验区找布拉巴斯，花费 1,000 废料购买。</value>
+	</data>
+	<data name="Weapon_ServicePistol_Notes" xml:space="preserve">
+		<value>回 13 号实验区找布拉巴斯，花费 1,000 废料购买。</value>
+	</data>
+	<data name="Weapon_AssaultRifle_Notes" xml:space="preserve">
+		<value>回 13 号实验区找布拉巴斯，花费 1,000 废料购买。</value>
+	</data>
+	<data name="Weapon_CoachGun_Notes" xml:space="preserve">
+		<value>回 13 号实验区找布拉巴斯，花费 1,000 废料购买。</value>
+	</data>
+	<data name="Weapon_LeverAction_Notes" xml:space="preserve">
+		<value>回 13 号实验区找布拉巴斯，花费 1,000 废料购买。</value>
+	</data>
+	<data name="Weapon_LeverAction_Rusty_Notes" xml:space="preserve">
+		<value>新角色开始教学流程时自动取得。</value>
+	</data>
+	<data name="Weapon_LMG_Notes" xml:space="preserve">
+		<value>回 13 号实验区找布拉巴斯，花费 1,000 废料购买。</value>
+	</data>
+	<data name="Weapon_Hatchet_Notes" xml:space="preserve">
+		<value>到 13 号实验区找布拉巴斯，花费 500 废料购买。</value>
+	</data>
+	<data name="Weapon_Flail_Notes" xml:space="preserve">
+		<value>到 13 号实验区找布拉巴斯，花费 500 废料购买。</value>
+	</data>
+	<data name="Weapon_Greatsword_Notes" xml:space="preserve">
+		<value>到 13 号实验区找布拉巴斯，花费 500 废料购买。</value>
+	</data>
+	<data name="Weapon_MachinePistol_Notes" xml:space="preserve">
+		<value>回 13 号实验区找布拉巴斯，花费 1,000 废料购买。</value>
+	</data>
+	<data name="Weapon_Huntmaster_Notes" xml:space="preserve">
+		<value>回 13 号实验区找布拉巴斯，花费 1,000 废料购买。</value>
+	</data>
+	<data name="Weapon_Sword_Notes" xml:space="preserve">
+		<value>到 13 号实验区找布拉巴斯，花费 500 废料购买。</value>
+	</data>
+	<data name="Weapon_Scythe_Notes" xml:space="preserve">
+		<value>到 13 号实验区找布拉巴斯，花费 500 废料购买。</value>
+	</data>
+	<data name="Weapon_Claws_Notes" xml:space="preserve">
+		<value>到 13 号实验区找布拉巴斯，花费 500 废料购买。</value>
+	</data>
+	<data name="Weapon_Hammer_Notes" xml:space="preserve">
+		<value>到 13 号实验区找布拉巴斯，花费 500 废料购买。</value>
+	</data>
+	<data name="Weapon_Spear_Notes" xml:space="preserve">
+		<value>到 13 号实验区找布拉巴斯，花费 500 废料购买。</value>
+	</data>
+	<data name="Weapon_Staff_Notes" xml:space="preserve">
+		<value>到 13 号实验区找布拉巴斯，花费 500 废料购买。</value>
+	</data>
+	<data name="Weapon_KnuckleDusters_Notes" xml:space="preserve">
+		<value>到 13 号实验区找布拉巴斯，花费 500 废料购买。</value>
+	</data>
+	<data name="Weapon_AutoShotgun_Notes" xml:space="preserve">
+		<value>回 13 号实验区找布拉巴斯，花费 1,000 废料购买。</value>
+	</data>
+	<data name="Weapon_SniperRifle_Notes" xml:space="preserve">
+		<value>回 13 号实验区找布拉巴斯，花费 1,000 废料购买。</value>
+	</data>
+	<data name="Weapon_BasicShovel_Notes" xml:space="preserve">
+		<value>到 13 号实验区找布拉巴斯，花费 500 废料购买。</value>
+	</data>
+	<data name="Weapon_BlackGreatsword_Notes" xml:space="preserve">
+		<value>和麦凯布对话交出黑色金属条，过一段时间再找她取剑。通过对话领取。</value>
+	</data>
+	<data name="Ring_RingOfTheAdmiral_Notes" xml:space="preserve">
+		<value>回 13 号实验区找雷吉，花费 500 废料购买。</value>
+	</data>
+	<data name="Ring_AcidStone_Notes" xml:space="preserve">
+		<value>回 13 号实验区找雷吉，花费 500 废料购买。</value>
+	</data>
+	<data name="Ring_PhantomPain_Notes" xml:space="preserve">
+		<value>回 13 号实验区找雷吉，花费 500 废料购买。</value>
+	</data>
+	<data name="Relic_Consumable_ConstrainedHeart_Notes" xml:space="preserve">
+		<value>累计击败 15 个世界首领后，去找卡莎购买。</value>
+	</data>
+	<data name="Armor_Head_Gunslinger_Notes" xml:space="preserve">
+		<value>回 13 号实验区找护甲商人低语，花费 400 废料购买。</value>
+	</data>
+	<data name="Armor_Body_Gunslinger_Notes" xml:space="preserve">
+		<value>回 13 号实验区找护甲商人低语，花费 1,150 废料购买。</value>
+	</data>
+	<data name="Armor_Gloves_Gunslinger_Notes" xml:space="preserve">
+		<value>回 13 号实验区找护甲商人低语，花费 350 废料购买。</value>
+	</data>
+	<data name="Armor_Legs_Gunslinger_Notes" xml:space="preserve">
+		<value>回 13 号实验区找护甲商人低语，花费 825 废料购买。</value>
+	</data>
+	<data name="Armor_Head_Challenger_Notes" xml:space="preserve">
+		<value>回 13 号实验区找护甲商人低语，花费 425 废料购买。</value>
+	</data>
+	<data name="Armor_Body_Challenger_Notes" xml:space="preserve">
+		<value>回 13 号实验区找护甲商人低语，花费 1,150 废料购买。</value>
+	</data>
+	<data name="Armor_Gloves_Challenger_Notes" xml:space="preserve">
+		<value>回 13 号实验区找护甲商人低语，花费 350 废料购买。</value>
+	</data>
+	<data name="Armor_Legs_Challenger_Notes" xml:space="preserve">
+		<value>回 13 号实验区找护甲商人低语，花费 825 废料购买。</value>
+	</data>
+	<data name="Armor_Head_Handler_Notes" xml:space="preserve">
+		<value>回 13 号实验区找护甲商人低语，花费 425 废料购买。</value>
+	</data>
+	<data name="Armor_Body_Handler_Notes" xml:space="preserve">
+		<value>回 13 号实验区找护甲商人低语，花费 1,150 废料购买。</value>
+	</data>
+	<data name="Armor_Gloves_Handler_Notes" xml:space="preserve">
+		<value>回 13 号实验区找护甲商人低语，花费 350 废料购买。</value>
+	</data>
+	<data name="Armor_Legs_Handler_Notes" xml:space="preserve">
+		<value>回 13 号实验区找护甲商人低语，花费 825 废料购买。</value>
+	</data>
+	<data name="Armor_Head_Hunter_Notes" xml:space="preserve">
+		<value>回 13 号实验区找护甲商人低语，花费 425 废料购买。</value>
+	</data>
+	<data name="Armor_Body_Hunter_Notes" xml:space="preserve">
+		<value>回 13 号实验区找护甲商人低语，花费 1,150 废料购买。</value>
+	</data>
+	<data name="Armor_Gloves_Hunter_Notes" xml:space="preserve">
+		<value>回 13 号实验区找护甲商人低语，花费 350 废料购买。</value>
+	</data>
+	<data name="Armor_Legs_Hunter_Notes" xml:space="preserve">
+		<value>回 13 号实验区找护甲商人低语，花费 825 废料购买。</value>
+	</data>
+	<data name="Armor_Head_Medic_Notes" xml:space="preserve">
+		<value>回 13 号实验区找护甲商人低语，花费 425 废料购买。</value>
+	</data>
+	<data name="Armor_Body_Medic_Notes" xml:space="preserve">
+		<value>回 13 号实验区找护甲商人低语，花费 1,150 废料购买。</value>
+	</data>
+	<data name="Armor_Gloves_Medic_Notes" xml:space="preserve">
+		<value>回 13 号实验区找护甲商人低语，花费 350 废料购买。</value>
+	</data>
+	<data name="Armor_Legs_Medic_Notes" xml:space="preserve">
+		<value>回 13 号实验区找护甲商人低语，花费 825 废料购买。</value>
+	</data>
+	<data name="Ring_AnastasijasInspiration_Notes" xml:space="preserve">
+		<value>回 13 号实验区找护甲商人低语，花费 3,000 废料购买。</value>
+	</data>
+	<data name="Armor_Head_WeldingGoggles_Notes" xml:space="preserve">
+		<value>回 13 号实验区找护甲商人低语，花费 500 废料购买。</value>
+	</data>
+	<data name="Mod_ConcussiveShot_Notes" xml:space="preserve">
+		<value>教学时击败根蔓螳螂，把材料交给麦凯布制作。其他初始改装可以向她购买。</value>
+	</data>
+	<data name="Mod_ScrapShot_Notes" xml:space="preserve">
+		<value>教学时击败根蔓螳螂，把材料交给麦凯布制作。其他初始改装可以向她购买。</value>
+	</data>
+	<data name="Mod_HealingShot_Notes" xml:space="preserve">
+		<value>教学时击败根蔓螳螂，把材料交给麦凯布制作。其他初始改装可以向她购买。</value>
+	</data>
+	<data name="Mod_Hotshot_Notes" xml:space="preserve">
+		<value>教学时击败根蔓螳螂，把材料交给麦凯布制作。其他初始改装可以向她购买。</value>
+	</data>
+	<data name="MetaGem_Battery_Notes" xml:space="preserve">
+		<value>在 13 号实验区找叨沃，用 75 个圣物粉尘和 500 废料购买。</value>
+	</data>
+	<data name="MetaGem_DeadlyCalm_Notes" xml:space="preserve">
+		<value>在 13 号实验区找叨沃，用 75 个圣物粉尘和 500 废料购买。</value>
+	</data>
+	<data name="MetaGem_Dervish_Notes" xml:space="preserve">
+		<value>在 13 号实验区找叨沃，用 75 个圣物粉尘和 500 废料购买。</value>
+	</data>
+	<data name="MetaGem_Feedback_Notes" xml:space="preserve">
+		<value>在 13 号实验区找叨沃，用 75 个圣物粉尘和 500 废料购买。</value>
+	</data>
+	<data name="MetaGem_Harmonizer_Notes" xml:space="preserve">
+		<value>在 13 号实验区找叨沃，用 75 个圣物粉尘和 500 废料购买。</value>
+	</data>
+	<data name="MetaGem_Resentment_Notes" xml:space="preserve">
+		<value>在 13 号实验区找叨沃，用 75 个圣物粉尘和 500 废料购买。</value>
+	</data>
+	<data name="MetaGem_ShieldBreaker_Notes" xml:space="preserve">
+		<value>在 13 号实验区找叨沃，用 75 个圣物粉尘和 500 废料购买。</value>
+	</data>
+	<data name="MetaGem_Slayer_Notes" xml:space="preserve">
+		<value>在 13 号实验区找叨沃，用 75 个圣物粉尘和 500 废料购买。</value>
+	</data>
+	<data name="MetaGem_WeaponLord_Notes" xml:space="preserve">
+		<value>在 13 号实验区找叨沃，用 75 个圣物粉尘和 500 废料购买。</value>
+	</data>
+	<data name="MetaGem_TaintedBlade_Notes" xml:space="preserve">
+		<value>在 13 号实验区找叨沃，用 75 个圣物粉尘和 500 废料购买。</value>
+	</data>
+	<data name="MetaGem_FetidWounds_Notes" xml:space="preserve">
+		<value>在 13 号实验区找叨沃，用 75 个圣物粉尘和 500 废料购买。</value>
+	</data>
+	<data name="MetaGem_BattleMage_Notes" xml:space="preserve">
+		<value>在 13 号实验区找叨沃，用 75 个圣物粉尘和 500 废料购买。</value>
+	</data>
+	<data name="MetaGem_Spellweaver_Notes" xml:space="preserve">
+		<value>在 13 号实验区找叨沃购买。</value>
+	</data>
+	<data name="Weapon_CorruptedAphelion_Notes" xml:space="preserve">
+		<value>带上原版「远日点」和 10 个腐化碎片，到 13 号实验区找叨沃转换。会消耗原武器。</value>
+	</data>
+	<data name="Weapon_CorruptedDeceit_Notes" xml:space="preserve">
+		<value>带上原版「谎言」和 10 个腐化碎片，到 13 号实验区找叨沃转换。会消耗原武器。</value>
+	</data>
+	<data name="Weapon_CorruptedMerciless_Notes" xml:space="preserve">
+		<value>带上原版「无情」和 10 个腐化碎片，到 13 号实验区找叨沃转换。会消耗原武器。</value>
+	</data>
+	<data name="Weapon_CorruptedMeridian_Notes" xml:space="preserve">
+		<value>带上原版「巅峰」和 10 个腐化碎片，到 13 号实验区找叨沃转换。会消耗原武器。</value>
+	</data>
+	<data name="Weapon_CorruptedRunePistol_Notes" xml:space="preserve">
+		<value>带上原版「符文手枪」和 10 个腐化碎片，到 13 号实验区找叨沃转换。会消耗原武器。</value>
+	</data>
+	<data name="Amulet_ChefMedal_Notes" xml:space="preserve">
+		<value>完成杜安的肉类、鸡蛋和麻醉剂三种食谱后，和他交谈。</value>
+	</data>
+	<data name="Amulet_OrnateAmulet_Notes" xml:space="preserve">
+		<value>将未打开的华丽锁箱和 50 个远古合金交给 13 号实验区的火花。</value>
+	</data>
+	<data name="Amulet_TimekeepersForfeit_Notes" xml:space="preserve">
+		<value>将时钟齿轮和 50 个秘银合金交给火花。不要先修好大钟。</value>
+	</data>
+	<data name="Amulet_VolatileCartridge_Notes" xml:space="preserve">
+		<value>把超载钥匙和 50 个外星合金交给火花。别提前用掉钥匙。</value>
+	</data>
+	<data name="Ring_ForceMultiplier_Notes" xml:space="preserve">
+		<value>把终点站取得的礼仪密码和 25 个外星合金交给火花。</value>
+	</data>
+	<data name="Ring_MortalCoil_Notes" xml:space="preserve">
+		<value>将禁林取得的死亡之果和 25 个远古合金交给火花。</value>
+	</data>
+	<data name="Ring_RingOfAshes_Notes" xml:space="preserve">
+		<value>将一枚绯红王硬币和 25 个秘银合金交给火花。</value>
+	</data>
+	<data name="Ring_StrandOfSinew_Notes" xml:space="preserve">
+		<value>将织夜者石像和 25 个秘银合金交给火花。别提前交给蛛网。</value>
+	</data>
+	<data name="Ring_SymbolOfRoyalty_Notes" xml:space="preserve">
+		<value>检查挽歌取得的科尔凯特的剃刀，将它展开成钥匙，和 25 个远古合金一起交给火花。</value>
+	</data>
+	<data name="Ring_WiredInhibitor_Notes" xml:space="preserve">
+		<value>将无形者的地下室取得的纹饰和 25 个外星合金交给火花。</value>
+	</data>
+	<data name="Weapon_Redeemer_Notes" xml:space="preserve">
+		<value>把火花带回 13 号实验区，完成她提供的全部九种任务物品配方，再和她交谈。</value>
+	</data>
+	<data name="Ring_DenseSiliconRing_Notes" xml:space="preserve">
+		<value>从迷宫初始世界之石沿右手边的楼梯前进，搜寻平台。</value>
+	</data>
+	<data name="Ring_ShardBandedRing_Notes" xml:space="preserve">
+		<value>在迷宫起点沿左侧楼梯上行，检查上方平台。</value>
+	</data>
+	<data name="Ring_EncryptedLoop_Notes" xml:space="preserve">
+		<value>从迷宫起点的世界之石向左，进入旁边的房间。</value>
+	</data>
+	<data name="Amulet_EnergizedNeckCoil_Notes" xml:space="preserve">
+		<value>从迷宫起点沿左侧楼梯上行，到两尊雕像间，钻过左墙缺口向下走。</value>
+	</data>
+	<data name="Weapon_Enigma_Notes" xml:space="preserve">
+		<value>等变化传送门对准空中石桥时跳入，拿密码棒回 13 号实验区找麦凯布。</value>
+	</data>
+	<data name="Weapon_CubeGun_Notes" xml:space="preserve">
+		<value>击败迷宫哨兵，带材料找麦凯布。</value>
+	</data>
+	<data name="Weapon_LabyrinthStaff_Notes" xml:space="preserve">
+		<value>在迷宫前往堡垒所在的隐藏区域，检查战斗平台。</value>
+	</data>
+	<data name="MetaGem_VengefulStrike_Notes" xml:space="preserve">
+		<value>从迷宫变化传送门旁边沿隐藏石路跳到下方平台，击败堡垒。</value>
+	</data>
+	<data name="Relic_Consumable_ReprocessedHeart_Notes" xml:space="preserve">
+		<value>等变化传送门显示下方还有一扇传送门时跳入，借下落惯性飞到远处平台。</value>
+	</data>
+	<data name="Relic_Consumable_RunedHeart_Notes" xml:space="preserve">
+		<value>在迷宫经过雕像，穿过楼梯走到墙边，向左转。</value>
+	</data>
+	<data name="Trait_Amplitude_Notes" xml:space="preserve">
+		<value>在迷宫的废墟斗兽场完成防守战。</value>
+	</data>
+	<data name="Amulet_GunfireSecurityLanyard_Notes" xml:space="preserve">
+		<value>配齐执政官开门装备，穿过迷宫的腐化传送门。进入密室后在限时内搜寻，可再次进入。</value>
+	</data>
+	<data name="Ring_BisectedRing_Notes" xml:space="preserve">
+		<value>配齐执政官开门装备，穿过迷宫的腐化传送门。进入密室后在限时内搜寻，可再次进入。</value>
+	</data>
+	<data name="Item_HiddenContainer_Material_Engram_Archon_Notes" xml:space="preserve">
+		<value>装备探索者和入侵者的指定技能及腐化门所需装备，进入迷宫密室找到奇怪的盒子，带给华莱士。</value>
+	</data>
+	<data name="Armor_Head_Archon_Notes" xml:space="preserve">
+		<value>制作执政官心痕后，去 13 号实验区找低语购买。</value>
+	</data>
+	<data name="Armor_Body_Archon_Notes" xml:space="preserve">
+		<value>制作执政官心痕后，去 13 号实验区找低语购买。</value>
+	</data>
+	<data name="Armor_Gloves_Archon_Notes" xml:space="preserve">
+		<value>制作执政官心痕后，去 13 号实验区找低语购买。</value>
+	</data>
+	<data name="Armor_Legs_Archon_Notes" xml:space="preserve">
+		<value>制作执政官心痕后，去 13 号实验区找低语购买。</value>
+	</data>
+	<data name="Armor_Head_Explorer_Notes" xml:space="preserve">
+		<value>制作探索者心痕后，去 13 号实验区找低语购买。</value>
+	</data>
+	<data name="Armor_Body_Explorer_Notes" xml:space="preserve">
+		<value>制作探索者心痕后，去 13 号实验区找低语购买。</value>
+	</data>
+	<data name="Armor_Gloves_Explorer_Notes" xml:space="preserve">
+		<value>制作探索者心痕后，去 13 号实验区找低语购买。</value>
+	</data>
+	<data name="Armor_Legs_Explorer_Notes" xml:space="preserve">
+		<value>制作探索者心痕后，去 13 号实验区找低语购买。</value>
+	</data>
+	<data name="Trait_Gifted_Notes" xml:space="preserve">
+		<value>装备祈求者心痕即可使用。将祈求者升至 10 级后，其他职业也能使用这项特性。</value>
+	</data>
+	<data name="Trait_Affliction_Notes" xml:space="preserve">
+		<value>装备祭祀者心痕即可使用。将祭祀者升至 10 级后，其他职业也能使用这项特性。</value>
+	</data>
+	<data name="Trait_AmmoReserves_Notes" xml:space="preserve">
+		<value>装备枪手心痕即可使用。将枪手升至 10 级后，其他职业也能使用这项特性。</value>
+	</data>
+	<data name="Trait_FlashCaster_Notes" xml:space="preserve">
+		<value>装备执政官心痕即可使用。将执政官升至 10 级后，其他职业也能使用这项特性。</value>
+	</data>
+	<data name="Trait_Fortify_Notes" xml:space="preserve">
+		<value>装备工程师心痕即可使用。将工程师升至 10 级后，其他职业也能使用这项特性。</value>
+	</data>
+	<data name="Trait_Kinship_Notes" xml:space="preserve">
+		<value>装备驯兽师心痕即可使用。将驯兽师升至 10 级后，其他职业也能使用这项特性。</value>
+	</data>
+	<data name="Trait_Longshot_Notes" xml:space="preserve">
+		<value>装备猎人心痕即可使用。将猎人升至 10 级后，其他职业也能使用这项特性。</value>
+	</data>
+	<data name="Trait_Potency_Notes" xml:space="preserve">
+		<value>装备炼金术师心痕即可使用。将炼金术师升至 10 级后，其他职业也能使用这项特性。</value>
+	</data>
+	<data name="Trait_Regrowth_Notes" xml:space="preserve">
+		<value>装备召唤师心痕即可使用。将召唤师升至 10 级后，其他职业也能使用这项特性。</value>
+	</data>
+	<data name="Trait_StrongBack_Notes" xml:space="preserve">
+		<value>装备挑战者心痕即可使用。将挑战者升至 10 级后，其他职业也能使用这项特性。</value>
+	</data>
+	<data name="Trait_Swiftness_Notes" xml:space="preserve">
+		<value>装备探索者心痕即可使用。将探索者升至 10 级后，其他职业也能使用这项特性。</value>
+	</data>
+	<data name="Trait_Triage_Notes" xml:space="preserve">
+		<value>装备医务兵心痕即可使用。将医务兵升至 10 级后，其他职业也能使用这项特性。</value>
+	</data>
+	<data name="Trait_Untouchable_Notes" xml:space="preserve">
+		<value>装备入侵者心痕即可使用。将入侵者升至 10 级后，其他职业也能使用这项特性。</value>
+	</data>
+	<data name="Trait_Vigor_Notes" xml:space="preserve">
+		<value>角色初始特性，打开游戏中的特性页即可分配点数。</value>
+	</data>
+	<data name="Trait_Endurance_Notes" xml:space="preserve">
+		<value>角色初始特性，打开游戏中的特性页即可分配点数。</value>
+	</data>
+	<data name="Trait_Spirit_Notes" xml:space="preserve">
+		<value>角色初始特性，打开游戏中的特性页即可分配点数。</value>
+	</data>
+	<data name="Trait_Expertise_Notes" xml:space="preserve">
+		<value>角色初始特性，打开游戏中的特性页即可分配点数。</value>
+	</data>
+	<data name="Trait_Revivalist_Notes" xml:space="preserve">
+		<value>反复救起倒地的队友或驯兽师的伙伴，累计达到要求后解锁。</value>
+	</data>
+	<data name="Trait_Scholar_Notes" xml:space="preserve">
+		<value>任意难度下击败根蔓地球的最终首领。</value>
+	</data>
+	<data name="Weapon_Repulsor_Notes" xml:space="preserve">
+		<value>以噩梦或更高难度通关战役，再找布拉巴斯购买。</value>
+	</data>
+	<data name="AscensionSpire" xml:space="preserve">
+		<value>升天尖塔</value>
+	</data>
+	<data name="ExtractionHub" xml:space="preserve">
+		<value>开采中枢</value>
+	</data>
+	<data name="FoesakenQuarter" xml:space="preserve">
+		<value>废弃区</value>
+	</data>
+	<data name="HewdasClock" xml:space="preserve">
+		<value>赫达斯时钟</value>
+	</data>
+	<data name="MorrowSanatorium" xml:space="preserve">
+		<value>莫洛疗养院</value>
+	</data>
+	<data name="PalaceCourtyard" xml:space="preserve">
+		<value>宫殿庭院</value>
+	</data>
+	<data name="TalRathasRefuge" xml:space="preserve">
+		<value>达拉裟的庇护所</value>
+	</data>
+	<data name="TheLostTemple" xml:space="preserve">
+		<value>失落神庙</value>
+	</data>
+	<data name="TitansReach" xml:space="preserve">
+		<value>泰坦领域</value>
+	</data>
+	<data name="DrownedWen" xml:space="preserve">
+		<value>淹没之城</value>
+	</data>
+	<data name="MournfulPromenade" xml:space="preserve">
+		<value>哀悼长廊</value>
+	</data>
+	<data name="FracturedIngress" xml:space="preserve">
+		<value>破碎入口</value>
+	</data>
+	<data name="EntangledGauntlet" xml:space="preserve">
+		<value>纠缠挑战</value>
+	</data>
+	<data name="ColosseumOfRuin" xml:space="preserve">
+		<value>废墟斗兽场</value>
+	</data>
+	<data name="InnerSanctum" xml:space="preserve">
+		<value>内部圣所</value>
+	</data>
+	<data name="GlitteringGrotto" xml:space="preserve">
+		<value>闪耀洞穴</value>
+	</data>
+	<data name="AbandonedCitadel" xml:space="preserve">
+		<value>废弃城塞</value>
+	</data>
+	<data name="LambentPass" xml:space="preserve">
+		<value>微光通道</value>
+	</data>
+	<data name="PrimalHollow" xml:space="preserve">
+		<value>原始空洞</value>
+	</data>
+	<data name="DevoidQuietus" xml:space="preserve">
+		<value>寂静虚空</value>
+	</data>
+	<data name="QuiescentOverlook" xml:space="preserve">
+		<value>静谧瞭望台</value>
+	</data>
+	<data name="PropagationField" xml:space="preserve">
+		<value>繁育场</value>
+	</data>
+	<data name="AnteriorRecess" xml:space="preserve">
+		<value>前部凹地</value>
+	</data>
+	<data name="WaylaidConservatory" xml:space="preserve">
+		<value>遇袭温室</value>
+	</data>
+	<data name="DilapidatedAuditorium" xml:space="preserve">
+		<value>破败礼堂</value>
+	</data>
+	<data name="Archetype_Invoker" xml:space="preserve">
+		<value>祈求者</value>
+	</data>
+	<data name="Archetype_Warden" xml:space="preserve">
+		<value>护卫者</value>
+	</data>
+	<data name="Lydusa" xml:space="preserve">
+		<value>莉杜莎</value>
+	</data>
+	<data name="Harvester" xml:space="preserve">
+		<value>涅鲁德收割者</value>
+	</data>
+	<data name="Amalgam" xml:space="preserve">
+		<value>融合体</value>
+	</data>
+	<data name="TheForgottenKingdom" xml:space="preserve">
+		<value>失落的王国</value>
+	</data>
+	<data name="Ring_NanofiberStrand" xml:space="preserve">
+		<value>纳米纤维束</value>
+	</data>
+	<data name="DLC1Story" xml:space="preserve">
+		<value>真皇的苏醒</value>
+	</data>
+	<data name="Area" xml:space="preserve">
+		<value>区域</value>
+	</data>
+	<data name="Campaign_Main" xml:space="preserve">
+		<value>战役</value>
+	</data>
+	<data name="SpawnTable" xml:space="preserve">
+		<value>掉落</value>
+	</data>
+	<data name="Waypoint" xml:space="preserve">
+		<value>世界之石</value>
 	</data>
 </root>

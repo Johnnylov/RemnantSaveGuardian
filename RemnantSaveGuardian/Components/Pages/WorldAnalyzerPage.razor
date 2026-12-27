@@ -10,10 +10,10 @@
 
 @if (State.ChromeVisible)
 {
-    <div class="d-flex flex-wrap align-center gap-3 mb-1">
-        <div class="d-flex align-center gap-1">
-            <MudSelect T="int" Value="@selectedIndex" ValueChanged="OnCharacterChanged" Label="@Loc.T("Character")"
-                       Dense="true" Margin="Margin.Dense" Variant="Variant.Outlined" Style="min-width: 260px" Disabled="@(loading || characters.Count == 0)">
+    <div class="rsg-analyzer-tools">
+        <div class="rsg-character-select">
+            <MudSelect @key="characters" T="int" ToStringFunc="CharacterLabel" Value="@selectedIndex" ValueChanged="OnCharacterChanged" Label="@Loc.T("Character")"
+                       Dense="true" Margin="Margin.Dense" Variant="Variant.Outlined" Style="min-width: 0; flex: 1" Disabled="@(loading || characters.Count == 0)">
                 @for (var i = 0; i < characters.Count; i++)
                 {
                     var index = i;
@@ -26,17 +26,24 @@
         </div>
         @if (!loading && CurrentLocationText is string currentLocation)
         {
-            <MudTooltip Text="@Loc.T("CurrentLocation_Tooltip")">
+            <div class="rsg-checkpoint"><MudTooltip Text="@Loc.T("CurrentLocation_Tooltip")">
                 <MudChip T="string" Icon="@Icons.Material.Filled.Place" Color="Color.Primary" Variant="Variant.Outlined" Size="Size.Small" Class="ma-0">
                     @Loc.T("Current location"): @currentLocation
                 </MudChip>
-            </MudTooltip>
+            </MudTooltip></div>
         }
+        @if (guide == null || tabIndex != 4)
+        {
         <MudTextField T="string" Value="@filter" ValueChanged="OnFilterChanged" Immediate="true" DebounceInterval="150"
                       Placeholder="@Loc.T("WorldAnalyzerFilter_PlaceholderText")" Adornment="Adornment.Start"
                       AdornmentIcon="@Icons.Material.Filled.FilterList" Clearable="true"
-                      Margin="Margin.Dense" Variant="Variant.Outlined" Style="min-width: 220px" Class="flex-grow-1 mt-0" />
-        <div class="d-flex align-center gap-1" style="width: 300px">
+                      Margin="Margin.Dense" Variant="Variant.Outlined" Style="min-width: 0" Class="rsg-search mt-0" />
+        }
+        <div class="rsg-zoom-picker">
+            <button type="button" title="@Loc.T("Zoom") −" disabled="@(fontSize <= 10)" @onclick="() => OnFontSizeChanged(Math.Max(10, fontSize - 2))">A−</button>
+            <button type="button" title="@Loc.T("Zoom") +" disabled="@(fontSize >= 30)" @onclick="() => OnFontSizeChanged(Math.Min(30, fontSize + 2))">A+</button>
+        </div>
+        <div class="rsg-zoom-slider">
             <MudText Typo="Typo.body2" Style="font-weight: 500; white-space: nowrap">@Loc.T("Zoom")</MudText>
             <MudIcon Icon="@Icons.Material.Filled.ZoomOut" Size="Size.Small" />
             <MudSlider T="int" Value="@fontSize" ValueChanged="OnFontSizeChanged" Min="6" Max="30" Step="4" TickMarks="true" Size="Size.Small" Class="flex-grow-1" />
@@ -56,14 +63,24 @@
     {
         <MudTabs @bind-ActivePanelIndex="tabIndex" Class="rsg-tabs" Elevation="0" ApplyEffectsToContainer="true"
                  TabPanelsClass="rsg-fill pt-2" HideSlider="@(!State.ChromeVisible)">
+            @if (Loc.IsSimplifiedChinese && guide != null)
+            {
+                <MudTabPanel Text="找装备 · 看路线">
+                    <TrailGuide Index="@guide" Query="@filter" Adventure="@guideAdventure" HasAdventure="@HasAdventure" View="@guideView"
+                                NoCharacter="@(Character == null)" ChangeMode="ChangeGuideMode"
+                                ClearQuery='() => OnFilterChanged("")' OpenWiki="SearchItem" />
+                </MudTabPanel>
+            }
             <MudTabPanel Text="@Loc.T("Campaign")">
                 <EventGrid Items="@filteredCampaign" ShowPossibleItems="@Settings.Default.ShowPossibleItems"
                            HighlightMissing="@HighlightMissing" CurrentLocation="@Character?.CampaignLocation"
+                           OnNavigate="@(item => ShowRoute(item, false))"
                            @bind-SelectedItem="selectedItem" OnItemContextMenu="OpenItemMenu" />
             </MudTabPanel>
             <MudTabPanel Text="@Loc.T("Adventure")" Disabled="@(!HasAdventure)">
                 <EventGrid Items="@filteredAdventure" ShowPossibleItems="@Settings.Default.ShowPossibleItems"
                            HighlightMissing="@HighlightMissing" CurrentLocation="@Character?.AdventureLocation"
+                           OnNavigate="@(item => ShowRoute(item, true))"
                            @bind-SelectedItem="selectedItem" OnItemContextMenu="OpenItemMenu" />
             </MudTabPanel>
             <MudTabPanel Text="@Loc.T("Missing Items")">
@@ -76,6 +93,12 @@
                     </MudTreeView>
                 </div>
             </MudTabPanel>
+            @if (Loc.IsSimplifiedChinese && guide != null)
+            {
+                <MudTabPanel Text="攻略图册">
+                    <MapAtlas Start="@(GuideAtlas.Suggest(guide, null) ?? 1)" />
+                </MudTabPanel>
+            }
         </MudTabs>
     }
 </div>
@@ -107,7 +130,30 @@
     private int selectedIndex = -1;
     private string filter = "";
     private int fontSize = 14;
+    private string CharacterLabel(int index) =>
+        index >= 0 && index < characters.Count ? characters[index].ToString() : "";
+
     private int tabIndex;
+    private GuideIndex? guide;
+    private TrailGuide.ViewState guideView = new();
+    private bool guideAdventure;
+    private bool modeChosen;
+
+    private void ChangeGuideMode(bool adventure)
+    {
+        modeChosen = true;
+        guideView = new();
+        guideAdventure = adventure && HasAdventure;
+        guide = new GuideIndex(Character, guideAdventure);
+    }
+
+    private void ShowRoute(RemnantItem item, bool? adventure = null)
+    {
+        if (!Loc.IsSimplifiedChinese) return;
+        if (adventure.HasValue) ChangeGuideMode(adventure.Value);
+        tabIndex = 0;
+        OnFilterChanged(item.Name);
+    }
     private bool loading = true;
     private List<RemnantWorldEvent> filteredCampaign = new();
     private List<RemnantWorldEvent> filteredAdventure = new();
@@ -171,6 +217,11 @@
     /// <summary>Parses the save in the background, then refreshes the page.</summary>
     private async Task LoadAsync(bool newSave)
     {
+        if (newSave)
+        {
+            guideView = new();
+            modeChosen = false;
+        }
         var generation = ++loadGeneration;
         var keepIndex = selectedIndex;
         loading = true;
@@ -195,7 +246,7 @@
         }
         catch (Exception ex)
         {
-            Logger.Error($"Error initializing analzyer page: {ex}");
+            Logger.Error($"{Loc.T("Error initializing analzyer page")}: {ex}");
             characters = new();
             selectedIndex = -1;
         }
@@ -210,6 +261,7 @@
 
     private void OnCultureChanged(object? sender, EventArgs e) => InvokeAsync(() =>
     {
+        tabIndex = 0;
         RefreshCharacter();
         StateHasChanged();
     });
@@ -241,13 +293,17 @@
     private void OnCharacterChanged(int index)
     {
         selectedIndex = index;
+        modeChosen = false;
+        guideView = new();
         RefreshCharacter();
     }
 
     private void OnFilterChanged(string? value)
     {
         filter = value ?? "";
+        guideView.SelectedId = null;
         ApplyFilter();
+        BuildMissingItemsTree();
     }
 
     private void OnFontSizeChanged(int value)
@@ -258,7 +314,14 @@
 
     private void RefreshCharacter()
     {
-        if (!HasAdventure && tabIndex == 1)
+        if (Loc.IsSimplifiedChinese)
+        {
+            if (!modeChosen) guideAdventure = Character?.ActiveMode == RemnantCharacter.ProcessMode.Adventure;
+            guideAdventure &= HasAdventure;
+            guide = new GuideIndex(Character, guideAdventure);
+        }
+        else guide = null;
+        if (!HasAdventure && tabIndex == (guide == null ? 1 : 2))
         {
             tabIndex = 0;
         }
@@ -281,7 +344,10 @@
         {
             return true;
         }
-        return e.Name.ToLower().Contains(f);
+        return e.Name.ToLower().Contains(f) || e.Location.ToLower().Contains(f)
+            || e.MissingItems.Any(item => GuideIndex.English(item.RawName).Contains(f, StringComparison.OrdinalIgnoreCase))
+            || (Settings.Default.ShowPossibleItems && e.PossibleItems.Any(item =>
+                GuideIndex.English(item.RawName).Contains(f, StringComparison.OrdinalIgnoreCase)));
     }
 
     private void ApplyFilter()
@@ -336,7 +402,10 @@
             treeModes.Add(new TreeNode { Name = modes[i], Tag = ModeTags[i], Expanded = GetExpandedSetting(ModeTags[i], true) });
         }
 
-        var missing = character.GetMissingItems();
+        var missing = character.GetMissingItems().Where(item => string.IsNullOrWhiteSpace(filter) ||
+            item.Name.Contains(filter, StringComparison.OrdinalIgnoreCase) ||
+            item.Type.Contains(filter, StringComparison.OrdinalIgnoreCase) ||
+            GuideIndex.English(item.RawName).Contains(filter, StringComparison.OrdinalIgnoreCase)).ToList();
         missing.Sort(new SortCompare());
         TreeNode? typeNode = null;
         string typeNodeTag = "";
@@ -384,6 +453,7 @@
             <MudTreeViewItem T="TreeNode" Value="@node">
                 <BodyContent>
                     <div class="rsg-tree-row" title="@(node.Notes ?? "")" style="@(string.IsNullOrEmpty(node.Notes) ? "" : "cursor: help")"
+                         @onclick="() => ShowRoute(node.Item)"
                          @oncontextmenu="@(e => OpenTreeMenu(e, node))" @oncontextmenu:stopPropagation="true">
                         <span class="rsg-marquee"><span class="rsg-marquee-text">@node.Name</span></span>
                         <span class="rsg-marquee mud-text-secondary"><span class="rsg-marquee-text">@node.Notes</span></span>
@@ -498,6 +568,11 @@
 
     private static void SearchItem(RemnantItem item)
     {
+        if (Settings.Default.Wiki == "remwiki")
+        {
+            Process.Start("explorer.exe", GuideIndex.WikiUrl(item.RawName));
+            return;
+        }
         var itemname = item.Name;
         // Armor pieces with their own name have their own wiki page.
         var armorPiece = item.RawType == "Armor" && Loc.GameTHas(item.RawName);
@@ -535,7 +610,7 @@
         }
         // Game names can contain quotes (XMG57 "Bonesaw"); wiki page titles don't.
         itemname = itemname?.Replace("\"", "");
-        string wikiQuery = Settings.Default.Wiki == "remwiki" ? $"https://remnant.wiki/{itemname}" : $"https://remnant2.wiki.fextralife.com/{itemname}";
+        string wikiQuery = $"https://remnant2.wiki.fextralife.com/{Uri.EscapeDataString(itemname ?? item.RawName)}";
         Process.Start("explorer.exe", wikiQuery);
     }
 

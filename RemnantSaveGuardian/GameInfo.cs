@@ -11,6 +11,8 @@ namespace RemnantSaveGuardian
     class GameInfo
     {
         public static event EventHandler<GameInfoUpdateEventArgs> GameInfoUpdate;
+        // Catalog-only entries use their source world to suggest a reference image.
+        internal static Dictionary<string, string> ItemWorld { get; } = new();
         private static Dictionary<string, string> zones = new Dictionary<string, string>();
         private static Dictionary<string, string> events = new Dictionary<string, string>();
         private static Dictionary<string, List<RemnantItem>> eventItem = new Dictionary<string, List<RemnantItem>>();
@@ -118,6 +120,7 @@ namespace RemnantSaveGuardian
 
         public static void RefreshGameInfo()
         {
+            ItemWorld.Clear();
             zones.Clear();
             events.Clear();
             eventItem.Clear();
@@ -136,7 +139,7 @@ namespace RemnantSaveGuardian
                     List<RemnantItem> eventItems = new List<RemnantItem>();
                     if (kvp.Value == null)
                     {
-                        Logger.Warn($"Event {kvp.Key} has no items");
+                        Logger.Warn($"{Loc.T("Event has no items")}: {Loc.GameT(kvp.Key)}");
                         continue;
                     }
                     foreach (var item in kvp.Value.AsArray())
@@ -166,6 +169,7 @@ namespace RemnantSaveGuardian
                         {
                             rItem.IsArmorSet = item["armorSet"].GetValue<bool>();
                         }
+                        ItemWorld.TryAdd(rItem.RawName, worldkvp.Key);
                         eventItems.Add(rItem);
                     }
                     eventItem.Add(kvp.Key, eventItems);
@@ -228,7 +232,7 @@ namespace RemnantSaveGuardian
             };
             try
             {
-                var request = new HttpRequestMessage(HttpMethod.Get, $"https://raw.githubusercontent.com/Razzmatazzz/RemnantSaveGuardian/main/RemnantSaveGuardian/game.json");
+                var request = new HttpRequestMessage(HttpMethod.Get, $"https://raw.githubusercontent.com/Johnnylov/RemnantSaveGuardian/main/RemnantSaveGuardian/game.json");
                 request.Headers.Add("user-agent", "remnant-save-guardian");
                 HttpClient client = new();
                 var response = await client.SendAsync(request);

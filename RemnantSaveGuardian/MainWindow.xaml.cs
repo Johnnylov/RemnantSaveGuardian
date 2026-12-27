@@ -36,8 +36,8 @@ namespace RemnantSaveGuardian
 
             InitializeComponent();
 
-            Width = Math.Max(MinWidth, Properties.Settings.Default.WindowWidth);
-            Height = Math.Max(MinHeight, Properties.Settings.Default.WindowHeight);
+            FitToWorkArea(SystemParameters.WorkArea.Width, SystemParameters.WorkArea.Height, true);
+            DpiChanged += (_, _) => Dispatcher.InvokeAsync(() => FitToMonitor(false));
             Topmost = Properties.Settings.Default.TopMost;
             SetUpCustomChrome();
             ApplyThemeBackground();
@@ -86,7 +86,7 @@ namespace RemnantSaveGuardian
             }
             catch (Exception ex)
             {
-                Logger.Error($"Error loading main window: {ex.Message}");
+                Logger.Error($"{Loc.T("Error loading main window")}: {ex.Message}");
             }
         }
 
@@ -155,6 +155,33 @@ namespace RemnantSaveGuardian
             appState.SetWindowMaximized(maximized);
         }
 
+        // WPF sizes are device-independent units. rcWork is in pixels and excludes the taskbar.
+        private void FitToWorkArea(double width, double height, bool startup)
+        {
+            if (WindowState != WindowState.Normal || width <= 0 || height <= 0) return;
+            var fit = WindowSizing.Fit(width, height,
+                startup ? Properties.Settings.Default.WindowWidth : Width,
+                startup ? Properties.Settings.Default.WindowHeight : Height);
+            MinWidth = Math.Min(480, fit.Width);
+            MinHeight = Math.Min(360, fit.Height);
+            Width = fit.Width;
+            Height = fit.Height;
+        }
+
+        private void FitToMonitor(bool startup)
+        {
+            var handle = new System.Windows.Interop.WindowInteropHelper(this).Handle;
+            if (handle == IntPtr.Zero) return;
+            var monitor = MonitorFromWindow(handle, MONITOR_DEFAULTTONEAREST);
+            var info = new MONITORINFO { cbSize = System.Runtime.InteropServices.Marshal.SizeOf<MONITORINFO>() };
+            if (monitor == IntPtr.Zero || !GetMonitorInfo(monitor, ref info)) return;
+            var scale = VisualTreeHelper.GetDpi(this);
+            FitToWorkArea((info.rcWork.Right - info.rcWork.Left) / scale.DpiScaleX,
+                (info.rcWork.Bottom - info.rcWork.Top) / scale.DpiScaleY, startup);
+        }
+
+        private const int WM_DISPLAYCHANGE = 0x007e;
+        private const int WM_SETTINGCHANGE = 0x001a;
         private const int WM_GETMINMAXINFO = 0x0024;
         private const uint MONITOR_DEFAULTTONEAREST = 2;
 
@@ -164,6 +191,8 @@ namespace RemnantSaveGuardian
         /// </summary>
         private IntPtr WndProc(IntPtr hwnd, int msg, IntPtr wParam, IntPtr lParam, ref bool handled)
         {
+            if (msg == WM_DISPLAYCHANGE || msg == WM_SETTINGCHANGE)
+                Dispatcher.InvokeAsync(() => FitToMonitor(false));
             if (msg == WM_GETMINMAXINFO)
             {
                 var monitor = MonitorFromWindow(hwnd, MONITOR_DEFAULTTONEAREST);
@@ -404,6 +433,7 @@ namespace RemnantSaveGuardian
         protected override void OnSourceInitialized(EventArgs e)
         {
             base.OnSourceInitialized(e);
+            FitToMonitor(true);
             NativeWindow.SetDarkTitleBar(this, IsDarkTheme);
             NativeWindow.SetRoundedCorners(this);
             System.Windows.Interop.HwndSource.FromHwnd(new System.Windows.Interop.WindowInteropHelper(this).Handle)?.AddHook(WndProc);

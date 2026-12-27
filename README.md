@@ -1,23 +1,49 @@
-# Remnant Save Guardian
-Back up your Remnant 2 saves and view your world rolls.
+# 遗迹 2 存档助手 · 简体中文寻路版
 
-**This project is a work in progress. Lots of features are broken or partially implemented.**
+[下载 Windows x64 中文版](https://github.com/Johnnylov/RemnantSaveGuardian/releases/latest) · [查看上游项目](https://github.com/Razzmatazzz/RemnantSaveGuardian)
 
-## Installation
-1. Download and install the [.NET 10.0 Desktop Runtime](https://dotnet.microsoft.com/en-us/download/dotnet/10.0) or greater
-2. Make sure the [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/en-us/microsoft-edge/webview2/) is installed (it is included with Windows 11 and most up-to-date Windows 10 installs). Windows 10 version 1809 or later is required.
-3. Download the [latest release](https://github.com/Razzmatazzz/RemnantSaveGuardian/releases/latest/)
-4. Unzip the latest release to a folder of your choosing (probably not the same folder where you have the game installed)
-5. Run RemnantSaveGuardian.exe
+打开游戏存档，搜一件想要的装备，查看本局能走哪条路、到达后要做什么。工具保留存档备份和恢复功能。寻路页只读取存档，不会移动角色或重置世界。
 
-## Screenshots
-![image](https://github.com/Razzmatazzz/RemnantSaveGuardian/assets/35779878/cc428b0b-7573-4128-a2ae-02ef25ebda36)
-![image](https://github.com/Razzmatazzz/RemnantSaveGuardian/assets/35779878/48fc0eae-fc87-47be-bea3-89af08f102a6)
-![image](https://github.com/Razzmatazzz/RemnantSaveGuardian/assets/35779878/45d46b50-f3d2-4341-847e-ae3dd4f6df2c)
+## 第一次用
 
-## Known Issues
-- [If you are using Norton Antivirus, it may cause weirdness with your game saves and RemnantSaveGuardian](https://github.com/Razzmatazzz/RemnantSaveGuardian/issues/70)
+1. 在发布页下载 `RemnantSaveGuardian-CN-2.0.3-win-x64.zip`，把整个文件夹解压到可写目录。请保留同级的 `wwwroot` 和 `zh-Hans` 文件夹。
+2. 运行 `RemnantSaveGuardian.exe`。发布包自带 .NET 10 桌面运行时。系统需安装 [Microsoft Edge WebView2 运行时](https://developer.microsoft.com/zh-cn/microsoft-edge/webview2/)，支持 Windows 10 1809 及更新的 64 位 Windows。
+3. 在“世界分析与寻路”里选角色，然后在“找装备 · 看路线”里选战役或冒险。没有冒险存档时，冒险按钮会变灰。
+4. 搜中文装备名、英文名或区域名。试试搜“星火霰弹枪”。若本局有秘密灯塔，先看入口和经过的区域，再看钥匙怎么用。若只显示图鉴，说明当前没有检测到对应事件。
+5. 点路线下的图片放大。滚轮缩放，按住拖动，双击切换，按 Esc 关闭。“攻略图册”可直接翻阅 21 张本地图片，断网也能看。
 
-Thanks for [crackedmind](https://github.com/crackedmind) for the inflation code to convert saves into partial plaintext. 
+找不到角色时，点“设置”选择包含 `profile.sav` 和 `save_0.sav` 等文件的文件夹。Steam 版通常在 `%USERPROFILE%\Saved Games\Remnant2\Steam\` 下的数字目录。已有旧版设置时，可切换到“中文（简体）”再打开世界分析页。
 
-Thanks to [AuriCrystal](https://github.com/Auricrystal) for event/item list.
+## 怎样判断这局能不能拿
+
+| 界面提示 | 代表什么 |
+| --- | --- |
+| 本局地图 | 角色存档中识别出的区域。选择区域可查看相邻入口和顺路收集的装备。 |
+| 本局未收集 | 该事件可能给出的物品在角色背包中没有检出。互斥结局、联机奖励和商人库存仍要在游戏里确认。 |
+| 图鉴资料 | 可查获取条件，当前模式没有对应的事件记录。不要据此直接重置战役。 |
+| 上次存档点 | 最近一次写入存档的位置。移动后需等待游戏保存才能更新。 |
+| 主线、支线、过图 | 分别是主线入口、可识别的支线地宫入口和普通区域连接。图中示例副本会随重置变化。 |
+
+路线按存档中的单向连接和到访过的传送点计算，优先减少换图次数。没有足够数据时只给出地点或攻略提示。区域里的岔路、钥匙、门锁和实际拾取状态仍以游戏为准。部分隐藏区域会预先写入存档。
+
+**准备重置世界或还原存档前，请先做一份备份。** “存档备份”页的恢复操作会覆盖所选范围内的游戏进度。
+
+## 覆盖范围
+
+- 基于上游 2.0.2，保留游戏简体中文名称，补充界面、区域、地标和 706 条简中获取提示。少数社区事件与传送点使用说明性译名。
+- 获取条件参照 [Remnant 2 Wiki](https://remnant2.wiki.gg/)，在本地即可阅读中文摘要。“查看百科”会在浏览器中打开英文详情。
+- 图册含 HCR 制作的 13 张主线与收集图，以及 8 张《黑暗视界》分层图。请参阅[图片与资料说明](ASSETS.md)。
+- 初次启动按屏幕可用空间设定窗口大小。窗口变窄时，结果列表改为下拉选择。程序和物品数据的更新检查指向本仓库。
+
+## 开发与检查
+
+使用 Windows x64 和 .NET 10 SDK，在仓库根目录运行以下命令。
+
+```powershell
+dotnet run -c Release --project tools/GuideChecks
+dotnet publish RemnantSaveGuardian/RemnantSaveGuardian.csproj -c Release -r win-x64 --self-contained true -p:DebugType=None -o publish
+```
+
+如需用本机数据检查，可在第一条命令末尾加 `-- "存档副本文件夹"`。无需上传存档。检查覆盖资源键、占位符、图鉴、图片渲染、单向路线、断路回退和窗口大小计算。
+
+代码沿用 [GPL-3.0](LICENSE)。感谢 Razzmatazzz、crackedmind、AuriCrystal、原项目译者及所有贡献者。

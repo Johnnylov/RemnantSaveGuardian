@@ -1,0 +1,223 @@
+/* The finder shares the app theme and the analyzer's zoom control. */
+.trail {
+    --line: var(--mud-palette-divider);
+    --ink: var(--mud-palette-text-primary);
+    --muted: var(--mud-palette-text-secondary);
+    --accent: var(--mud-palette-primary);
+    --tint: color-mix(in srgb, var(--accent) 11%, transparent);
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-height: 0;
+    min-width: 0;
+    gap: 12px;
+    color: var(--ink);
+    font: clamp(14px, var(--rsg-font-size), 22px)/1.6 "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+}
+.trail button {
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    padding: 5px 12px;
+    text-align: left;
+}
+.trail button:not(:disabled):hover { background: var(--tint); color: var(--accent); }
+.trail button:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
+.trail button:disabled { opacity: .62; cursor: default; }
+.trail-tools, .trail-group, .trail-heading, .trail-tags, .trail-links, .trail-req {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.trail-tools { gap: 10px 16px; }
+.trail-group { padding: 3px; border-radius: 9px; background: var(--mud-palette-action-default-hover); gap: 2px; }
+.trail-group .chosen, .trail-group button.chosen:not(:disabled):hover {
+    background: var(--accent);
+    color: var(--mud-palette-primary-text);
+    font-weight: 600;
+}
+.trail-tools > span { margin-left: auto; padding-right: 6px; font-size: .93em; }
+.trail-muted, .trail-sub, .trail-foot, .trail-detail small { color: var(--muted); }
+.trail-columns {
+    display: grid;
+    min-height: 0;
+    flex: 1;
+    grid-template-columns: clamp(205px, 32%, 355px) minmax(0, 1fr);
+    border-top: 1px solid var(--line);
+}
+.trail-list, .trail-detail { overflow: auto; scrollbar-width: thin; scrollbar-gutter: stable; }
+.trail-list { border-right: 1px solid var(--line); padding: 8px 6px 16px 0; }
+.trail-list .trail-row {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    padding: 10px 14px;
+    gap: 2px;
+}
+.trail-row.current { background: var(--tint); box-shadow: inset 3px 0 var(--accent); }
+.trail-title { font-weight: 600; }
+.trail-sub { font-size: .9em; }
+.trail-sub, .trail-title { white-space: normal; overflow-wrap: anywhere; }
+.trail-more, .trail-action, .trail-return { color: var(--accent) !important; }
+.trail .trail-action { border-color: color-mix(in srgb, var(--accent) 52%, transparent); }
+.trail .trail-more { width: 100%; text-align: center; }
+.trail-detail { padding: 18px clamp(12px, 3vw, 36px) 28px; overflow-wrap: anywhere; }
+.trail-heading { justify-content: space-between; }
+.trail-eyebrow { color: var(--accent); font-size: .9em; font-weight: 600; }
+.trail h2, .trail h3 { line-height: 1.4; font-weight: 650; }
+.trail h2 { margin: 3px 0; font-size: 1.55em; }
+.trail h3 { margin: 18px 0 6px; font-size: 1.08em; }
+.trail p { margin: 6px 0 10px; line-height: 1.8; }
+.trail-tags { margin: 8px 0 10px; color: var(--muted); font-size: .9em; }
+.trail-tags span { border-radius: 4px; background: var(--mud-palette-action-default-hover); padding: 1px 7px; }
+.trail-notice, .trail-req { background: var(--tint); padding: 10px 14px; border-radius: 6px; }
+.trail-req strong, .trail-req small { flex-basis: 100%; }
+.trail-req button, .trail-links button { border-color: var(--line); padding: 4px 9px; }
+.trail-path { display: flex; gap: 9px 24px; flex-wrap: wrap; padding: 0; margin: 12px 0; list-style: none; }
+.trail-path li { position: relative; border: 1px solid var(--line); padding: 6px 12px; border-radius: 7px; }
+.trail-path li + li::before { content: '›'; position: absolute; left: -17px; top: 50%; color: var(--muted); transform: translateY(-50%); font-size: 1.4em; }
+.trail-path li.goal { background: var(--tint); border-color: var(--accent); }
+.trail-path span { display: block; font-size: .84em; color: var(--muted); }
+.trail-stones, .trail-landmark { color: var(--accent); font-weight: 600; }
+.trail-caution { padding-left: 12px; border-left: 3px solid var(--mud-palette-warning); }
+.trail-instructions { font-size: 1.04em; }
+.trail-detail details { padding: 10px 0; border-top: 1px solid var(--line); }
+.trail-detail summary { font-weight: 600; cursor: pointer; }
+.trail-links { margin: 9px 0 3px; }
+.trail-links button.main { border-left: 3px solid #dc6464; }
+.trail-links button.side { border-left: 3px solid #3c92d9; }
+.trail-foot { margin: 6px 0; font-size: .9em; }
+.trail-empty { margin: auto; padding: 20px; max-width: 36em; }
+/* Size the analyzer from its own viewport, which also changes when the drawer opens. */
+.rsg-page-host { container: page / size; min-width: 0; }
+.rsg-page, .rsg-fill, .rsg-tabs, .rsg-tabs > .mud-tabs-panels, .rsg-tabs > .mud-tabs-panels > div { min-width: 0; }
+.rsg-analyzer-tools {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 6px;
+    min-width: 0;
+}
+.rsg-character-select, .rsg-zoom-slider, .rsg-zoom-picker {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+}
+.rsg-character-select { flex: 0 1 290px; }
+.rsg-checkpoint { min-width: 0; max-width: 32%; }
+.rsg-checkpoint .mud-chip, .rsg-checkpoint .mud-tooltip-root { max-width: 100%; }
+.rsg-checkpoint .mud-chip-content { display: block; white-space: nowrap; text-overflow: ellipsis; overflow: hidden; }
+.rsg-search { flex: 1 1 250px !important; }
+.rsg-zoom-slider { width: clamp(150px, 18%, 280px); }
+.rsg-zoom-picker { display: none; }
+.rsg-zoom-picker button {
+    font: 600 14px/32px system-ui;
+    width: 32px;
+    color: var(--mud-palette-text-primary);
+    border-radius: 6px;
+    cursor: pointer;
+}
+.rsg-zoom-picker button:hover { background: var(--mud-palette-action-default-hover); }
+.rsg-zoom-picker button:disabled { opacity: .45; }
+.trail { container: finder / inline-size; }
+.trail-compact { display: none; }
+.trail-hint { padding: 8px 12px; border-left: 3px solid #3c92d9; background: var(--mud-palette-action-default-hover); }
+.trail-hint strong { white-space: nowrap; }
+.trail button.trail-row { align-items: flex-start; text-align: left; }
+.trail .trail-row > span { text-align: start; }
+.trail-return { padding-left: 0 !important; }
+.trail-detail { user-select: text; }
+.trail-detail button, .trail-detail summary { user-select: none; }
+@container page (max-width: 1120px) {
+    .rsg-zoom-slider { display: none; }
+    .rsg-zoom-picker { display: flex; }
+    .rsg-page { padding: 8px 12px 10px; }
+    .rsg-character-select { flex-basis: 252px; }
+    .rsg-analyzer-tools { gap: 6px; }
+}
+@container page (max-width: 790px) {
+    .rsg-analyzer-tools {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 0 6px;
+    }
+    .rsg-character-select { grid-area: 1 / 1; }
+    .rsg-checkpoint { grid-area: 1 / 2; max-width: min(42vw, 230px); }
+    .rsg-search { grid-area: 2 / 1; }
+    .rsg-zoom-picker { grid-area: 2 / 2; justify-self: end; }
+    .rsg-settings-row { flex-wrap: wrap; gap: 6px !important; }
+    .rsg-settings-row > * { max-width: 100%; flex-shrink: 1; }
+    .rsg-tabs .mud-tab { min-width: 0; padding-inline: 10px; }
+    .rsg-page .mud-table-container { overflow: auto; }
+    .rsg-tree-row { grid-template-columns: minmax(0, 1fr); gap: 3px; }
+}
+@container finder (max-width: 720px) {
+    .trail-tools { gap: 6px; }
+    .trail-tools > span { display: none; }
+    .trail-group { padding: 2px; gap: 0; }
+    .trail-group button { padding: 4px 8px; font-size: min(1em, 15px); }
+    .trail-columns { display: flex; flex-direction: column; gap: 4px; border: none; }
+    .trail-list { display: none; }
+    .trail-compact {
+        display: block;
+        width: 100%;
+        flex: none;
+        color: var(--ink);
+        background: var(--mud-palette-surface);
+        font: inherit;
+        padding: 5px 8px;
+        border-radius: 6px;
+        border: 1px solid var(--line);
+        text-overflow: ellipsis;
+    }
+    .trail-detail { padding: 7px 8px 16px 2px; }
+    .trail-detail h2 { font-size: 1.3em; }
+}
+@container page (max-height: 650px) {
+    .rsg-page { padding-block: 4px 6px; }
+    .rsg-analyzer-tools { margin-bottom: 3px; }
+    .rsg-tabs .mud-tab { min-height: 34px; padding-block: 4px; }
+    .rsg-tabs .mud-tabs-tabbar, .rsg-tabs .mud-tabs-tabbar-content { min-height: 34px; }
+    .trail { gap: 6px; }
+    .trail-detail { padding: 8px 14px 12px; }
+    .trail-detail h2 { font-size: 1.26em; }
+    .trail h3 { margin: 9px 0 3px; }
+    .trail p { margin: 4px 0 6px; line-height: 1.55; }
+    .trail-tags, .trail-path { margin: 5px 0; }
+    .trail-path li { padding: 3px 8px; }
+    .trail-path li span { display: inline; margin-right: 6px; }
+    .trail-group button { padding-block: 3px; }
+    .trail-list button.trail-row { padding-block: 7px; }
+    .trail-hint { padding: 4px 8px; }
+}
+@container page (max-height: 440px) {
+    .rsg-analyzer-tools { display: flex; gap: 6px; }
+    .rsg-checkpoint { display: none; }
+    .rsg-character-select { flex: 0 1 210px; }
+    .trail-group button { padding: 2px 5px; font-size: 13px; }
+    .trail-tools { gap: 4px; }
+    .trail-detail { padding: 2px 5px 10px; }
+    .trail-eyebrow { display: none; }
+    .trail-compact { padding: 2px 5px; font-size: 14px; }
+    .trail-notice { padding: 4px 8px; font-size: .9em; }
+    .trail-empty { overflow: auto; padding: 8px; }
+}
+@container page (max-width: 520px) {
+    .rsg-page { padding-inline: 6px; }
+    .rsg-zoom-picker { display: none; }
+    .rsg-analyzer-tools { grid-template-columns: minmax(0, 1fr) auto; }
+    .rsg-search { grid-column: 1 / -1; }
+    .rsg-tabs .mud-tab { padding-inline: 6px; font-size: 13px; }
+    .trail-group button { padding-inline: 4px; font-size: 13px; }
+}
+@container finder (min-width: 1320px) {
+    .trail-columns { grid-template-columns: clamp(340px, 27%, 480px) minmax(0, 1fr); }
+    .trail-detail { padding: 26px clamp(32px, 4vw, 84px); }
+    .trail-instructions, .trail-detail p { max-width: 55em; }
+}

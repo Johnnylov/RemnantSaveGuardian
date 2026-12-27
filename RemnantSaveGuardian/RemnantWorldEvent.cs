@@ -59,7 +59,7 @@ namespace RemnantSaveGuardian
         /// name ("The Dark Conduit", "Widow's Court") matches both the other spellings game.json uses
         /// ("Dark Conduit", "Widow’s Court") and the location's key ("TheDarkConduit", "WidowsCourt").
         /// </summary>
-        private static string NormalizeZoneName(string name)
+        internal static string NormalizeZoneName(string name)
         {
             var key = LocationKeys.FromName(name).ToLowerInvariant();
             return key.StartsWith("the") && key.Length > 3 ? key.Substring(3) : key;
@@ -121,6 +121,7 @@ namespace RemnantSaveGuardian
                 return _type;
             }
         }
+        public int? ZoneId { get; private set; }
         public string TileSet { get; set; }
         /// <summary>Tomes of Knowledge and Simulacrums this event spawns, with their pickup state (structured saves only).</summary>
         public List<LootSpawn> Collectibles { get; } = new();
@@ -157,6 +158,7 @@ namespace RemnantSaveGuardian
             if (_name.Contains("_Spawntable")) {
                 _name = _name.Replace("_Spawntable", "");
             }
+            if (_name == "Ring_NanofiberStrand") _name = "Ring_NanoFiberStrand";
             _type = type;
             List<string> itemPrefixes = new() { "Ring", "Amulet", "Trait" };
             if (!itemPrefixes.TrueForAll(prefix => !name.StartsWith(prefix)))
@@ -206,9 +208,9 @@ namespace RemnantSaveGuardian
 
         public List<RemnantItem> getPossibleItems()
         {
-            if (GameInfo.EventItem.ContainsKey(this._name))
+            var lootKey = _name == "Harvester" ? "Mod_HarvesterBots" : _name;
+            if (GameInfo.EventItem.TryGetValue(lootKey, out var possibleItems))
             {
-                var possibleItems = GameInfo.EventItem[_name];
                 if (!Properties.Settings.Default.ShowCoopItems)
                 {
                     possibleItems = possibleItems.FindAll(item => item.Coop == false);
@@ -488,7 +490,7 @@ namespace RemnantSaveGuardian
                 }
                 catch (Exception ex)
                 {
-                    Logger.Error($"Error parsing save event on {textLine}: {ex}");
+                    Logger.Error($"{Loc.T("Error parsing save event on")} {textLine}: {ex}");
                 }
             }
 
@@ -903,7 +905,7 @@ namespace RemnantSaveGuardian
                     }
                     catch (Exception ex)
                     {
-                        Logger.Error($"Error parsing save event on {areaText}: {ex}");
+                        Logger.Error($"{Loc.T("Error parsing save event on")} {areaText}: {ex}");
 
                     }
                 }
@@ -1074,22 +1076,28 @@ namespace RemnantSaveGuardian
                             continue;
                         }
 
+                        // A DLC trinket can appear outside its DLC. Prefer the zone owner to the
+                        // previous event, which may have been in a completely different world.
                         currentWorld = tmpCurrentWorld;
-                        if (currentWorld.Contains("_DLC"))
+                        if (tmpCurrentWorld.StartsWith("World_DLC"))
                         {
-                            if (prevWorld != null)
-                                currentWorld = prevWorld;
-
-                            if (currentSublocation == "AncientCanopy" || currentSublocation == "LuminousVale")
-                                currentWorld = "World_Jungle";
-                            if (currentSublocation == "ForlornCoast")
-                                currentWorld = "World_Fae";
+                            currentWorld = (area.OwnerWorld ?? tmpCurrentWorld) switch
+                            {
+                                "World_DLC1" => "World_Fae",
+                                "World_DLC2" => "World_Jungle",
+                                "World_DLC3" => "World_Nerud",
+                                "World_Fae" or "World_Jungle" or "World_Nerud" => area.OwnerWorld ?? tmpCurrentWorld,
+                                _ => prevWorld ?? tmpCurrentWorld,
+                            };
                         }
+                        if (area.ZoneId.HasValue && !string.IsNullOrEmpty(area.LocationName))
+                            currentSublocation = LocationKeys.FromName(area.LocationName);
 
                         //eventStrings.Add(eventMatch.Value);
                         //var worldEvent = new RemnantWorldEvent(eventMatch);//, currentArea.Groups["location"].Value.Trim());
                         var worldEvent = new RemnantWorldEvent(eventMatch.Value, eventMatch.EventName, new() { currentWorld }, eventMatch.EventType);
                         worldEvent.TileSet = tileSets;
+                        worldEvent.ZoneId = area.ZoneId;
                         worldEvent.AddCollectibles(eventMatch.Quest);
                         var existingEvent = areaEvents.Find(e => e.RawName == worldEvent.RawName);
                         if (existingEvent != null)
@@ -1282,7 +1290,7 @@ namespace RemnantSaveGuardian
                     }
                     catch (Exception ex)
                     {
-                        Logger.Error($"Error parsing save event on {area.LocationName}: {ex}");
+                        Logger.Error($"{Loc.T("Error parsing save event on")} {area.LocationName}: {ex}");
 
                     }
                 }
@@ -1394,7 +1402,7 @@ namespace RemnantSaveGuardian
                 var world = injectablePair.Key.World;
                 if (!zoneEvents.ContainsKey(world))
                 {
-                    //Logger.Warn($"Injectable world {world} not found in {mode} events");
+                    //Logger.Warn($"{Loc.T("World not found")}: {Loc.GameT(world)} ({Loc.T(mode.ToString())})");
                     if (world == "World_DLC1")
                         world = "World_Fae";
                     else if (world == "World_DLC2")
@@ -1406,7 +1414,7 @@ namespace RemnantSaveGuardian
                 }
                 if (!zoneEvents.ContainsKey(world))
                 {
-                    Logger.Warn($"Injectable world {world} not found in {mode} events");
+                    Logger.Warn($"{Loc.T("World not found")}: {Loc.GameT(world)} ({Loc.T(mode.ToString())})");
                     continue;
                 }
                 if (zoneEvents[world].Any(we => we._name == injectable._name))
@@ -1924,6 +1932,8 @@ namespace RemnantSaveGuardian
         /// </summary>
         static public void ProcessEvents(RemnantCharacter character, WorldSave world)
         {
+            character.CampaignMap = ZoneMap.FromTree(world.Campaign);
+            character.AdventureMap = ZoneMap.FromTree(world.Adventure);
             var noInjectables = new List<KeyValuePair<QuestRef, QuestRef>>();
             foreach (var (tree, mode) in new[] { (world.Campaign, ProcessMode.Campaign), (world.Adventure, ProcessMode.Adventure) })
             {
@@ -1958,6 +1968,7 @@ namespace RemnantSaveGuardian
             character.CampaignLocation = null;
             character.AdventureLocation = null;
             character.ActiveMode = null;
+            character.CampaignMap = character.AdventureMap = ZoneMap.Empty;
     #if DEBUG
             System.IO.File.WriteAllText(savePath.Replace(".sav", ".txt"), System.Text.Encoding.ASCII.GetString(saveData));
     #endif
@@ -1969,7 +1980,7 @@ namespace RemnantSaveGuardian
             catch (Exception ex)
             {
                 // Unrecognized layout (e.g. a newer game version): fall back to scanning the save as text.
-                Logger.Warn($"Could not read world save {System.IO.Path.GetFileName(savePath)} as structured data ({ex.Message}); using text search instead.");
+                Logger.Warn($"{Loc.T("World fallback")} ({System.IO.Path.GetFileName(savePath)}): {ex.Message}");
                 ProcessEvents(character, System.Text.Encoding.ASCII.GetString(saveData));
                 return;
             }

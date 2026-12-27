@@ -8,7 +8,7 @@ namespace RemnantSaveGuardian
 {
     internal class UpdateCheck
     {
-        private static string repo = "Razzmatazzz/RemnantSaveGuardian";
+        private static string repo = "Johnnylov/RemnantSaveGuardian";
         private static readonly HttpClient client = new();
         private static DateTime lastUpdateCheck = DateTime.MinValue;
 

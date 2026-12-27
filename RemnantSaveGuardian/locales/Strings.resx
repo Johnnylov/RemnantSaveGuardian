@@ -552,4 +552,43 @@
   <data name="Yes" xml:space="preserve">
     <value>Yes</value>
   </data>
+  <data name="Unhandled error" xml:space="preserve">
+    <value>Unhandled error</value>
+  </data>
+  <data name="Error moving backups" xml:space="preserve">
+    <value>Error moving backups</value>
+  </data>
+  <data name="Error initializing analzyer page" xml:space="preserve">
+    <value>Error initializing the analyzer</value>
+  </data>
+  <data name="Error loading main window" xml:space="preserve">
+    <value>Error loading main window</value>
+  </data>
+  <data name="Error loading world Data in CharacterData.LoadWorldData" xml:space="preserve">
+    <value>Error loading world data</value>
+  </data>
+  <data name="Error parsing save event on" xml:space="preserve">
+    <value>Error parsing save event on</value>
+  </data>
+  <data name="Error loading backups page" xml:space="preserve">
+    <value>Error loading backups page</value>
+  </data>
+  <data name="Error loading backups" xml:space="preserve">
+    <value>Error loading backups</value>
+  </data>
+  <data name="Error importing backup" xml:space="preserve">
+    <value>Error importing backup</value>
+  </data>
+  <data name="Event has no items" xml:space="preserve">
+    <value>Event has no items</value>
+  </data>
+  <data name="World not found" xml:space="preserve">
+    <value>World not found</value>
+  </data>
+  <data name="Profile fallback" xml:space="preserve">
+    <value>Could not read the profile. Falling back to text search</value>
+  </data>
+  <data name="World fallback" xml:space="preserve">
+    <value>Could not read the world save. Falling back to text search</value>
+  </data>
 </root>

@@ -10,6 +10,8 @@ namespace RemnantSaveGuardian
     {
         private static CultureInfo _culture = CultureInfo.CurrentUICulture;
 
+        public static bool IsSimplifiedChinese => Culture.Name is "zh-Hans" or "zh-CN" or "zh-SG";
+
         /// <summary>The culture used for all UI strings.</summary>
         public static CultureInfo Culture
         {

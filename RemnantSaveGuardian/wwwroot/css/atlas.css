@@ -1,0 +1,140 @@
+.atlas {
+    --accent: var(--mud-palette-primary);
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    gap: 9px;
+    container: atlas / inline-size;
+    font-size: clamp(14px, var(--rsg-font-size), 20px);
+}
+.atlas-page { flex: 1; min-height: 0; padding: 3px 0; overflow-y: auto; }
+.atlas-inline { margin: 18px 0; padding-top: 12px; border-top: 1px solid var(--mud-palette-divider); }
+.atlas-bar, .atlas-step, .atlas-controls, .atlas-controls > div {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+.atlas-bar { flex-wrap: wrap; }
+.atlas-bar strong { margin-right: 6px; }
+.atlas-bar select {
+    flex: 1 1 164px;
+    min-width: 0;
+    max-width: 100%;
+    border-radius: 6px;
+    border: 1px solid var(--mud-palette-divider);
+    background: var(--mud-palette-surface);
+    padding: 6px 8px;
+    color: var(--mud-palette-text-primary);
+    font: inherit;
+    text-overflow: ellipsis;
+}
+.atlas-step span { font-size: .9em; min-width: 54px; text-align: center; }
+.atlas-step button, .trail .atlas-step button {
+    border: 1px solid var(--mud-palette-divider);
+    border-radius: 6px;
+    font-size: 24px;
+    line-height: 30px;
+    width: 34px;
+    text-align: center;
+    padding: 0;
+    color: var(--accent);
+    cursor: pointer;
+}
+.atlas .atlas-picture, .atlas .atlas-picture:not(:disabled):hover {
+    position: relative;
+    overflow: hidden;
+    display: block;
+    width: 100%;
+    padding: 0;
+    color: white;
+    background: #101117;
+    border: 0;
+    border-radius: 8px;
+    cursor: zoom-in;
+}
+.atlas-page .atlas-picture { flex: 1 1 auto; min-height: 120px; }
+.atlas-inline .atlas-picture { aspect-ratio: 16 / 9; max-height: min(55vh, 540px); }
+.atlas-picture img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+.atlas-picture span {
+    position: absolute;
+    right: 8px;
+    bottom: 8px;
+    padding: 3px 9px;
+    background: #13161bdf;
+    color: #fff;
+    border: 1px solid #ffffff65;
+    border-radius: 5px;
+    font-size: 13px;
+}
+.atlas-explainer p, .trail .atlas-explainer p { margin: 0; line-height: 1.55; }
+.atlas-explainer small { color: var(--mud-palette-text-secondary); font-size: .87em; }
+@container atlas (max-width: 480px) {
+    .atlas-bar strong { display: none; }
+    .atlas-step span { display: none; }
+    .atlas-bar select { font-size: 14px; }
+}
+
+#atlas-view {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: 100vw;
+    height: 100vh;
+    max-width: none;
+    max-height: none;
+    padding: 0;
+    border: none;
+    background: #101117;
+    color: #fbfbff;
+    font: 14px/1.55 "Microsoft YaHei UI", system-ui;
+    overflow: hidden;
+}
+#atlas-view[open] { display: flex; flex-direction: column; }
+#atlas-view::backdrop { background: #101117; }
+.atlas-controls { flex-wrap: wrap; justify-content: space-between; padding: 8px 14px; background: #212331; }
+.atlas-controls button {
+    color: white;
+    font: inherit;
+    cursor: pointer;
+    border: 1px solid #ffffff48;
+    min-width: 32px;
+    padding: 4px 10px;
+    border-radius: 6px;
+}
+.atlas-controls output { min-width: 48px; text-align: center; }
+.atlas-controls button:hover, .atlas-controls button:focus-visible { background: #514054; border-color: #fc8090; }
+.atlas-stage { position: relative; overflow: hidden; flex: 1; min-height: 0; touch-action: none; }
+.atlas-stage.can-pan { cursor: grab; }
+.atlas-stage.can-pan:active { cursor: grabbing; }
+.atlas-stage img {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    max-width: none;
+    max-height: none;
+    width: auto;
+    height: auto;
+    pointer-events: none;
+    transform-origin: center;
+}
+.atlas-legend {
+    padding: 8px 14px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px 16px;
+    justify-content: space-between;
+    align-items: center;
+    background: #212331;
+}
+.atlas-legend small { color: #c3c6cf; font-size: 13px; }
+@media (max-width: 680px), (max-height: 480px) {
+    .atlas-controls, .atlas-legend { padding: 5px 8px; font-size: 13px; }
+    .atlas-controls button { padding: 4px 7px; }
+    .atlas-legend small { display: none; }
+}

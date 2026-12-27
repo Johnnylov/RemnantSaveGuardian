@@ -1,0 +1,306 @@
+@using RemnantSaveGuardian.Saves
+
+<div class="trail">
+    <div class="trail-tools">
+        <div class="trail-group" aria-label="本次查看的模式">
+            <button class="@(!Adventure ? "chosen" : "")" @onclick="() => SwitchMode(false)">战役</button>
+            <button class="@(Adventure ? "chosen" : "")" disabled="@(!HasAdventure)" title="@(HasAdventure ? "查看冒险模式" : "没有检测到冒险存档")"
+                    @onclick="() => SwitchMode(true)">冒险</button>
+        </div>
+        <div class="trail-group" aria-label="快速筛选">
+            @foreach (var option in Filters)
+            {
+                <button class="@(!Searching && filter == option.Key ? "chosen" : "")"
+                        @onclick="() => PickFilter(option.Key)">@option.Name</button>
+            }
+        </div>
+        <span class="trail-muted">@(Searching ? "已跨分类搜索 · " : "")@results.Count 条结果</span>
+    </div>
+    @if (NoCharacter)
+    {
+        <div class="trail-notice">当前未读到角色，仍可查阅图鉴。请在设置中选择包含 profile.sav 和 save_0.sav 等文件的存档文件夹。</div>
+    }
+    @if (results.Count == 0)
+    {
+        <div class="trail-empty">
+            <h3>@(Searching ? "没有找到匹配的名称" : filter == "zones" ? "未读取到区域连接" : "没有找到尚未收集的线索")</h3>
+            <p>试试用装备名的一部分或 Wiki 英文名搜索。只有当前地图能提供本局路线，未检出时请先确认角色和模式。</p>
+            <button class="trail-action" @onclick='() => PickFilter("items")'>查看全部物品</button>
+        </div>
+    }
+    else if (Selected is { } hit)
+    {
+        <div class="trail-columns">
+            <select class="trail-compact" aria-label="选择搜索结果" value="@hit.Id" @onchange="PickCompact">
+                @if (!results.Contains(hit))
+                {
+                    <option value="@hit.Id">@hit.Title · @hit.Subtitle</option>
+                }
+                @foreach (var result in results)
+                {
+                    <option value="@result.Id">@result.Title · @result.Subtitle</option>
+                }
+            </select>
+            <div class="trail-list" aria-label="搜索结果" @key="listKey">
+                @foreach (var result in results.Take(limit))
+                {
+                    <button class="trail-row @(result.Id == hit.Id ? "current" : "")" aria-pressed="@(result.Id == hit.Id)"
+                            @onclick="() => SelectResult(result)">
+                        <span class="trail-title">@result.Title</span>
+                        <span class="trail-sub">@result.Subtitle</span>
+                    </button>
+                }
+                @if (results.Count > limit)
+                {
+                    <button class="trail-more" @onclick="() => limit += PageSize">再显示 @Math.Min(PageSize, results.Count - limit) 条</button>
+                }
+            </div>
+            <section class="trail-detail" @key="hit.Id">
+                @if (History.Count > 0)
+                {
+                    <button class="trail-return" @onclick="GoBack">← 返回 @History.Peek().Title</button>
+                }
+                <div class="trail-heading">
+                    <div>
+                        <div class="trail-eyebrow">@(Adventure ? "冒险" : "战役") · @(hit.CatalogOnly ? "图鉴资料" : hit.Zone == null ? "事件线索" : "本局地图")</div>
+                        <h2>@hit.Title</h2>
+                    </div>
+                    @if (hit.Item is { } item)
+                    {
+                        <button class="trail-action" title="在浏览器中查看获取条件" @onclick="() => OpenWiki.InvokeAsync(item)">查看百科 ↗</button>
+                    }
+                </div>
+                @if (hit.Item is { } target)
+                {
+                    <div class="trail-tags">
+                        <span>@target.Type</span>
+                        @if (!NoCharacter && target.RawName is not ("TraitBook" or "Simulacrum"))
+                        {
+                            <span>@(hit.Missing ? "背包未检出" : "背包已有")</span>
+                        }
+                        @if (target.Coop) { <span>需要联机</span> }
+                        @if (target.ItemMode != RemnantItem.RemnantItemMode.Normal)
+                        {
+                            <span>@Loc.T(target.ItemMode.ToString())模式</span>
+                        }
+                        <span title="对应的英文名称">@GuideIndex.English(target.RawName)</span>
+                    </div>
+                    var needed = Index.Requirements(target.RawName).ToList();
+                    @if (needed.Count > 0)
+                    {
+                        <div class="trail-req">
+                            <strong>先确认这些区域在同一局</strong>
+                            @foreach (var req in needed)
+                            {
+                                <button disabled="@(req.Zone == null)" @onclick="() => Explore(req.Zone!)">
+                                    @(req.Found ? "已找到" : "未检出") · @req.Title
+                                </button>
+                            }
+                            @if (needed.Any(r => !r.Found))
+                            {
+                                <small>前置区域未全部检出，暂时无法确认能拿齐材料。</small>
+                            }
+                        </div>
+                    }
+                }
+                @if (hit.CatalogOnly)
+                {
+                    <p class="trail-notice">这条来自图鉴，当前模式没有检测到对应事件。可切换角色或模式再查。商店、难度奖励和跨世界任务也可能不显示在地图里。</p>
+                }
+                else if (hit.Zone is { } zone)
+                {
+                    var path = Index.Map.Route(zone);
+                    <h3>怎么走</h3>
+                    @if (path.Count > 0)
+                    {
+                        var start = path[0].Zone;
+                        @if (start == Index.Map.Current)
+                        {
+                            <p>@(start == zone ? "上次存档就在目标区域，直接在这张图内找。" : "从上次存档的区域出发，按下方顺序过图。")</p>
+                        }
+                        else
+                        {
+                            <p>先在世界之石选择传送点 · <strong>@string.Join(" 或 ", start.VisitedStones.Select(GuideIndex.Label).Distinct())</strong></p>
+                        }
+                        <ol class="trail-path">
+                            @foreach (var step in path)
+                            {
+                                <li class="@(step.Zone == zone ? "goal" : "")">
+                                    <span>@(step.Via == null ? (step.Zone == zone ? "目的地" : "出发") : ExitKind(step.Via))</span>
+                                    <b>@GuideIndex.ZoneName(step.Zone)</b>
+                                </li>
+                            }
+                        </ol>
+                        @if (path.Skip(1).Any(s => s.Via?.Used == false))
+                        {
+                            <p class="trail-caution">有入口尚未走过。遇到锁门时，先找主线或开门机关。</p>
+                        }
+                    }
+                    else
+                    {
+                        <p>目标在 <strong>@GuideIndex.ZoneName(zone)</strong>。存档里没有从已知传送点连到这里的完整路线。</p>
+                    }
+                    @if (Index.EntranceTip(zone) is string hint)
+                    {
+                        <p class="trail-hint"><strong>找入口</strong>　@hint</p>
+                    }
+                    @if (hit.Encounter != null && hit.Encounter.RawType is not ("Story" or "Home" or "Location") && hit.Encounter.Name != hit.Title && hit.Encounter.Name != GuideIndex.ZoneName(zone))
+                    {
+                        <p class="trail-landmark">到达后找 · @hit.Encounter.Name</p>
+                    }
+                }
+                else if (hit.Encounter is { } encounter)
+                {
+                    <h3>从哪里开始</h3>
+                    <p>@hit.Subtitle</p>
+                    @if (encounter.RawType != "Home")
+                    {
+                        <p class="trail-muted">当前只识别到了事件，没有可靠的区域连接。请以游戏中的入口为准。</p>
+                    }
+                }
+                @if (hit.Item is { } reward)
+                {
+                    <h3>怎么拿</h3>
+                    <p class="trail-instructions">@(string.IsNullOrWhiteSpace(reward.ItemNotes) ? "查看百科中的获取条件，确认任务进度和所需材料。" : reward.ItemNotes)</p>
+                }
+                @if (GuideAtlas.Suggest(Index, hit) is int sheet)
+                {
+                    <MapAtlas Start="@sheet" Inline="true" />
+                }
+                @if (hit.Zone != null)
+                {
+                    var links = Index.Map.Neighbors(hit.Zone).ToList();
+                    var local = Index.Hits.Where(h => h.Zone == hit.Zone && h.Item != null && h.Missing && h.Id != hit.Id).DistinctBy(h => h.Title).ToList();
+                    @if (links.Count > 0)
+                    {
+                        <details open="@(hit.Item == null)">
+                            <summary>从这里能去哪 · @links.Count 个相邻区域</summary>
+                            <div class="trail-links">
+                                @foreach (var link in links)
+                                {
+                                    <button class="@(link.Exit.MainPath ? "main" : link.Exit.SideDungeon ? "side" : "")" @onclick="() => Explore(link.To)">
+                                        <small>@ExitKind(link.Exit)</small> @GuideIndex.ZoneName(link.To) ›
+                                    </button>
+                                }
+                            </div>
+                        </details>
+                    }
+                    @if (local.Count > 0)
+                    {
+                        <details open="@(hit.Item == null)">
+                            <summary>顺路收集 · @local.Count 条线索</summary>
+                            <div class="trail-links">
+                                @foreach (var other in local)
+                                {
+                                    <button @onclick="() => Choose(other)">@other.Title</button>
+                                }
+                            </div>
+                        </details>
+                    }
+                }
+                <details>
+                    <summary>第一次用？看懂入口、主线和支线</summary>
+                    <p>在顶部搜索装备或地名，先看左边的来源，再看右边的过图顺序。主线入口通常有感叹号，支线地宫是可选路线。普通连接只标作“过图”。</p>
+                    <p>本局地图说明区域或事件已出现。奖励还要看你的选择、难度、联机条件和是否已拾取。没有结果时先检查模式，不要急着重置战役。</p>
+                    @foreach (var tip in Stories.Where(s => Index.Map.Find(s.Key) != null))
+                    {
+                        <p><strong>@GuideIndex.Label(tip.Key)</strong> · @tip.Tip</p>
+                    }
+                </details>
+                <div class="trail-foot">路线按本局存档的区域连接推算，只指引过图顺序。区域内部随机生成，实际开门状态以游戏为准。</div>
+            </section>
+        </div>
+    }
+</div>
+
+@code {
+    // The analyzer temporarily removes its children while a fresh autosave is being parsed.
+    // Retain only IDs and filters, never a hit tied to the previous save.
+    public sealed class ViewState
+    {
+        public string? SelectedId { get; set; }
+        public string Filter { get; set; } = "missing";
+    }
+    [Parameter] public ViewState View { get; set; } = new();
+    [Parameter, EditorRequired] public GuideIndex Index { get; set; } = null!;
+    [Parameter] public string Query { get; set; } = "";
+    [Parameter] public bool Adventure { get; set; }
+    [Parameter] public bool HasAdventure { get; set; }
+    [Parameter] public bool NoCharacter { get; set; }
+    [Parameter] public EventCallback<bool> ChangeMode { get; set; }
+    [Parameter] public EventCallback ClearQuery { get; set; }
+    [Parameter] public EventCallback<RemnantItem> OpenWiki { get; set; }
+
+    private const int PageSize = 60;
+    private int limit = PageSize, listKey;
+    private string filter { get => View.Filter; set => View.Filter = value; }
+    private string lastQuery = "";
+    private GuideIndex? lastIndex;
+    private GuideIndex.Hit? Selected;
+    private readonly Stack<GuideIndex.Hit> History = new();
+    private List<GuideIndex.Hit> results = new();
+    private bool Searching => !string.IsNullOrWhiteSpace(Query);
+    private static readonly (string Key, string Name)[] Filters =
+        [("missing", "本局未收集"), ("zones", "本局地图"), ("items", "全部物品")];
+
+    private static readonly (string Key, string Tip)[] Stories =
+    [
+        ("TheForbiddenGrove", "禁林出发，穿过主线地宫绕到失落神庙上层，先拉杆给水琴供能，再解谜过桥去狼巢。"),
+        ("TheRedThrone", "从枯萎原野穿过主线地宫到遥远森林，再经红寡妇王庭前往巨树。回红王座前先决定锁箱交给谁。"),
+        ("AncientCanopy", "穿过第一座主线地宫，回大地图拉杆降下巨像，经过断血王座前往辉光谷地。取得碎片后再决定结局。"),
+        ("BeatificPalace", "从小丑处拿魔法羽毛，找墙上的门框。集齐两块壁画碎片后，回庭院切换明暗宫殿。"),
+        ("MorrowParish", "从莫洛堂区绕到疗养院，找尼姆埃前往废弃区。过宫殿首领后拿灵魂钥匙，回地下室找蛛网。"),
+        ("ForlornCoast", "先穿过沿海的主线地宫到淹没之城，往哀悼长廊上坡进宫。宫殿下层能回海岸支线，上层通往真皇。"),
+        ("ForgottenPrison", "从深渊裂隙经过主线地宫到万古地下室。沿毒雾边缘寻找亮灯的地下设施，拿灵魂火种回去见达拉裟。"),
+        ("SeekersRest", "起点和两座主线地宫各有一把钥匙，集齐后返回幽影荒原的哨兵要塞。插超载钥匙前先完成其他收集。"),
+        ("AgronomySector", "从农艺区前往枯萎墓地，乘滑翔机借上升气流换平台。打最终首领前先决定是否破坏两处分身。")
+    ];
+    protected override void OnParametersSet()
+    {
+        if (Index == lastIndex && Query == lastQuery) return;
+        if (Index != lastIndex && NoCharacter) filter = "items";
+        lastIndex = Index;
+        lastQuery = Query;
+        Refresh();
+    }
+
+    private void Refresh()
+    {
+        limit = PageSize;
+        listKey++;
+        results = Index.Search(Query, filter).ToList();
+        var index = results.FindIndex(h => h.Id == View.SelectedId);
+        Selected = index < 0 ? results.FirstOrDefault() : results[index];
+        if (index >= limit) limit = index + PageSize;
+        History.Clear();
+    }
+
+    private async Task PickFilter(string name)
+    {
+        filter = name;
+        View.SelectedId = null;
+        if (Searching) await ClearQuery.InvokeAsync();
+        else Refresh();
+    }
+    private Task SwitchMode(bool adventure) => ChangeMode.InvokeAsync(adventure);
+    private void SelectResult(GuideIndex.Hit item)
+    {
+        History.Clear();
+        View.SelectedId = item.Id;
+        Selected = item;
+    }
+    private void PickCompact(ChangeEventArgs args)
+    {
+        if (results.FirstOrDefault(h => h.Id == args.Value?.ToString()) is { } row) SelectResult(row);
+    }
+    private void Choose(GuideIndex.Hit item)
+    {
+        if (Selected?.Id == item.Id) return;
+        if (Selected != null) History.Push(Selected);
+        Selected = item;
+    }
+    private void GoBack() => Selected = History.Pop();
+    private void Explore(ZoneInfo zone) => Choose(Index.Hits.First(h => h.Zone == zone && h.Item == null && h.Encounter == null));
+    private static string ExitKind(ZoneExit exit) =>
+        exit.MainPath ? "主线" : exit.SideDungeon ? "支线" : "过图";
+}

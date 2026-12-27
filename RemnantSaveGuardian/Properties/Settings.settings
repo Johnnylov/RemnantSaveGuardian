@@ -99,19 +99,19 @@
       <Value Profile="(Default)">Dark</Value>
     </Setting>
     <Setting Name="StartPage" Type="System.String" Scope="User">
-      <Value Profile="(Default)">backups</Value>
+      <Value Profile="(Default)">world-analyzer</Value>
     </Setting>
     <Setting Name="ShowCoopItems" Type="System.Boolean" Scope="User">
       <Value Profile="(Default)">True</Value>
     </Setting>
     <Setting Name="WindowWidth" Type="System.Int32" Scope="User">
-      <Value Profile="(Default)">1100</Value>
+      <Value Profile="(Default)">0</Value>
     </Setting>
     <Setting Name="WindowHeight" Type="System.Int32" Scope="User">
-      <Value Profile="(Default)">650</Value>
+      <Value Profile="(Default)">0</Value>
     </Setting>
     <Setting Name="Language" Type="System.String" Scope="User">
-      <Value Profile="(Default)" />
+      <Value Profile="(Default)">zh-Hans</Value>
     </Setting>
     <Setting Name="TopMost" Type="System.Boolean" Scope="User">
       <Value Profile="(Default)">False</Value>

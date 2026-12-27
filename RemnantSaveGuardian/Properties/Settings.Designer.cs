@@ -409,7 +409,7 @@ namespace RemnantSaveGuardian.Properties {
         
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("backups")]
+        [global::System.Configuration.DefaultSettingValueAttribute("world-analyzer")]
         public string StartPage {
             get {
                 return ((string)(this["StartPage"]));
@@ -433,7 +433,7 @@ namespace RemnantSaveGuardian.Properties {
         
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("1100")]
+        [global::System.Configuration.DefaultSettingValueAttribute("0")]
         public int WindowWidth {
             get {
                 return ((int)(this["WindowWidth"]));
@@ -445,7 +445,7 @@ namespace RemnantSaveGuardian.Properties {
         
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("650")]
+        [global::System.Configuration.DefaultSettingValueAttribute("0")]
         public int WindowHeight {
             get {
                 return ((int)(this["WindowHeight"]));
@@ -457,7 +457,7 @@ namespace RemnantSaveGuardian.Properties {
         
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("")]
+        [global::System.Configuration.DefaultSettingValueAttribute("zh-Hans")]
         public string Language {
             get {
                 return ((string)(this["Language"]));

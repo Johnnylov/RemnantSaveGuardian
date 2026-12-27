@@ -53,6 +53,8 @@ namespace RemnantSaveGuardian.Saves
     /// <summary>A named area of a world together with the quests (events) found in it.</summary>
     public sealed class SaveArea
     {
+        public int? ZoneId { get; init; }
+        public string? OwnerWorld { get; init; }
         public string LocationName { get; init; } = "";
         public string SpawnTable { get; init; } = "";
         /// <summary>Space-separated tile asset paths, used to filter tile-specific loot.</summary>
@@ -99,6 +101,8 @@ namespace RemnantSaveGuardian.Saves
 
             return zoneOrder.Select(zone => new SaveArea
             {
+                ZoneId = zone.Id,
+                OwnerWorld = owners[zone.Id].FirstOrDefault()?.World,
                 LocationName = zone.Label ?? "",
                 SpawnTable = zone.DynamicResources.FirstOrDefault(r => r.Contains("/SpawnTables/")) ?? "",
                 TileSets = string.Join(" ", zone.TilePaths),
