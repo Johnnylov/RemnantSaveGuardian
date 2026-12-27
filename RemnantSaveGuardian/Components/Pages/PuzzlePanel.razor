@@ -1,0 +1,87 @@
+<div class="puzzle">
+    <p class="trail-hint"><strong>先看提示</strong>　@Card.Hint</p>
+    <div class="trail-tags">
+        @foreach (var key in Card.Rewards)
+        {
+            <span>@Loc.GameT(key)</span>
+        }
+    </div>
+    <details>
+        <summary>查看解法 · @Card.Steps.Length 步</summary>
+        <ol class="puzzle-steps">
+            @foreach (var step in Card.Steps)
+            {
+                <li><b>@step.Short</b><div>@step.Instruction</div></li>
+            }
+        </ol>
+    </details>
+    @if (Card.Id == "safe")
+    {
+        <div class="puzzle-tool">
+            <strong>下水道密码记录</strong>
+            <p>按发光数字在原来四位数中的位置填，找到三位就能补齐最后一位。</p>
+            <div class="puzzle-controls">
+                @for (var i = 0; i < 4; i++)
+                {
+                    var digit = i;
+                    <label>第 @(i+1) 位
+                        <select @bind="digits[digit]">
+                            <option value="0">待查</option>
+                            @foreach (var n in new[] {1, 3, 5, 8})
+                            {
+                                <option value="@n">@n</option>
+                            }
+                        </select>
+                    </label>
+                }
+                <button class="trail-action" @onclick="() => digits = new int[4]">重填</button>
+            </div>
+            <output aria-live="polite">@PuzzleTools.SafeCode(digits)</output>
+        </div>
+    }
+    else if (Card.Id == "flames")
+    {
+        <div class="puzzle-tool">
+            <strong>火炬射击顺序</strong>
+            <p>每排单独算。从入口向里，点下面的灯录入这一排的颜色。两排要选相同目标。</p>
+            <div class="puzzle-controls">
+                <label>目标
+                    <select @bind="goal">
+                        <option value="blue">全蓝 · 黑卒印记</option>
+                        <option value="white">全白 · 白卒印记</option>
+                    </select>
+                </label>
+                <button disabled="@(row.Count <= 3)" @onclick="() => row.RemoveAt(row.Count - 1)">减一盏</button>
+                <button disabled="@(row.Count >= 8)" @onclick="() => row.Add(false)">加一盏</button>
+            </div>
+            <div class="puzzle-controls">
+                @for (var i = 0; i < row.Count; i++)
+                {
+                    var index = i;
+                    <button class="@(row[i] ? "torch-white" : "torch-blue")" @onclick="() => row[index] = !row[index]">
+                        @(i+1) · @(row[i] ? "白" : "蓝")
+                    </button>
+                }
+            </div>
+            <output aria-live="polite">@Answer</output>
+        </div>
+    }
+    @if (CanTrack)
+    {
+        <p class="trail-muted">同步到游戏后按 F8 查看下一步，最后一步再按一次回到开头。只同步提示时不会生成地图坐标。</p>
+    }
+</div>
+
+@code {
+    [Parameter, EditorRequired] public Puzzle Card { get; set; } = null!;
+    [Parameter] public bool CanTrack { get; set; }
+    private readonly List<bool> row = [false, false, false, false, false];
+    private string goal = "blue";
+    private int[] digits = new int[4];
+    private string Answer => PuzzleTools.Shots(row, goal == "white") switch
+    {
+        null => "这排无法变成目标色。检查灯数与颜色，必要时离开地宫再回来重置。",
+        [] => "这排颜色已一致，不用开枪。",
+        var shots => "依次射击 " + string.Join(" → ", shots) + " 号灯，每盏一次。"
+    };
+}

@@ -106,6 +106,21 @@
 .trail-instructions { font-size: 1.04em; }
 .trail-detail details { padding: 10px 0; border-top: 1px solid var(--line); }
 .trail-detail summary { font-weight: 600; cursor: pointer; }
+.puzzle { margin-top: 12px; }
+.puzzle-steps { margin: 12px 0 2px; list-style: decimal; padding-left: 1.8em; }
+.puzzle-steps li { margin: 0 0 1em; padding-left: 4px; }
+.puzzle-steps li::marker { font-weight: 650; color: var(--accent); }
+.puzzle-steps li div { margin-top: 3px; line-height: 1.7; }
+.puzzle-tool { border: 1px solid var(--line); border-radius: 8px; padding: 12px; }
+.puzzle-controls { display:flex; align-items:center; flex-wrap:wrap; gap:6px; margin-block:10px; }
+.puzzle-controls button, .puzzle-controls select {
+    color:var(--ink); background:var(--mud-palette-surface); border:1px solid var(--line);
+    font:inherit; padding:5px 9px; border-radius:5px;
+}
+.puzzle-controls .torch-white { color:#1b2435; background:#f8faff; }
+.puzzle-controls .torch-blue { color:#fff; background:#155cb5; }
+.puzzle-controls button:not(:disabled):hover { box-shadow:0 0 0 2px var(--accent); }
+.puzzle-tool output { display:block; background:var(--tint); font-weight:600; padding:8px 10px; border-radius:4px; }
 .trail-links { margin: 9px 0 3px; }
 .trail-links button.main { border-left: 3px solid #dc6464; }
 .trail-links button.side { border-left: 3px solid #3c92d9; }

@@ -26,9 +26,8 @@ function View.clear()
     canvas,images,labels=nil,nil,nil
 end
 
-local function setup(overlay,w,h)
-    if valid(canvas) and valid(canvas:GetParent()) and canvas:GetParent():GetFullName()==overlay:GetFullName() and screenW==w and screenH==h then return end
-    View.clear()
+local function prune(overlay)
+    if not valid(overlay) then return end
     -- Recover a panel left by a development-time mod reload, without changing any native icon.
     for i=overlay:GetChildrenCount()-1,0,-1 do
         local v=overlay:GetChildAt(i)
@@ -36,10 +35,23 @@ local function setup(overlay,w,h)
             v:RemoveFromParent()
         end
     end
+end
+
+local function setup(overlay,w,h,padding)
+    if valid(canvas) and valid(canvas:GetParent()) and canvas:GetParent():GetFullName()==overlay:GetFullName() and screenW==w and screenH==h then return end
+    View.clear()
+    prune(overlay)
     screenW,screenH=w,h
     canvas=create("CanvasPanel",overlay)
     canvas:SetToolTipText(FText("RSGMapLink"))
-    place(overlay,canvas,0,0,w,h,200)
+    if padding then
+        local slot=overlay:AddChildToOverlay(canvas)
+        slot:SetHorizontalAlignment(0)
+        slot:SetVerticalAlignment(0)
+        slot:SetPadding(padding)
+    else
+        place(overlay,canvas,0,0,w,h,200)
+    end
     images,labels={},{}
 end
 
@@ -93,16 +105,104 @@ local function hide(pool,from)
     end
 end
 
-local function line(x,y,b,c,w,h)
-    local x1,y1,x2,y2=Route.clip(x,y,b,c,w,h)
+local function line(x,y,b,c,w,h,mini)
+    local inset,top,bottom=mini and 4 or 0,mini and 24 or 0,mini and 26 or 0
+    local x1,y1,x2,y2=Route.clip(x-inset,y-top,b-inset,c-top,w-inset*2,h-top-bottom)
     if not x1 then return end
     local dx,dy=x2-x1,y2-y1
     local length=math.sqrt(dx*dx+dy*dy)
     if length<0.25 then return end
     local angle=math.deg(math.atan(dy,dx))
-    local midX,midY=(x1+x2)/2,(y1+y2)/2
-    rect(midX,midY,length+4,9,angle,ink,0)
-    rect(midX,midY,length+2,5,angle,cyan,1)
+    local midX,midY=inset+(x1+x2)/2,top+(y1+y2)/2
+    rect(midX,midY,length+(mini and 2 or 4),mini and 4.6 or 9,angle,ink,0)
+    rect(midX,midY,length+(mini and 1 or 2),mini and 2.6 or 5,angle,cyan,1)
+end
+
+local holder
+local function hud()
+    if valid(holder) and holder:IsVisible() and valid(holder.ExplorableMinimapOverview) then return holder end
+    holder=nil
+    for _,candidate in ipairs(FindAllOf("Widget_HUD_Minimap_Holder_C") or {}) do
+        if valid(candidate) and candidate:IsVisible() and valid(candidate.ExplorableMinimapOverview) and
+            valid(candidate.MiniMapSize) then
+            holder=candidate
+            return holder
+        end
+    end
+end
+
+function View.reset(model)
+    View.clear()
+    local widget=hud()
+    if widget then prune(widget.ExplorableMinimapOverview:GetParent()) end
+    if valid(model) and valid(model.FullScreenOverlayWidget) then prune(model.FullScreenOverlayWidget.Overlay) end
+end
+
+function View.mini(model,camera,frame,player)
+    local widget=hud()
+    if not widget or not valid(camera) or camera.ProjectionType~=0 or camera.FOVAngle<=0 or
+        camera.FOVAngle>=179 or camera:GetFName():ToString()~="SceneCaptureComponentOverview" then
+        View.clear(); return "ready"
+    end
+    local map=widget.ExplorableMinimapOverview
+    local parent=map:GetParent()
+    if not valid(parent) or not parent:IsA("/Script/UMG.Overlay") or not map:IsVisible() or not valid(map.Slot) then
+        View.clear(); return "ready"
+    end
+    -- Inherit the native map's padding, HUD scaling and visibility. No desktop coordinates.
+    local pad=map.Slot.Padding
+    local size=widget.MiniMapSize:GetDesiredSize()
+    local w,h=size.X-pad.Left-pad.Right,size.Y-pad.Top-pad.Bottom
+    if w<115 or h<115 then View.clear(); return "ready" end
+    setup(parent,w,h,pad)
+    used,printed=0,0
+    local label=frame.compact
+    if frame.pin then
+        local project=Route.projector(model:K2_GetActorLocation(),model.ModelScale,camera:K2_GetComponentLocation(),
+            camera:K2_GetComponentRotation(),camera.FOVAngle,w,h)
+        local prevX,prevY
+        for i,pt in ipairs(frame.points) do
+            local x,y=project(i==1 and player or pt)
+            if x and prevX then line(prevX,prevY,x,y,w,h,true) end
+            prevX,prevY=x,y
+        end
+        if frame.partial and prevX and prevX>6 and prevX<w-6 and prevY>30 and prevY<h-30 then
+            rect(prevX,prevY,8,8,45,ink,2)
+            rect(prevX,prevY,5,5,45,cyan,3)
+        end
+        local x,y,angle=Route.miniPin(w,h,project(frame.pin))
+        if angle then
+            for _,turn in ipairs({-39,39}) do
+                local a=math.rad(angle+turn)
+                local cx,cy=x-5*math.cos(a),y-5*math.sin(a)
+                rect(cx,cy,16,7,angle+turn,ink,4)
+                rect(cx,cy,13,3.6,angle+turn,gold,5)
+            end
+        elseif x then
+            rect(x,y,15,15,45,ink,3)
+            rect(x,y,12,12,45,gold,4)
+            rect(x,y,7,7,45,ink,5)
+            rect(x,y,3,3,45,white,6)
+        end
+        label=Route.miniLabel(frame.shortName,player,frame.pin,math.floor((w-55)/14))
+    end
+    if label then
+        local width=w-38
+        rect(2+width/2,h-12,width,23,0,ink,6)
+        rect(3,h-12,2,23,0,frame.pin and gold or cyan,7)
+        text(label,9,h-22,11,frame.pin and gold or white)
+    end
+    if frame.hintLine then
+        local width=w-38
+        rect(2+width/2,h-35,width,22,0,ink,6)
+        rect(3,h-35,2,22,0,cyan,7)
+        local small=utf8.len(frame.hintLine)>14 and 9 or 10
+        text(Route.short(frame.hintLine,math.floor((width-30)/small)),9,h-45,small,cyan)
+        text("F8",width-17,h-45,10,white)
+    end
+    hide(images,used)
+    hide(labels,printed)
+    return frame.status
 end
 
 function View.draw(model,camera,frame)
@@ -116,6 +216,20 @@ function View.draw(model,camera,frame)
     local label=frame.label
     local info=frame.info
     local panel={w=math.min(766,w*.41),h=148,y=math.floor(h*.114)}
+    local max=math.floor((panel.w-46)/27)
+    local tip=frame.tip
+    if frame.hintLine then
+        local lines={}
+        for i=1,utf8.len(tip),max do
+            local start=utf8.offset(tip,i)
+            local nextPos=utf8.offset(tip,i+max) or (#tip+1)
+            lines[#lines+1]=tip:sub(start,nextPos-1)
+        end
+        panel.h=panel.h+math.max(0,#lines-1)*34
+        tip=table.concat(lines,"\n")
+    else
+        tip=Route.short(tip,max)
+    end
     panel.x=math.floor(w*.947-panel.w)
     if frame.pin and valid(camera) and camera.ProjectionType==0 and camera.FOVAngle>0 and camera.FOVAngle<179 then
         local project=Route.projector(model:K2_GetActorLocation(),model.ModelScale,camera:K2_GetComponentLocation(),
@@ -163,12 +277,11 @@ function View.draw(model,camera,frame)
         end
     elseif frame.pin then status="layout" end
     local left,top,width=panel.x,panel.y,panel.w
-    local max=math.floor((width-46)/27)
     rect(left+width/2,top+panel.h/2,width,panel.h,0,ink,5)
     rect(left+3,top+panel.h/2,6,panel.h,0,cyan,6)
     text(Route.short(frame.title,max-5),left+22,top+8,24,white)
     text(Route.short(info,max),left+22,top+55,19,cyan)
-    text(Route.short(frame.tip,max),left+22,top+98,18,white)
+    text(tip,left+22,top+98,18,white)
     hide(images,used)
     hide(labels,printed)
     return status

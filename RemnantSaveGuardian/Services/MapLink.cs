@@ -16,6 +16,7 @@ public sealed class MapLink
     private int? seed;
     private bool adventure;
     private int character;
+    private bool wasMissing;
     private string? zoneKey;
     public string? Id { get; private set; }
     public string Title { get; private set; } = "";
@@ -25,16 +26,31 @@ public sealed class MapLink
     public MapLink(string? directory = null) => folder = directory ??
         Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "RemnantSaveGuardian", "MapLink");
 
-    public static bool Supported(GuideIndex.Hit hit) =>
-        !hit.CatalogOnly && hit.Zone is { Seed: not null, NameId: { Length: > 0 } key } && key != "None";
+    public static bool CanRoute(GuideIndex.Hit hit) =>
+        hit.Zone is { Seed: not null, NameId: { Length: > 0 } key } && key != "None";
+    public static bool Supported(GuideIndex.Hit hit) => CanRoute(hit) || hit.Puzzle != null;
 
     private static string Field(string? v) => (v ?? "").Replace('\t', ' ').Replace('\r', ' ').Replace('\n', ' ');
 
     // Send a next hop for each possible live zone. The checkpoint can be several maps behind the player.
     public static string Describe(ZoneMap map, GuideIndex.Hit hit, bool isAdventure)
     {
-        if (!Supported(hit) || !map.Zones.Contains(hit.Zone!))
+        if (!Supported(hit) || (CanRoute(hit) && !map.Zones.Contains(hit.Zone!)))
             throw new ArgumentException("只能追踪当前世界内的目标。");
+        var text = new StringBuilder();
+        void Row(params string?[] parts) => text.AppendJoin('\t', parts.Select(Field)).Append('\n');
+        var puzzle = hit.Puzzle ?? (hit.Item is { } reward ? PuzzleBook.ForItem(reward.RawName) : null);
+        void WriteSteps()
+        {
+            if (puzzle == null) return;
+            foreach (var step in puzzle.Steps) Row("hint", step.Short, step.Instruction);
+        }
+        if (!CanRoute(hit))
+        {
+            Row("target", "0", "", hit.Title, puzzle!.Place, "仅提示", "", puzzle.Hint);
+            WriteSteps();
+            return text.Append("end\n").ToString();
+        }
         var goal = hit.Zone!;
         var route = map.Route(goal);
         string start = route.FirstOrDefault()?.Zone is { } origin
@@ -46,10 +62,9 @@ public sealed class MapLink
             "Simulacrum" => "Material_Simulacrum",
             var raw => raw ?? ""
         };
-        var text = new StringBuilder();
-        void Row(params string?[] parts) => text.AppendJoin('\t', parts.Select(Field)).Append('\n');
         Row("target", goal.Id.ToString(), item, hit.Title, GuideIndex.ZoneName(goal),
-            isAdventure ? "冒险" : "战役", start, hit.Item?.ItemNotes ?? hit.Subtitle);
+            isAdventure ? "冒险" : "战役", start, hit.Item?.ItemNotes ?? puzzle?.Hint ?? hit.Subtitle);
+        WriteSteps();
         foreach (var zone in map.Zones.Where(z => z.Seed.HasValue && !string.IsNullOrEmpty(z.NameId)))
         {
             var steps = map.Route(goal, zone);
@@ -70,8 +85,9 @@ public sealed class MapLink
         if (Active) Stop();
         session = Guid.NewGuid().ToString("N");
         payload = next;
-        seed = hit.Zone!.Seed;
-        zoneKey = hit.Zone.NameId;
+        seed = hit.Zone?.Seed;
+        zoneKey = hit.Zone?.NameId;
+        wasMissing = hit.Item != null && hit.Missing;
         character = characterIndex;
         adventure = isAdventure;
         Id = hit.Id;
@@ -83,6 +99,12 @@ public sealed class MapLink
     {
         if (!Active) return;
         var hit = index?.Hits.FirstOrDefault(h => h.Id == Id);
+        if (characterIndex == character && adventure == isAdventure && wasMissing &&
+            (hit == null || hit is { Item: not null, Missing: false }))
+        {
+            Stop();
+            return;
+        }
         if (characterIndex != character || adventure != isAdventure || hit == null ||
             hit.Zone?.Seed != seed || hit.Zone?.NameId != zoneKey)
         {
@@ -109,7 +131,9 @@ public sealed class MapLink
                 File.Move(temp, Request, true);
             }
             finally { File.Delete(temp); }
-            Status = ReadStatus();
+            var status = ReadStatus();
+            if (status == null) { Stop(); return; }
+            Status = status;
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
@@ -117,9 +141,9 @@ public sealed class MapLink
         }
     }
 
-    private string ReadStatus()
+    private string? ReadStatus()
     {
-        const string waiting = "等待游戏插件连接。安装后启动游戏，打开大地图查看。";
+        const string waiting = "等待插件连接。请确认已安装同版本的游戏插件，进入世界后查看小地图。";
         try
         {
             var path = Path.Combine(folder, "status.tsv");
@@ -129,11 +153,13 @@ public sealed class MapLink
                 !long.TryParse(fields[1], out var when) || when < Now - 10 || when > Now + 5) return waiting;
             return fields[3] switch
             {
-                "ready" => "游戏已连接，打开大地图查看路线。",
+                "collected" => null,
+                "ready" => "游戏已连接，进入世界后查看右上角小地图。",
+                "puzzle" => "解谜提示已同步。在游戏中按 F8 切换步骤。",
                 "travel" => "请先传送到路线起点，详情见大地图。",
                 "world" => "当前世界与追踪目标不符，请检查角色、模式和房主。",
-                "door" => "大地图已标出下一扇门和路线。",
-                "item" => "大地图已标出地面物品和路线。",
+                "door" => "地图已标出下一扇门和路线。",
+                "item" => "地图已标出地面物品和路线。",
                 "door_partial" => "已标出出口，蓝线只画到目前能确认的路段。",
                 "item_partial" => "已标出物品，蓝线只画到目前能确认的路段。",
                 "door_pin" => "已标出下一扇门，暂时没有可验证的步行路线。",

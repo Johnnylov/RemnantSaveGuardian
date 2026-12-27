@@ -11,6 +11,7 @@ public sealed class GuideIndex
     public sealed record Hit(string Id, string Title, string Subtitle, string SearchText,
         RemnantItem? Item, ZoneInfo? Zone, RemnantWorldEvent? Encounter, bool Missing)
     {
+        public Puzzle? Puzzle { get; init; }
         public bool CatalogOnly => Zone == null && Encounter == null;
     }
 
@@ -85,6 +86,13 @@ public sealed class GuideIndex
             }
         }
         if (!showCoop) Hits.RemoveAll(h => h.Item?.Coop == true && !h.CatalogOnly);
+        foreach (var puzzle in PuzzleBook.All)
+        {
+            var zone = puzzle.Locate(this);
+            var sub = zone == null ? puzzle.Place : $"{ZoneName(zone)} · 本局";
+            Hits.Add(new Hit("P:" + puzzle.Id, puzzle.Title, sub, $"{puzzle.Keywords} {sub}",
+                null, zone, null, false) { Puzzle = puzzle });
+        }
     }
 
     private static string ItemText(RemnantItem item) =>
@@ -119,6 +127,9 @@ public sealed class GuideIndex
     public IEnumerable<Hit> Search(string query, string filter)
     {
         query = query.Trim();
+        if (filter == "puzzles")
+            return Hits.Where(h => h.Puzzle != null && h.SearchText.Contains(query, StringComparison.OrdinalIgnoreCase))
+                .OrderBy(h => h.Zone != null && h.Zone == Map.Current ? 0 : h.Zone != null ? 1 : 2);
         if (query.Length > 0)
         {
             return Hits.Where(h => h.SearchText.Contains(query, StringComparison.OrdinalIgnoreCase))
@@ -129,7 +140,7 @@ public sealed class GuideIndex
         }
         return filter switch
         {
-            "zones" => Hits.Where(h => h.Zone != null && h.Item == null && h.Encounter == null)
+            "zones" => Hits.Where(h => h.Puzzle == null && h.Zone != null && h.Item == null && h.Encounter == null)
                 .OrderByDescending(h => h.Zone == Map.Current).ThenByDescending(h => h.Zone!.VisitedStones.Count > 0),
             "items" => Hits.Where(h => h.Item != null).DistinctBy(h => h.Item!.RawName).OrderBy(h => h.Title),
             _ => Hits.Where(h => !h.CatalogOnly && h.Missing && h.Item != null)

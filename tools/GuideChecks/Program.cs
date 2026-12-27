@@ -114,6 +114,56 @@ var offline = await Render<TrailGuide>(new() { ["Index"] = catalog, ["Query"] = 
 Check(offline.Contains("图鉴资料") && offline.Contains("终点站") && offline.Contains("沉睡的涅鲁德设施"), "Offline guidance");
 Check(!offline.Contains("tieba.baidu") && !offline.Contains("原帖"), "Unexpected external post");
 Check(!offline.Contains("在游戏地图追踪"), "No tracking on offline catalog");
+var puzzles = catalog.Search("", "puzzles").ToArray();
+Check(puzzles.Length == 31 && puzzles.DistinctBy(p => p.Id).Count() == puzzles.Length, "Missing or duplicated puzzle");
+Check(catalog.Search("解密", "missing").Count(h => h.Puzzle != null) == puzzles.Length, "Alias for puzzle search");
+Check(catalog.Search("预兆教堂", "puzzles").Count() == 3, "All three shadow puzzles");
+Check(catalog.Search("下水道保险箱", "puzzles").Single().Puzzle?.Id == "safe", "Puzzle search");
+Check(catalog.Search("石匠之负担", "puzzles").Single().Puzzle?.Id == "mason", "Search by reward");
+var offlineSteps = Directory.CreateTempSubdirectory("RsgTips");
+try
+{
+    var sender = new MapLink(offlineSteps.FullName);
+    foreach (var hit in puzzles)
+    {
+        var card = hit.Puzzle!;
+        Check(card.Steps.Length > 1 && card.Steps.All(s => s.Short.Length <= 13 && s.Instruction.Length >= 9), "Invalid hint: " + card.Id);
+        Check(card.Rewards.All(k => all.Any(a => a.Item?.RawName == k)), "Unknown reward: " + card.Id);
+        var panel = await Render<PuzzlePanel>(new() { ["Card"] = card, ["CanTrack"] = true });
+        Check(panel.Contains("F8") && panel.Contains(card.Steps.Last().Short), "Missing answer for " + card.Id);
+        sender.Start(catalog, hit, false, 0);
+        sender.Refresh(catalog, false, 0);
+        var file = Path.Combine(offlineSteps.FullName, "target.tsv");
+        var rows = File.ReadAllLines(file);
+        Check(sender.Active && rows.Count(s => s.StartsWith("hint\t")) == card.Steps.Length &&
+            !rows.Any(s => s.StartsWith("zone\t")), "Hint-only request cannot set a marker");
+        sender.Stop();
+        Check(!File.Exists(file), "Clear offline hint");
+    }
+}
+finally { offlineSteps.Delete(true); }
+Check(PuzzleTools.SafeCode([3,5,0,1]) == "3581" && PuzzleTools.SafeCode([1,3,5,1]).Contains("重复"), "Safe puzzle");
+for (int n = 3; n <= 8; n++)
+foreach (var goal in new[] {false,true})
+{
+    var best = new Dictionary<int,int>();
+    var mask = (1 << n)-1;
+    for (int shots = 0; shots <= mask; shots++)
+    {
+        int before = ((goal ? mask : 0) ^ shots ^ (shots<<1) ^ (shots>>1)) & mask;
+        best[before] = Math.Min(best.GetValueOrDefault(before, n+1), System.Numerics.BitOperations.PopCount((uint)shots));
+    }
+    for (int colors = 0; colors <= mask; colors++)
+    {
+        var seq = PuzzleTools.Shots(Enumerable.Range(0,n).Select(i => ((colors>>i)&1)!=0).ToArray(), goal);
+        Check((seq?.Length ?? -1)==best.GetValueOrDefault(colors,-1), "Wrong shot count");
+        if (seq == null) continue;
+        int state=colors;
+        foreach (int shot in seq) state ^= (7 << (shot-1))>>1;
+        Check((state & mask) == (goal ? mask : 0), "Torch solver");
+    }
+}
+Console.WriteLine("31 puzzle cards, hints, safe and 1008 torch patterns OK.");
 Console.WriteLine("Directed routes, landmarks, disconnected zones and 21 offline maps OK.");
 
 var cases = 0;
@@ -140,7 +190,7 @@ if (args.Length > 0)
     {
         var index = new GuideIndex(character, adventure);
         var roll = index.Map;
-        if (index.Hits.FirstOrDefault(MapLink.Supported) is { } destination)
+        if (index.Hits.FirstOrDefault(MapLink.CanRoute) is { } destination)
         {
             var box = Directory.CreateTempSubdirectory("RsgLinkLive");
             try
@@ -152,6 +202,27 @@ if (args.Length > 0)
                 Check(tracking.Active && rows[^1] == "end" && rows[0].StartsWith("RSG1\t"), "Tracking start");
                 var session = rows[0].Split('\t')[2];
                 var ack = Path.Combine(box.FullName, "status.tsv");
+                if (index.Hits.FirstOrDefault(h => h.Item != null && h.Missing && MapLink.CanRoute(h)) is { } missing)
+                {
+                    var receiver = new MapLink(box.FullName);
+                    tracking.Stop();
+                    receiver.Start(index, missing, adventure, 0);
+                    var activeSession = File.ReadLines(file).First().Split('\t')[2];
+                    File.WriteAllText(ack, $"RSG1\t{DateTimeOffset.UtcNow.ToUnixTimeSeconds()}\t{session}\tcollected\n");
+                    receiver.Pulse();
+                    Check(receiver.Active && File.Exists(file), "Old pickup notice cannot clear the next target");
+                    File.WriteAllText(ack, $"RSG1\t{DateTimeOffset.UtcNow.ToUnixTimeSeconds()}\t{activeSession}\tcollected\n");
+                    receiver.Pulse();
+                    Check(!receiver.Active && !File.Exists(file) && receiver.Status=="", "Pickup must clear the request and indicator");
+                    receiver.Start(index, missing, adventure, 0);
+                    var slot = index.Hits.IndexOf(missing);
+                    index.Hits[slot] = missing with { Missing=false };
+                    receiver.Refresh(index, adventure, 0);
+                    index.Hits[slot] = missing;
+                    Check(!receiver.Active && !File.Exists(file), "Pickup confirmed by inventory must clear tracking");
+                    tracking.Start(index, destination, adventure, 0);
+                    session = File.ReadLines(file).First().Split('\t')[2];
+                }
                 File.WriteAllText(ack, $"RSG1\t{DateTimeOffset.UtcNow.ToUnixTimeSeconds()}\t{session}\titem_partial\n");
                 tracking.Refresh(index, adventure, 0);
                 Check(tracking.Status.Contains("蓝线"), "Plugin reply");

@@ -8,7 +8,7 @@ end
 
 function Route.parse(data, now)
     if not data or #data > 131072 or data:sub(-5) ~= "\nend\n" then return end
-    local result = { zones = {} }
+    local result = { zones = {}, hints = {} }
     local count = 0
     for row in data:gmatch("[^\n]+") do
         count = count + 1
@@ -23,6 +23,9 @@ function Route.parse(data, now)
                 not f[3]:match("^[%w_]*$") or #f[3] > 128 then return end
             result.id, result.item, result.title, result.goal, result.mode, result.start, result.hint =
                 tonumber(f[2]), f[3], f[4], f[5], f[6], f[7], f[8]
+        elseif f[1] == "hint" and #f == 3 and #result.hints<12 then
+            if #f[2]>120 or #f[3]>500 or not utf8.len(f[2]) or not utf8.len(f[3]) then return end
+            result.hints[#result.hints+1]={short=f[2],text=f[3]}
         elseif f[1] == "zone" and #f == 11 and count < 512 then
             local id = tonumber(f[2])
             if not id or not tonumber(f[4]) or result.zones[id] then return end
@@ -30,10 +33,15 @@ function Route.parse(data, now)
                 nextId=tonumber(f[7]), nextKey=f[8], nextName=f[9], kind=f[10], path=f[11] }
         elseif row ~= "end" then return end
     end
+    if result.id==0 and result.item=="" and #result.hints>0 and next(result.zones)==nil then
+        result.hintsOnly=true
+        return result
+    end
     if result.zones[result.id] then return result end
 end
 
 function Route.step(request, id, key, seed)
+    if request.hintsOnly then return "puzzle" end
     local z = request.zones[id]
     if not z then return "travel" end
     if z.key ~= key or z.seed ~= seed then return "world" end
@@ -48,6 +56,20 @@ function Route.dist(a,b)
     return math.sqrt(x*x + y*y + z*z)
 end
 
+function Route.betterDoor(player,best,candidate)
+    local gap=Route.dist(player,candidate.pin)
+    local points=candidate.points
+    candidate.rank=gap<=230 and 0 or #points<2 and 3 or candidate.partial and 2 or 1
+    local total=0
+    for i=2,#points do total=total+Route.dist(points[i-1],points[i]) end
+    candidate.cost=#points>1 and total+Route.dist(points[#points],candidate.pin) or gap
+    if not best or candidate.rank<best.rank or (candidate.rank==best.rank and
+        (candidate.cost<best.cost-50 or (math.abs(candidate.cost-best.cost)<=50 and candidate.preferred))) then
+        return candidate
+    end
+    return best
+end
+
 function Route.vec(v)
     return {X=v.X,Y=v.Y,Z=v.Z}
 end
@@ -58,7 +80,7 @@ function Route.short(s, max)
     return p and p <= #s and s:sub(1,p-1) .. "…" or s
 end
 
--- The fullscreen map captures a scaled copy of the zone. Transform by the live capture,
+-- Both maps capture a scaled copy of the zone. Transform by the live capture,
 -- not the player's camera. All drawing uses the same units as the native icon canvas.
 function Route.projector(origin,scale,eye,rotation,fov,w,h)
     local p,y,r=math.rad(rotation.Pitch),math.rad(rotation.Yaw),math.rad(rotation.Roll)
@@ -70,11 +92,36 @@ function Route.projector(origin,scale,eye,rotation,fov,w,h)
         local dz=origin.Z+scale.Z*v.Z-eye.Z
         local ground=cy*dx+sy*dy
         local depth=cp*ground+sp*dz
-        if depth<=0.01 then return end
         local right=-sy*dx+cy*dy
         local up=-sp*ground+cp*dz
-        return w*0.5+focal*(cr*right-sr*up)/depth, h*0.5-focal*(sr*right+cr*up)/depth
+        local u,v=cr*right-sr*up,-sr*right-cr*up
+        if depth<=0.01 then return nil,nil,u,v end
+        return w*0.5+focal*u/depth,h*0.5+focal*v/depth
     end
+end
+
+-- The overview has its own title and difficulty badge. Keep the path and target
+-- inside its usable rectangle, even if the 3D point has crossed the camera plane.
+function Route.miniPin(w,h,x,y,behindX,behindY)
+    local cx,cy=w/2,h/2
+    local dx,dy=x and x-cx or behindX,y and y-cy or behindY
+    if not dx or not dy or dx~=dx or dy~=dy then return end
+    local limitX,limitY=cx-11,cy-(dy>0 and 36 or 35)
+    if x and math.abs(dx)<=limitX and math.abs(dy)<=limitY then return x,y end
+    local length=math.max(math.abs(dx),math.abs(dy))
+    if length<.0001 or length==math.huge then return end
+    local ratio=math.min(limitX/math.max(.000001,math.abs(dx)),limitY/math.max(.000001,math.abs(dy)))
+    return cx+dx*ratio,cy+dy*ratio,math.deg(math.atan(dy,dx))
+end
+
+function Route.miniLabel(name,player,pin,chars)
+    local meters=math.floor(Route.dist(player,pin)/100+.5)
+    local dz=(pin.Z-player.Z)/100
+    local delta=""
+    if math.abs(dz)>3 then delta=(dz>0 and "  高" or "  低")..math.floor(math.abs(dz)+.5).."m" end
+    local distance="  "..meters.."m"
+    local budget=math.max(2,chars-math.ceil((utf8.len(distance)+utf8.len(delta))*.62))
+    return Route.short(name,budget)..distance..delta
 end
 
 -- Clip before passing lengths and angles to Slate, including when zoomed past an endpoint.

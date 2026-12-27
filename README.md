@@ -4,11 +4,16 @@
 
 打开游戏存档，搜一件想要的装备，查看本局能走哪条路、到达后要做什么。工具保留存档备份和恢复功能。寻路页只读取存档，不会移动角色或重置世界。
 
-## 2.0.4 预览版 · 游戏地图联动
+## 2.0.4 预览版 2 · 小地图导航与解谜
 
-[下载地图联动预览版](https://github.com/Johnnylov/RemnantSaveGuardian/releases/tag/2.0.4-preview.1) · [安装、使用和卸载说明](MapLink/README.md)
+[完整包（含管理器和 Mod）](https://github.com/Johnnylov/RemnantSaveGuardian/releases/download/2.0.4-preview.2/RemnantSaveGuardian-CN-2.0.4-preview.2-win-x64.zip) · [独立 Mod](https://github.com/Johnnylov/RemnantSaveGuardian/releases/download/2.0.4-preview.2/RSGMapLink-2.0.4-preview.2-win-x64.zip) · [安装、升级和卸载说明](https://github.com/Johnnylov/RemnantSaveGuardian/blob/2.0.4-preview.2/MapLink/README.md)
 
-在“找装备 · 看路线”点“在游戏地图追踪”，回到游戏打开大地图。游戏端需安装随包附带的可选插件。金标指向下一扇门或已加载的地面物品，蓝线显示游戏算出的路段。需要跳跃、穿墙或解谜时，路线可能提前结束。稳定版 2.0.3 仍可单独使用。
+1. 完整解压后双击 `RemnantSaveGuardian.exe`。只想查攻略或管理存档时无需安装插件。
+2. 首次安装游戏 Mod 前退出游戏。若没有其他加载器，将“游戏地图插件 → Win64”内的两个项目复制到游戏的 `Remnant2/Binaries/Win64`。已有其他 Mod 或从预览版 1 升级请先看安装说明。
+3. 在“找装备 · 看路线”点“在游戏地图追踪”。右上角小地图和大地图同时支持追踪。金标指向下一扇门或地面物品，蓝线是已算出的路段。遇到跳跃、暗门和楼层，路线可能提前结束。拾取后会自动清除对应的物品追踪。
+4. “解谜”收录 31 组攻略，带下水道保险箱记录器和蓝白火炬计算器。同步提示后，在游戏里按 F8 逐步查看。找不到本局位置时可以只同步步骤。
+
+此版作为[独立预览版](https://github.com/Johnnylov/RemnantSaveGuardian/releases/tag/2.0.4-preview.2)发布。稳定版 2.0.3 不包含游戏联动。
 
 ## 第一次用
 
@@ -48,9 +53,10 @@
 ```powershell
 dotnet run -c Release --project tools/GuideChecks
 lua tools/MapLinkChecks.lua
+lua tools/MapLinkSessionChecks.lua
 dotnet publish RemnantSaveGuardian/RemnantSaveGuardian.csproj -c Release -r win-x64 --self-contained true -p:DebugType=None -o publish
 ```
 
-如需用本机数据检查，可在第一条命令末尾加 `-- "存档副本文件夹"`。无需上传存档。第二条命令使用 Lua 5.4 检查联动协议、世界匹配、标记投影和图层边界。游戏端脚本在 `MapLink/RSGMapLink/Scripts`。
+如需用本机数据检查，可在第一条命令末尾加 `-- "存档副本文件夹"`。无需上传存档。Lua 5.4 测试检查联动协议、世界匹配、标记投影和图层边界，并模拟拾取、切图与解谜切换。游戏端脚本在 `MapLink/RSGMapLink/Scripts`。
 
 代码沿用 [GPL-3.0](LICENSE)。感谢 Razzmatazzz、crackedmind、AuriCrystal、原项目译者及所有贡献者。

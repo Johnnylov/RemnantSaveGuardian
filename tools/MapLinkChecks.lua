@@ -22,7 +22,23 @@ assert(not Route.parse(packet:gsub("RSG1","RSG2"),100))
 assert(not Route.parse(packet:gsub("2_Zone\t987","2_Zone\t?"),100))
 assert(Route.short("隐藏地穴",3)=="隐藏地…" and Route.short("墓居者戒指",5)=="墓居者戒指")
 assert(Route.labelWidth("目标 2m")>100)
+local tips=assert(Route.parse("RSG1\t100\t"..session.."\ntarget\t0\t\t解谜\t地点\t仅提示\t\t提示\nhint\t第一步\t详情\nend\n",101))
+assert(Route.step(tips,10,"else",0)=="puzzle" and tips.hints[1].text=="详情")
+assert(not Route.parse("RSG1\t100\t"..session.."\ntarget\t0\t\t解谜\t地点\t仅提示\t\t提示\nend\n",101))
 local zero={X=0,Y=0,Z=0}
+local p1={X=900,Y=0,Z=0}
+local p2={X=0,Y=1400,Z=0}
+local first={points={zero,p1},pin=p1,partial=true,preferred=true}
+local second={points={zero,p2},pin=p2,partial=false}
+assert(Route.betterDoor(zero,Route.betterDoor(zero,nil,first),second)==second)
+assert(Route.betterDoor(zero,second,first)==second)
+assert(Route.miniLabel("测试",zero,{X=0,Y=0,Z=-1200},12):find("低12m",1,true))
+local cx,cy,angle=Route.miniPin(244,244,120,155)
+assert(cx==120 and cy==155 and not angle)
+local x,y,a=Route.miniPin(244,244,120,1000)
+assert(x<122 and y<=208 and a>90)
+local bx,by,bangle=Route.miniPin(244,244,nil,nil,-4,0)
+assert(bx==11 and by==122 and math.abs(bangle)==180)
 local scale={X=.01,Y=.01,Z=.01}
 local function eq(a,b) assert(math.abs(a-b)<.001,("%f != %f"):format(a,b)) end
 for _,size in ipairs({{1280,720},{1920,1080},{2560,1440},{3440,1440},{3840,2160}}) do

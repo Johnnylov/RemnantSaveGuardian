@@ -152,7 +152,12 @@
             if (!mapLink.Active) return;
             var lastStatus = mapLink.Status;
             mapLink.Pulse();
-            if (mapLink.Status != lastStatus) StateHasChanged();
+            if (!mapLink.Active)
+            {
+                pulse?.Dispose();
+                pulse = null;
+            }
+            if (!mapLink.Active || mapLink.Status != lastStatus) StateHasChanged();
         }), null, 3000, 3000);
     }
 
@@ -186,6 +191,7 @@
     {
         if (!Loc.IsSimplifiedChinese) return;
         if (adventure.HasValue) ChangeGuideMode(adventure.Value);
+        if (guideView.Filter == "puzzles") guideView = new() { Filter = "items" };
         tabIndex = 0;
         OnFilterChanged(item.Name);
     }

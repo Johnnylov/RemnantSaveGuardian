@@ -10,11 +10,11 @@
         <div class="trail-group" aria-label="快速筛选">
             @foreach (var option in Filters)
             {
-                <button class="@(!Searching && filter == option.Key ? "chosen" : "")"
+                <button class="@((!Searching || filter == "puzzles") && filter == option.Key ? "chosen" : "")"
                         @onclick="() => PickFilter(option.Key)">@option.Name</button>
             }
         </div>
-        <span class="trail-muted">@(Searching ? "已跨分类搜索 · " : "")@results.Count 条结果</span>
+        <span class="trail-muted">@(Searching ? filter == "puzzles" ? "解谜搜索 · " : "已跨分类搜索 · " : "")@results.Count 条结果</span>
     </div>
     @if (Link is { Status.Length: > 0 })
     {
@@ -34,7 +34,7 @@
     @if (results.Count == 0)
     {
         <div class="trail-empty">
-            <h3>@(Searching ? "没有找到匹配的名称" : filter == "zones" ? "未读取到区域连接" : "没有找到尚未收集的线索")</h3>
+            <h3>@(filter == "puzzles" ? "没有匹配的解谜，试试地名或奖励名称" : Searching ? "没有找到匹配的名称" : filter == "zones" ? "未读取到区域连接" : "没有找到尚未收集的线索")</h3>
             <p>试试用装备名的一部分或 Wiki 英文名搜索。只有当前地图能提供本局路线，未检出时请先确认角色和模式。</p>
             <button class="trail-action" @onclick='() => PickFilter("items")'>查看全部物品</button>
         </div>
@@ -73,16 +73,20 @@
                 }
                 <div class="trail-heading">
                     <div>
-                        <div class="trail-eyebrow">@(Adventure ? "冒险" : "战役") · @(hit.CatalogOnly ? "图鉴资料" : hit.Zone == null ? "事件线索" : "本局地图")</div>
+                        <div class="trail-eyebrow">@(Adventure ? "冒险" : "战役") · @(hit.Puzzle?.Place ?? (hit.CatalogOnly ? "图鉴资料" : hit.Zone == null ? "事件线索" : "本局地图"))</div>
                         <h2>@hit.Title</h2>
                     </div>
                     <div class="trail-links">
                         @if (Link != null && !NoCharacter && MapLink.Supported(hit))
                         {
-                            <button class="track-on-map" title="需要游戏端地图联动插件。切回游戏打开大地图查看。"
+                            <button class="track-on-map" title="需要游戏端地图联动插件。切回游戏看右上角小地图。"
                                     disabled="@(Link.Id == hit.Id)" @onclick="() => Track.InvokeAsync(hit)">
-                                @(Link.Id == hit.Id ? "追踪中" : Link.Active ? "改为追踪此处" : "在游戏地图追踪")
+                                @(Link.Id == hit.Id ? "追踪中" : !MapLink.CanRoute(hit) ? "仅同步解谜提示" : Link.Active ? "改为追踪此处" : "在游戏地图追踪")
                             </button>
+                        }
+                        @if (hit.Puzzle is { } puzzle)
+                        {
+                            <button class="trail-action" @onclick="() => OpenPuzzleWiki(puzzle)">查看百科 ↗</button>
                         }
                         @if (hit.Item is { } item)
                         {
@@ -90,6 +94,20 @@
                         }
                     </div>
                 </div>
+                @if (hit.Puzzle is { } guide)
+                {
+                    <PuzzlePanel Card="@guide" CanTrack="@(Link != null && !NoCharacter)" />
+                }
+                else if (Related(hit) is { Count: > 0 } related)
+                {
+                    <div class="trail-links">
+                        <strong>相关解谜</strong>
+                        @foreach (var entry in related)
+                        {
+                            <button class="trail-action" @onclick="() => Choose(entry)">@entry.Title ›</button>
+                        }
+                    </div>
+                }
                 @if (hit.Item is { } target)
                 {
                     <div class="trail-tags">
@@ -123,7 +141,11 @@
                         </div>
                     }
                 }
-                @if (hit.CatalogOnly)
+                @if (hit.Puzzle != null && !MapLink.CanRoute(hit))
+                {
+                    <p class="trail-notice">这条解谜没有匹配到本局的具体区域。可以看步骤，不会标出未经确认的路线。</p>
+                }
+                else if (hit.CatalogOnly)
                 {
                     <p class="trail-notice">这条来自图鉴，当前模式没有检测到对应事件。可切换角色或模式再查。商店、难度奖励和跨世界任务也可能不显示在地图里。</p>
                 }
@@ -227,7 +249,7 @@
                         <p><strong>@GuideIndex.Label(tip.Key)</strong> · @tip.Tip</p>
                     }
                 </details>
-                <div class="trail-foot">路线按本局存档的区域连接推算，只指引过图顺序。区域内部随机生成，实际开门状态以游戏为准。</div>
+                <div class="trail-foot">管理器按本局存档推算过图顺序。装好联动插件后，游戏地图会显示可定位的目标与可行路段。开门条件以游戏为准。</div>
             </section>
         </div>
     }
@@ -264,7 +286,12 @@
     private List<GuideIndex.Hit> results = new();
     private bool Searching => !string.IsNullOrWhiteSpace(Query);
     private static readonly (string Key, string Name)[] Filters =
-        [("missing", "本局未收集"), ("zones", "本局地图"), ("items", "全部物品")];
+        [("missing", "本局未收集"), ("zones", "本局地图"), ("puzzles", "解谜"), ("items", "全部物品")];
+
+    private List<GuideIndex.Hit> Related(GuideIndex.Hit row) => Index.Hits.Where(h => h.Puzzle is { } card &&
+        (row.Item != null ? card.Rewards.Contains(row.Item.RawName) :
+            row.Zone != null && h.Zone == row.Zone || card.EventKey != null && row.Encounter?.RawName == card.EventKey)).ToList();
+    private static void OpenPuzzleWiki(Puzzle puzzle) => System.Diagnostics.Process.Start("explorer.exe", puzzle.Url);
 
     private static readonly (string Key, string Tip)[] Stories =
     [
