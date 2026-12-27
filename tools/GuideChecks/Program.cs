@@ -28,6 +28,7 @@ foreach (var group in new[] { "Strings", "GameStrings" })
             .ToDictionary(e => e.Attribute("name")!.Value, e => e.Element("value")!.Value);
     var english = Read("");
     var chinese = Read(".zh-Hans");
+    Check(chinese.Keys.Distinct(StringComparer.OrdinalIgnoreCase).Count() == chinese.Count, "Duplicate resource: " + group);
     foreach (var (key, value) in english)
     {
         Check(chinese.TryGetValue(key, out var text) && !string.IsNullOrWhiteSpace(text), "Missing: " + key);
