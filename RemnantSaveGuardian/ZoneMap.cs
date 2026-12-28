@@ -16,7 +16,39 @@ public sealed class ZoneMap
     public IReadOnlyList<ZoneInfo> Zones { get; }
     public ZoneInfo? Current { get; }
     public static ZoneMap Empty { get; } = new(Array.Empty<ZoneInfo>(), null);
-    public static ZoneMap FromTree(QuestTree? tree) => tree == null ? Empty : new(tree.Zones, tree.LastCheckpointZoneId);
+    private readonly HashSet<string> inventory = new(StringComparer.OrdinalIgnoreCase);
+    private readonly Dictionary<string, List<LootSpawn>> spawns = new(StringComparer.OrdinalIgnoreCase);
+    public bool Carries(string key) => inventory.Contains(key);
+    public IReadOnlyList<LootSpawn> Spawns(string key) => spawns.TryGetValue(key, out var rows) ? rows : [];
+
+    public static ZoneMap FromTree(QuestTree? tree)
+    {
+        if (tree == null) return Empty;
+        var map = new ZoneMap(tree.Zones, tree.LastCheckpointZoneId);
+        static string Key(string path)
+        {
+            var name = path[(path.LastIndexOf('/') + 1)..].Split('.')[0];
+            return name.EndsWith("_C", StringComparison.Ordinal) ? name[..^2] : name;
+        }
+        foreach (var path in tree.Root.InventoryPaths) map.inventory.Add(Key(path));
+        foreach (var entry in tree.Quests.Prepend(tree.Root).SelectMany(q => q.Spawns))
+        {
+            var key = Key(entry.ActorPath);
+            if (!map.spawns.TryGetValue(key, out var list)) map.spawns[key] = list = new();
+            list.Add(entry);
+        }
+        return map;
+    }
+
+    // A side quest's ZoneId may identify its entrance in the overworld. The spawned
+    // actor's container identifies the actual room, e.g. Zone_57_Template or Zone_44_1_Gen.
+    public ZoneInfo? SpawnZone(LootSpawn spawn)
+    {
+        if (spawn.ContainerKey is not string path) return null;
+        var level = path[(path.LastIndexOf('/') + 1)..].Split('_', 3);
+        return level.Length == 3 && level[0] == "Zone" && int.TryParse(level[1], out var id)
+            ? Zones.FirstOrDefault(z => z.Id == id) : null;
+    }
 
     public ZoneMap(IEnumerable<ZoneInfo> zones, int? current)
     {

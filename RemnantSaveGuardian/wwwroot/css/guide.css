@@ -96,6 +96,16 @@
 .trail-notice, .trail-req { background: var(--tint); padding: 10px 14px; border-radius: 6px; }
 .trail-req strong, .trail-req small { flex-basis: 100%; }
 .trail-req button, .trail-links button { border-color: var(--line); padding: 4px 9px; }
+.need-badge { font-size: .79em; color: var(--accent); background: var(--tint); border-radius: 4px; padding: 1px 5px; white-space: nowrap; }
+.need-panel { border: 1px solid var(--line); border-radius: 8px; margin: 10px 0 12px; padding: 10px 12px; }
+.need-top, .trail button.need-step { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 12px; justify-content: space-between; }
+.trail button.need-step { width: 100%; margin-top: 5px; padding: 6px 9px; border-color: var(--line); }
+.trail button.need-step.is-next { background: var(--tint); border-color: color-mix(in srgb, var(--accent) 55%, transparent); }
+.need-step.is-next b { color: var(--accent); }
+.need-step small { display: block; }
+.need-step span + span { color: var(--muted); font-size: .9em; }
+.trail .need-panel p { margin: 7px 0 2px; line-height: 1.55; }
+.need-panel .trail-action { margin-top: 6px; font-size: .9em; }
 .trail-path { display: flex; gap: 9px 24px; flex-wrap: wrap; padding: 0; margin: 12px 0; list-style: none; }
 .trail-path li { position: relative; border: 1px solid var(--line); padding: 6px 12px; border-radius: 7px; }
 .trail-path li + li::before { content: '›'; position: absolute; left: -17px; top: 50%; color: var(--muted); transform: translateY(-50%); font-size: 1.4em; }

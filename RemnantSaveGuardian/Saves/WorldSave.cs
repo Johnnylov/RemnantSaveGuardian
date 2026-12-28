@@ -40,6 +40,8 @@ namespace RemnantSaveGuardian.Saves
         public List<int> ChildQuestIds { get; } = new();
         /// <summary>Items and actors the quest's components spawned (or will spawn).</summary>
         public List<LootSpawn> Spawns { get; } = new();
+        /// <summary>Inventory on the mode's root quest, separate from permanent profile equipment.</summary>
+        public List<string> InventoryPaths { get; } = new();
         public override string ToString() => $"{Id}: {ClassPath}";
     }
 
@@ -209,6 +211,12 @@ namespace RemnantSaveGuardian.Saves
             };
             foreach (var component in obj.Components)
             {
+                if (component.Key == "RemnantPlayerInventory")
+                {
+                    foreach (var entry in component.Properties.GetArray<StructValue>("Items"))
+                        if (entry.Value is PropertyBag item && PathValue(item.Get("ItemBP")?.Value) is { Length: > 0 } path)
+                            quest.InventoryPaths.Add(path);
+                }
                 if (component.Properties.GetInt("QuestID") is int childId)
                 {
                     quest.ChildQuestIds.Add(childId);

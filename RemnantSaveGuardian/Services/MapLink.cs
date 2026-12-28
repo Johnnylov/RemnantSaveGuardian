@@ -19,6 +19,11 @@ public sealed class MapLink
     private bool wasMissing;
     private string? zoneKey;
     public string? Id { get; private set; }
+    public string? GoalId { get; private set; }
+    private string? goalNote;
+    private int? goalSeed;
+    private string? goalZone;
+    public event Action<string>? ContinueTo;
     public string Title { get; private set; } = "";
     public string Status { get; private set; } = "";
     public bool Active => Id != null;
@@ -30,12 +35,13 @@ public sealed class MapLink
 
     public static bool CanRoute(GuideIndex.Hit hit) =>
         hit.Zone is { Seed: not null, NameId: { Length: > 0 } key } && key != "None";
-    public static bool Supported(GuideIndex.Hit hit) => CanRoute(hit) || hit.Puzzle != null;
+    public static bool Supported(GuideIndex.Hit hit) =>
+        (CanRoute(hit) && (hit.Quest == null || hit.Missing)) || hit.Puzzle != null;
 
     private static string Field(string? v) => (v ?? "").Replace('\t', ' ').Replace('\r', ' ').Replace('\n', ' ');
 
     // Send a next hop for each possible live zone. The checkpoint can be several maps behind the player.
-    public static string Describe(ZoneMap map, GuideIndex.Hit hit, bool isAdventure)
+    public static string Describe(ZoneMap map, GuideIndex.Hit hit, bool isAdventure, string? purpose = null)
     {
         if (!Supported(hit) || (CanRoute(hit) && !map.Zones.Contains(hit.Zone!)))
             throw new ArgumentException("只能追踪当前世界内的目标。");
@@ -44,6 +50,26 @@ public sealed class MapLink
         var puzzle = hit.Puzzle ?? (hit.Item is { } reward ? PuzzleBook.ForItem(reward.RawName) : null);
         void WriteSteps()
         {
+            if (hit.Quest is { } obj)
+            {
+                foreach (var s in obj.Steps ?? [new PuzzleStep("找" + obj.Name, obj.Hint)])
+                {
+                    bool intact = obj.Key == "OrnateLockbox" && purpose?.Contains("不开箱") == true;
+                    Row("hint", intact ? "勿开箱 · " + s.Short : s.Short, s.Instruction);
+                }
+                if (purpose != null) Row("hint", "拿到后怎么做", purpose);
+                return;
+            }
+            if (hit.Item?.RawName == "Amulet_RedDoeSigil")
+            {
+                Row("hint", "把未开锁箱交给女皇", "在红王座交出完整的华丽锁箱。不要用钥匙打开。拿到红鹿魔符后，等游戏存档更新背包。");
+                return;
+            }
+            if (hit.Item?.RawName == "MetaGem_GhostShell")
+            {
+                Row("hint", "检查果实并互动", "在任务背包里旋转腐烂的塞恩果实，找到互动点取得鬼魅甲壳。");
+                return;
+            }
             if (puzzle == null) return;
             foreach (var step in puzzle.Steps) Row("hint", step.Short, step.Instruction);
         }
@@ -58,14 +84,16 @@ public sealed class MapLink
         string start = route.FirstOrDefault()?.Zone is { } origin
             ? origin.VisitedStones.Count > 0 ? GuideIndex.Label(origin.VisitedStones[0]) : GuideIndex.ZoneName(origin)
             : GuideIndex.ZoneName(goal);
-        var item = hit.Item?.RawName switch
+        var item = hit.Quest is { Interaction: true } ? "" : hit.Quest is { } pickup
+            ? pickup.Classes.FirstOrDefault(k => map.Spawns(k).Any(x => x.State == LootState.InWorld)) ?? pickup.Class
+            : hit.Item?.RawName switch
         {
             "TraitBook" => "Material_TomeOfKnowledge",
             "Simulacrum" => "Material_Simulacrum",
             var raw => raw ?? ""
         };
         Row("target", goal.Id.ToString(), item, hit.Title, GuideIndex.ZoneName(goal),
-            isAdventure ? "冒险" : "战役", start, hit.Item?.ItemNotes ?? puzzle?.Hint ?? hit.Subtitle);
+            isAdventure ? "冒险" : "战役", start, hit.Quest?.Hint ?? hit.Item?.ItemNotes ?? puzzle?.Hint ?? hit.Subtitle);
         WriteSteps();
         foreach (var zone in map.Zones.Where(z => z.Seed.HasValue && !string.IsNullOrEmpty(z.NameId)))
         {
@@ -80,20 +108,43 @@ public sealed class MapLink
         return text.Append("end\n").ToString();
     }
 
-    public void Start(GuideIndex index, GuideIndex.Hit hit, bool isAdventure, int characterIndex)
+    public void Navigate(GuideIndex index, GuideIndex.Hit goal, bool isAdventure, int characterIndex)
+    {
+        if (characterIndex < 0 || !index.Hits.Contains(goal)) return;
+        var plan = index.Plan(goal);
+        if (plan?.Blocked is { } reason) { Stop(reason); return; }
+        var target = plan?.Next ?? goal;
+        if (!Supported(target))
+        {
+            Stop(plan?.Complete == true ? $"下一步 · {goal.Title}　{plan.Note}" : "当前存档没有可定位的目标。");
+            return;
+        }
+        var note = target.Quest?.Key == "OrnateLockbox" && GuideIndex.KeyOf(goal) is "Amulet_RedDoeSigil" or "MetaGem_GhostShell" or "RottenFruit"
+            or "Amulet_CervineKeepsake" ? "不开箱，直接回红王座交给女皇，领取红鹿魔符。" :
+            target.Quest?.Key == "OrnateLockbox" && GuideIndex.KeyOf(goal) is "Amulet_OrnateAmulet" or "Weapon_Redeemer"
+            ? "不开箱，带完整锁箱和 50 个远古合金去 13 号实验区找火花。" : plan?.Note;
+        Start(index, target, isAdventure, characterIndex, target == goal ? null : goal, note);
+    }
+
+    public void Start(GuideIndex index, GuideIndex.Hit hit, bool isAdventure, int characterIndex,
+        GuideIndex.Hit? goal = null, string? note = null)
     {
         if (characterIndex < 0 || !index.Hits.Contains(hit) || !Supported(hit)) return;
-        var next = Describe(index.Map, hit, isAdventure);
+        var next = Describe(index.Map, hit, isAdventure, note);
         if (Active) Stop();
         session = Guid.NewGuid().ToString("N");
         payload = next;
         seed = hit.Zone?.Seed;
         zoneKey = hit.Zone?.NameId;
-        wasMissing = hit.Item != null && hit.Missing;
+        wasMissing = (hit.Item != null || hit.Quest != null) && hit.Missing;
         character = characterIndex;
         adventure = isAdventure;
         Id = hit.Id;
-        Title = hit.Title;
+        GoalId = goal?.Id;
+        goalSeed = goal?.Zone?.Seed;
+        goalZone = goal?.Zone?.NameId;
+        goalNote = note;
+        Title = goal == null ? hit.Title : $"{hit.Title} → {goal.Title}";
         Pulse();
     }
 
@@ -101,8 +152,25 @@ public sealed class MapLink
     {
         if (!Active) return;
         var hit = index?.Hits.FirstOrDefault(h => h.Id == Id);
+        if (GoalId is string goalId)
+        {
+            var goal = index?.Hits.FirstOrDefault(h => h.Id == goalId);
+            if (characterIndex != character || adventure != isAdventure || hit == null ||
+                hit.Zone?.Seed != seed || hit.Zone?.NameId != zoneKey || goal == null ||
+                goal.Zone?.Seed != goalSeed || goal.Zone?.NameId != goalZone)
+            {
+                Stop("角色、模式或本局目标已变化，已停止追踪。");
+                return;
+            }
+            if (!goal.Missing) { Stop(); return; }
+            if (index!.Plan(goal)?.Next?.Id != Id)
+            {
+                Navigate(index, goal, adventure, characterIndex);
+                return;
+            }
+        }
         if (characterIndex == character && adventure == isAdventure && wasMissing &&
-            (hit == null || hit is { Item: not null, Missing: false }))
+            (hit == null || !hit.Missing))
         {
             Stop();
             return;
@@ -113,7 +181,7 @@ public sealed class MapLink
             Stop("角色、模式或本局目标已变化，已停止追踪。");
             return;
         }
-        payload = Describe(index!.Map, hit, adventure);
+        payload = Describe(index!.Map, hit, adventure, goalNote);
         Pulse();
     }
 
@@ -132,8 +200,10 @@ public sealed class MapLink
         if (Id is not { } id) return;
         var status = ReadStatus();
         if (status != null) { Status = status; return; }
+        var goal = GoalId;
         Stop();
         PickedUp?.Invoke(id);
+        if (goal != null && !Active) ContinueTo?.Invoke(goal);
     }
 
     public void Pulse()
@@ -206,7 +276,8 @@ public sealed class MapLink
                 reason = "已停止发送。旧标记将在 15 秒内自动消失。";
             }
         }
-        Id = null;
+        Id = GoalId = goalZone = goalNote = null;
+        goalSeed = null;
         Title = payload = session = "";
         Status = reason;
     }

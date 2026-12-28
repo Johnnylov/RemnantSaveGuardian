@@ -45,6 +45,40 @@ foreach (var group in new[] { "Strings", "GameStrings" })
 var catalog = new GuideIndex(null, false);
 var all = catalog.Search("", "items").ToList();
 Check(all.Count == 706, $"Expected 706 items, got {all.Count}");
+var objects = catalog.Search("", "quest").ToList();
+Check(objects.Select(h => h.Quest!.Wiki).Distinct().Count() == 67, "Quest item pages plus Fruit of Death");
+Check(objects.Count == QuestBook.ByKey.Count && objects.Select(x => x.Id).Distinct().Count() == objects.Count,
+    "Lost or duplicate quest item");
+Check(objects.All(h => h.Quest!.Classes.All(k => Regex.IsMatch(k, "^[a-zA-Z0-9_]+$")) &&
+    !h.Title.Contains('_') && !h.Quest.Place.Contains('_')), "Unresolved quest item or class");
+var goals = all.Concat(objects).Where(h => GuideIndex.Recipe(GuideIndex.KeyOf(h)) != null).ToArray();
+var known = all.Concat(objects).Select(GuideIndex.KeyOf).ToHashSet();
+foreach (var goal in goals)
+{
+    var prereq = GuideIndex.Recipe(GuideIndex.KeyOf(goal))!;
+    Check(prereq.Keys.All(known.Contains), $"Missing ingredient for {goal.Title}");
+    var p = catalog.Plan(goal)!;
+    Check(p.Steps.Count > 0 && p.Next == null && p.Blocked != null, $"Offline route: {goal.Title}");
+    Check(p.Steps.DistinctBy(s => s.Id).Count()==p.Steps.Count && !p.Steps.Contains(goal), "Cycle in " + goal.Title);
+}
+Check(catalog.Search("华丽锁箱","missing").First().Quest?.Key == "OrnateLockbox", "Search exact quest title");
+Check(catalog.Search("Ornate Key","quest").Single().Quest?.Key == "OrnateLockbox_Key", "Search by English");
+GuideIndex.Hit Reward(string name) => all.Single(h => h.Item!.RawName == name);
+Check(catalog.Plan(Reward("Amulet_RedDoeSigil"))!.Steps.Single().Id == "Q:OrnateLockbox", "Unopened lockbox never needs the key");
+Check(catalog.Plan(Reward("Ring_BurdenOfTheRebel"))!.Steps.Count == 2, "Seed branch needs box and key");
+Check(catalog.Plan(Reward("MetaGem_GhostShell"))!.Steps.Select(h => h.Title).SequenceEqual(
+    new[]{"华丽锁箱","红鹿魔符","腐烂的塞恩果实"}), "Ghost Shell dependency order");
+Check(catalog.Plan(Reward("Weapon_Redeemer"))!.Steps.Count==9, "Spark recipes");
+Check(catalog.Plan(Reward("Ring_BisectedRing"))!.Steps.Count==14, "Backrooms equipment");
+var fakeRoot = new QuestInfo { Id = 10, InventoryPaths = { "/Game/Items/Quest_Item_OrnateLockbox_Key.Quest_Item_OrnateLockbox_Key_C" } };
+var fakeRoom = new ZoneInfo {Id=20, Seed=-1, NameId="Room20", Label="The Widow's Court"};
+var spawned = new LootSpawn { ActorPath="Quest_Item_OrnateLockbox.Quest_Item_OrnateLockbox_C", ContainerKey="/Game/Maps/Zone_20_Template.Room:PersistentLevel" };
+var entrance = new QuestInfo { Id=11, ZoneId=4, Spawns={spawned} };
+var testMap = ZoneMap.FromTree(new QuestTree(fakeRoot,[entrance],[fakeRoom]));
+Check(testMap.Carries("Quest_Item_OrnateLockbox_Key") && !testMap.Carries("Quest_Item_OrnateLockbox") &&
+    testMap.SpawnZone(testMap.Spawns("Quest_Item_OrnateLockbox").Single()) == fakeRoom &&
+    !ZoneMap.Empty.Carries("Quest_Item_OrnateLockbox_Key"), "Root inventory and actual spawn zone isolation");
+Console.WriteLine($"{objects.Count} quest entries, {goals.Count(h=>h.Item!=null)} equipment goals and {goals.Count(h=>h.Quest!=null)} intermediate goals OK.");
 foreach (var hit in all)
 {
     var item = hit.Item!;
@@ -111,6 +145,9 @@ foreach (var sheet in GuideAtlas.Sheets)
     Check(html.Contains($"src=\"{sheet.Path}\"") && html.Contains(sheet.Caption) && !html.Contains("https://"), "Offline viewer: " + sheet.Name);
 }
 var offline = await Render<TrailGuide>(new() { ["Index"] = catalog, ["Query"] = "脉冲步枪", ["NoCharacter"] = true });
+var boxCard = await Render<TrailGuide>(new(){ ["Index"] = catalog, ["Query"] = "华丽锁箱", ["NoCharacter"] = true });
+Check(boxCard.Contains("前置道具") && boxCard.Contains("红鹿魔符") && boxCard.Contains("假墙") &&
+    !boxCard.Contains("先导航到"), "Searchable offline quest card");
 Check(offline.Contains("图鉴资料") && offline.Contains("终点站") && offline.Contains("沉睡的涅鲁德设施"), "Offline guidance");
 Check(!offline.Contains("tieba.baidu") && !offline.Contains("原帖"), "Unexpected external post");
 Check(!offline.Contains("在游戏地图追踪"), "No tracking on offline catalog");
@@ -190,6 +227,46 @@ if (args.Length > 0)
     {
         var index = new GuideIndex(character, adventure);
         var roll = index.Map;
+        if (index.Hits.FirstOrDefault(h => h.Item?.RawName=="MetaGem_GhostShell" && h.Missing) is { } shell &&
+            index.Plan(shell)?.Next is { Id: "Q:OrnateLockbox" } lockbox)
+        {
+            var tempRoute = Directory.CreateTempSubdirectory("RsgQuestTest");
+            try
+            {
+                var bridge = new MapLink(tempRoute.FullName);
+                var pending = new LivePickups();
+                var current = new GuideIndex(character, adventure);
+                bridge.PickedUp += id =>
+                {
+                    Check(pending.Record(character.WorldIndex, adventure, current.Hits.Single(h => h.Id == id)), "Pending quest pickup");
+                    current = new GuideIndex(character, adventure);
+                    pending.Apply(character, current, adventure);
+                };
+                bridge.ContinueTo += id => bridge.Navigate(current, current.Hits.Single(h=>h.Id==id), adventure, 0);
+                var view = await Render<TrailGuide>(new(){["Index"]=index, ["Query"]=shell.Title, ["Link"]=bridge});
+                Check(view.Contains("先导航到华丽锁箱") && view.Contains("腐烂的塞恩果实"), "Prerequisite navigation UI");
+                bridge.Navigate(current, current.Hits.Single(h=>h.Id==shell.Id), adventure, 0);
+                var file = Path.Combine(tempRoute.FullName,"target.tsv");
+                var ack = Path.Combine(tempRoute.FullName,"status.tsv");
+                var request = File.ReadAllLines(file);
+                Check(bridge.GoalId==shell.Id && bridge.Id==lockbox.Id && request[1].Contains("\tQuest_Item_OrnateLockbox\t") &&
+                    request[2].Contains("勿开箱"), "Lockbox class and keep-closed hint");
+                File.WriteAllText(ack,request[0]+"\tcollected\n");
+                bridge.Poll();
+                Check(bridge.Title=="红鹿魔符 → 鬼魅甲壳", "Continue after picking up the lockbox");
+                bridge.Poll();
+                Check(bridge.Title=="红鹿魔符 → 鬼魅甲壳", "Old ACK must not skip turn-in");
+                var amulet = current.Hits.FindIndex(h => h.Id==bridge.Id);
+                current.Hits[amulet] = current.Hits[amulet] with { Missing=false };
+                bridge.Refresh(current,adventure,0);
+                Check(bridge.Id=="Q:RottenFruit" && File.ReadLines(file).Skip(1).First().Contains("Quest_Item_RottenFruit"),
+                    "Continue after inventory confirms the amulet");
+                bridge.Refresh(current,!adventure,0);
+                Check(!bridge.Active && !File.Exists(file), "Never continue a quest in another mode");
+                Console.WriteLine("Lockbox pickup, NPC hand-in and automatic redirection to the fruit OK.");
+            }
+            finally { tempRoute.Delete(true); }
+        }
         if (index.Hits.FirstOrDefault(MapLink.CanRoute) is { } destination)
         {
             var box = Directory.CreateTempSubdirectory("RsgLinkLive");

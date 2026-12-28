@@ -6,12 +6,14 @@ using RemnantSaveGuardian.Saves;
 namespace RemnantSaveGuardian;
 
 /// <summary>Search results for one character and one mode. A catalog result is never a spawn prediction.</summary>
-public sealed class GuideIndex
+public sealed partial class GuideIndex
 {
     public sealed record Hit(string Id, string Title, string Subtitle, string SearchText,
         RemnantItem? Item, ZoneInfo? Zone, RemnantWorldEvent? Encounter, bool Missing)
     {
         public Puzzle? Puzzle { get; init; }
+        public QuestObject? Quest { get; init; }
+        public QuestStatus QuestState { get; init; }
         public bool PickupPending { get; init; }
         public bool CatalogOnly => Zone == null && Encounter == null;
     }
@@ -94,6 +96,7 @@ public sealed class GuideIndex
             Hits.Add(new Hit("P:" + puzzle.Id, puzzle.Title, sub, $"{puzzle.Keywords} {sub}",
                 null, zone, null, false) { Puzzle = puzzle });
         }
+        AddQuestObjects();
     }
 
     private static string ItemText(RemnantItem item) =>
@@ -116,6 +119,8 @@ public sealed class GuideIndex
             "Amulet_NightweaversGrudge" or "Weapon_RunePistol" or "Relic_Consumable_TormentedHeart"
                 or "Weapon_Dreamcatcher" or "Ring_BitterMemento" => "TheTormentedAsylum",
             "Relic_Consumable_LatentHeart" or "Weapon_RepairTool" => "AgronomySector",
+            "Ring_ShieldAlternator" or "Ring_SpiritAlternator" or "MetaGem_ChargedWounds" => "AgronomySector",
+            "Weapon_Mirage" => "GoddesssRest",
             "Weapon_Monorail" or "Weapon_DarkMatterGauntlets" or "Trait_Insight" => "TheConvergence",
             _ when e.RawName == "LabyrinthBackrooms" => "TheBackrooms",
             _ when e.RawName == "BicentennialMan" => "AgronomySector",
@@ -128,6 +133,11 @@ public sealed class GuideIndex
     public IEnumerable<Hit> Search(string query, string filter)
     {
         query = query.Trim();
+        if (filter == "quest")
+            return Hits.Where(h => h.Quest != null && h.SearchText.Contains(query, StringComparison.OrdinalIgnoreCase))
+                .OrderBy(h => h.Title == query ? -1 : h.QuestState == QuestStatus.Placed && !h.PickupPending ? 0 :
+                    h.Missing && h.Zone != null ? 1 : h.CatalogOnly && h.Missing ? 3 : 2)
+                .ThenBy(h => h.Title);
         if (filter == "puzzles")
             return Hits.Where(h => h.Puzzle != null && h.SearchText.Contains(query, StringComparison.OrdinalIgnoreCase))
                 .OrderBy(h => h.Zone != null && h.Zone == Map.Current ? 0 : h.Zone != null ? 1 : 2);
@@ -141,7 +151,7 @@ public sealed class GuideIndex
         }
         return filter switch
         {
-            "zones" => Hits.Where(h => h.Puzzle == null && h.Zone != null && h.Item == null && h.Encounter == null)
+            "zones" => Hits.Where(h => h.Puzzle == null && h.Quest == null && h.Zone != null && h.Item == null && h.Encounter == null)
                 .OrderByDescending(h => h.Zone == Map.Current).ThenByDescending(h => h.Zone!.VisitedStones.Count > 0),
             "items" => Hits.Where(h => h.Item != null).DistinctBy(h => h.Item!.RawName).OrderBy(h => h.Title),
             _ => Hits.Where(h => !h.CatalogOnly && h.Missing && h.Item != null)

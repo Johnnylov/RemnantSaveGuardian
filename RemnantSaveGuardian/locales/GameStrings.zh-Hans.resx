@@ -2521,7 +2521,7 @@
     <value>捕梦者</value>
   </data>
 	<data name="Weapon_Dreamcatcher_Notes" xml:space="preserve">
-    <value>集齐三尊石雕交给地下室的医生，开门取织夜者石像，再交给苦痛精神病院的蛛网。</value>
+		<value>在疗养院三楼阳台拿牢房钥匙，开地下室医生的牢门拿织夜者石像，再交给苦痛精神病院的蛛网。无需集齐三尊普通石雕。</value>
   </data>
 	<data name="Weapon_EdgeOfTheForest" xml:space="preserve">
     <value>森之缘</value>
@@ -5080,7 +5080,7 @@
 		<value>耶莎随机掉落。进入存档标出的区域，沿岔路寻找紫色拾取光柱。没有固定坐标。</value>
 	</data>
 	<data name="Ring_ShieldAlternator_Notes" xml:space="preserve">
-		<value>涅鲁德随机掉落，沿存档标出的区域寻找紫色光柱。</value>
+		<value>在农艺区和枯萎墓地找齐原型的头、手臂、爪和记忆核心。在维修实验室装配时保持核心红色，击败原型。蓝色核心对应灵体交换器。</value>
 	</data>
 	<data name="Ring_SpiritAlternator_Notes" xml:space="preserve">
 		<value>找齐原型的头、手臂、爪和记忆核心。检查核心并切换到蓝色，再到维修实验室组装。</value>

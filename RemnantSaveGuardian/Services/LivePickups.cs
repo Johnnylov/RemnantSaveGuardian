@@ -16,10 +16,11 @@ public sealed class LivePickups
 
     public bool Record(int character, bool adventure, GuideIndex.Hit? hit)
     {
-        if (character < 0 || hit?.Item == null || hit.Zone?.Seed is not int seed || !hit.Missing) return false;
-        var raw = hit.Item.RawName;
+        if (character < 0 || hit?.Zone?.Seed is not int seed || !hit.Missing) return false;
+        var raw = hit.Quest?.Class ?? hit.Item?.RawName;
+        if (raw == null) return false;
         return pending.Add(new(character, adventure, hit.Zone.Id, hit.Zone.NameId, seed,
-            hit.Id, raw, raw is "TraitBook" or "Simulacrum"));
+            hit.Id, raw, raw is "TraitBook" or "Simulacrum" || raw.StartsWith("Quest_Item_", StringComparison.Ordinal)));
     }
 
     public bool IsPending(int character, bool adventure, RemnantItem item, RemnantWorldEvent? encounter = null) =>
@@ -36,6 +37,8 @@ public sealed class LivePickups
             if (p.Character != slot) return false;
             var map = p.Adventure ? character.AdventureMap : character.CampaignMap;
             if (!map.Zones.Any(z => z.Id == p.Zone && z.NameId == p.ZoneKey && z.Seed == p.Seed)) return true;
+            if (p.Item.StartsWith("Quest_Item_", StringComparison.Ordinal))
+                return p.Adventure == adventure && !guide.Hits.Any(h => h.Id == p.Hit && h.Missing);
             var current = guide.Hits.FirstOrDefault(h => h.Item?.RawName == p.Item);
             if (!p.Repeatable && current?.Item != null && owned.Contains(current.Item.Key)) return true;
             return p.Repeatable && adventure == p.Adventure && !guide.Hits.Any(h => h.Id == p.Hit);
@@ -43,9 +46,10 @@ public sealed class LivePickups
         for (var i = 0; i < guide.Hits.Count; i++)
         {
             var hit = guide.Hits[i];
-            if (hit.Item == null || !hit.Missing) continue;
-            if (pending.Any(p => p.Character == slot && p.Item == hit.Item.RawName &&
-                (!p.Repeatable || (p.Adventure == adventure && hit.Id == p.Hit))))
+            var raw = hit.Quest?.Class ?? hit.Item?.RawName;
+            if (raw == null || !hit.Missing) continue;
+            if (pending.Any(p => p.Character == slot && p.Item == raw &&
+                (!p.Repeatable || (p.Adventure == adventure && (hit.Id == p.Hit || raw.StartsWith("Quest_Item_", StringComparison.Ordinal))))))
                 guide.Hits[i] = hit with { Missing = false, PickupPending = true };
         }
     }

@@ -10,11 +10,11 @@
         <div class="trail-group" aria-label="快速筛选">
             @foreach (var option in Filters)
             {
-                <button class="@((!Searching || filter == "puzzles") && filter == option.Key ? "chosen" : "")"
+                <button class="@((!Searching || filter is "puzzles" or "quest") && filter == option.Key ? "chosen" : "")"
                         @onclick="() => PickFilter(option.Key)">@option.Name</button>
             }
         </div>
-        <span class="trail-muted">@(Searching ? filter == "puzzles" ? "解谜搜索 · " : "已跨分类搜索 · " : "")@results.Count 条结果</span>
+        <span class="trail-muted">@(Searching ? filter == "puzzles" ? "解谜搜索 · " : filter == "quest" ? "任务道具 · " : "已跨分类搜索 · " : "")@results.Count 条结果</span>
     </div>
     @if (Link is { Status.Length: > 0 })
     {
@@ -41,6 +41,10 @@
     }
     else if (Selected is { } hit)
     {
+        var plan = Index.Plan(hit);
+        var next = plan?.Next;
+        var tracking = Link != null && (Link.Id == hit.Id || Link.GoalId == hit.Id);
+        var canSend = Link != null && !NoCharacter;
         <div class="trail-columns">
             <select class="trail-compact" aria-label="选择搜索结果" value="@hit.Id" @onchange="PickCompact">
                 @if (!results.Contains(hit))
@@ -49,7 +53,7 @@
                 }
                 @foreach (var result in results)
                 {
-                    <option value="@result.Id">@result.Title · @result.Subtitle</option>
+                    <option value="@result.Id">@result.Title · @(result.Quest != null ? GuideIndex.StateLabel(result) : result.Subtitle)</option>
                 }
             </select>
             <div class="trail-list" aria-label="搜索结果" @key="listKey">
@@ -57,8 +61,9 @@
                 {
                     <button class="trail-row @(result.Id == hit.Id ? "current" : "")" aria-pressed="@(result.Id == hit.Id)"
                             @onclick="() => SelectResult(result)">
-                        <span class="trail-title">@result.Title</span>
+                        <span class="trail-title">@result.Title @if (GuideIndex.Recipe(GuideIndex.KeyOf(result)) != null) { <small class="need-badge">有前置</small> } else if (GuideIndex.Avoid(GuideIndex.KeyOf(result)) != null) { <small class="need-badge">注意分支</small> }</span>
                         <span class="trail-sub">@result.Subtitle</span>
+                        @if (result.Quest != null) { <small class="trail-sub">@GuideIndex.StateLabel(result)</small> }
                     </button>
                 }
                 @if (results.Count > limit)
@@ -73,16 +78,20 @@
                 }
                 <div class="trail-heading">
                     <div>
-                        <div class="trail-eyebrow">@(Adventure ? "冒险" : "战役") · @(hit.Puzzle?.Place ?? (hit.CatalogOnly ? "图鉴资料" : hit.Zone == null ? "事件线索" : "本局地图"))</div>
+                        <div class="trail-eyebrow">@(Adventure ? "冒险" : "战役") · @(hit.Quest != null ? hit.Subtitle : hit.Puzzle?.Place ?? (hit.CatalogOnly ? "图鉴资料" : hit.Zone == null ? "事件线索" : "本局地图"))</div>
                         <h2>@hit.Title</h2>
                     </div>
                     <div class="trail-links">
-                        @if (Link != null && !NoCharacter && MapLink.Supported(hit))
+                        @if (canSend && (hit.Quest == null || hit.Missing) && plan?.Blocked == null && (next != null || MapLink.Supported(hit)))
                         {
                             <button class="track-on-map" title="需要游戏端地图联动插件。切回游戏看右上角小地图。"
-                                    disabled="@(Link.Id == hit.Id)" @onclick="() => Track.InvokeAsync(hit)">
-                                @(Link.Id == hit.Id ? "追踪中" : !MapLink.CanRoute(hit) ? "仅同步解谜提示" : Link.Active ? "改为追踪此处" : "在游戏地图追踪")
+                                    disabled="@tracking" @onclick="() => Track.InvokeAsync(hit)">
+                                @(tracking ? "追踪中" : next != null ? $"先导航到{next.Title}" : !MapLink.CanRoute(hit) ? "仅同步解谜提示" : Link!.Active ? "改为追踪此处" : "在游戏地图追踪")
                             </button>
+                        }
+                        @if (hit.Quest != null)
+                        {
+                            <button class="trail-action" @onclick="() => OpenQuestWiki(hit.Quest)">查看百科 ↗</button>
                         }
                         @if (hit.Puzzle is { } puzzle)
                         {
@@ -94,6 +103,54 @@
                         }
                     </div>
                 </div>
+                @if (hit.Quest is { } quest)
+                {
+                    <div class="trail-tags"><span>@GuideIndex.StateLabel(hit)</span><span>@quest.Wiki</span></div>
+                }
+                @if (GuideIndex.Avoid(GuideIndex.KeyOf(hit)) is { } warning)
+                {
+                    <p class="trail-notice"><strong>注意分支</strong>　@warning</p>
+                }
+                @if (plan != null && (hit.Quest == null || hit.Missing))
+                {
+                    <div class="need-panel">
+                        <div class="need-top">
+                            <strong>@(plan.Complete ? "前置道具 · 核对进度" : plan.Either ? "前置道具 · 任选其一" : "先拿这些道具")</strong>
+                            @if (next != null && canSend) { <small>拾取或存档确认后自动切换</small> }
+                        </div>
+                        @foreach (var step in plan.Steps)
+                        {
+                            <button class="need-step @(next == step ? "is-next" : "")" @onclick="() => Choose(step)">
+                                <span><b>@(next == step ? "先找 · " : "")@step.Title</b>
+                                    <small>@(step.Zone == null ? step.Quest?.Place ?? step.Subtitle : GuideIndex.ZoneName(step.Zone))</small>
+                                </span>
+                                <span>@GuideIndex.StateLabel(step) ›</span>
+                            </button>
+                        }
+                        <p>@plan.Note</p>
+                        @if (plan.Blocked != null) { <p class="trail-caution">@plan.Blocked</p> }
+                        @if (canSend && !plan.Complete && MapLink.Supported(hit) && Link!.Id != hit.Id)
+                        {
+                            <button class="trail-action" @onclick="() => TrackDirect.InvokeAsync(hit)">已有前置，直接追踪@hit.Title</button>
+                        }
+                    </div>
+                }
+                @if (hit.Quest is { } pickup)
+                {
+                    <h3>在哪里拿</h3>
+                    <p class="trail-instructions">@pickup.Hint</p>
+                    @if (pickup.Steps != null) { <p class="trail-muted">游戏中按 F8 切换分步提示。</p> }
+                    var uses = Index.Uses(pickup).ToList();
+                    @if (uses.Count > 0)
+                    {
+                        <div class="trail-links"><strong>用于</strong>
+                            @foreach (var use in uses)
+                            {
+                                <button @onclick="() => Choose(use)">@use.Title ›</button>
+                            }
+                        </div>
+                    }
+                }
                 @if (hit.Puzzle is { } guide)
                 {
                     <PuzzlePanel Card="@guide" CanTrack="@(Link != null && !NoCharacter)" />
@@ -145,6 +202,10 @@
                 {
                     <p class="trail-notice">这条解谜没有匹配到本局的具体区域。可以看步骤，不会标出未经确认的路线。</p>
                 }
+                else if (hit.Quest != null && hit.Zone == null)
+                {
+                    <p class="trail-notice">当前模式未定位到这件道具的生成区域。可以查获取提示，暂不在地图上打点。</p>
+                }
                 else if (hit.CatalogOnly)
                 {
                     <p class="trail-notice">这条来自图鉴，当前模式没有检测到对应事件。可切换角色或模式再查。商店、难度奖励和跨世界任务也可能不显示在地图里。</p>
@@ -152,7 +213,7 @@
                 else if (hit.Zone is { } zone)
                 {
                     var path = Index.Map.Route(zone);
-                    <h3>怎么走</h3>
+                    <h3>@(next != null ? $"拿齐前置后 · 前往{GuideIndex.ZoneName(zone)}" : "怎么走")</h3>
                     @if (path.Count > 0)
                     {
                         var start = path[0].Zone;
@@ -211,6 +272,16 @@
                 }
                 @if (hit.Zone != null)
                 {
+                    var objects = Index.Hits.Where(h => h.Quest != null && h.Zone == hit.Zone && h.Id != hit.Id && h.Missing).ToList();
+                    @if (objects.Count > 0)
+                    {
+                        <div class="trail-links"><strong>本区任务道具</strong>
+                            @foreach (var obj in objects)
+                            {
+                                <button @onclick="() => Choose(obj)">@obj.Title · @GuideIndex.StateLabel(obj) ›</button>
+                            }
+                        </div>
+                    }
                     var links = Index.Map.Neighbors(hit.Zone).ToList();
                     var local = Index.Hits.Where(h => h.Zone == hit.Zone && h.Item != null && h.Missing && h.Id != hit.Id).DistinctBy(h => h.Title).ToList();
                     @if (links.Count > 0)
@@ -271,6 +342,7 @@
     [Parameter] public bool NoCharacter { get; set; }
     [Parameter] public MapLink? Link { get; set; }
     [Parameter] public EventCallback<GuideIndex.Hit> Track { get; set; }
+    [Parameter] public EventCallback<GuideIndex.Hit> TrackDirect { get; set; }
     [Parameter] public EventCallback CancelTracking { get; set; }
     [Parameter] public EventCallback<bool> ChangeMode { get; set; }
     [Parameter] public EventCallback ClearQuery { get; set; }
@@ -286,12 +358,13 @@
     private List<GuideIndex.Hit> results = new();
     private bool Searching => !string.IsNullOrWhiteSpace(Query);
     private static readonly (string Key, string Name)[] Filters =
-        [("missing", "本局未收集"), ("zones", "本局地图"), ("puzzles", "解谜"), ("items", "全部物品")];
+        [("missing", "本局未收集"), ("quest", "前置道具"), ("zones", "本局地图"), ("puzzles", "解谜"), ("items", "全部物品")];
 
     private List<GuideIndex.Hit> Related(GuideIndex.Hit row) => Index.Hits.Where(h => h.Puzzle is { } card &&
         (row.Item != null ? card.Rewards.Contains(row.Item.RawName) :
             row.Zone != null && h.Zone == row.Zone || card.EventKey != null && row.Encounter?.RawName == card.EventKey)).ToList();
     private static void OpenPuzzleWiki(Puzzle puzzle) => System.Diagnostics.Process.Start("explorer.exe", puzzle.Url);
+    private static void OpenQuestWiki(QuestObject obj) => System.Diagnostics.Process.Start("explorer.exe", obj.Url);
 
     private static readonly (string Key, string Tip)[] Stories =
     [

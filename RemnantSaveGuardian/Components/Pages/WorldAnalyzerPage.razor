@@ -67,7 +67,7 @@
             {
                 <MudTabPanel Text="找装备 · 看路线">
                     <TrailGuide Index="@guide" Query="@filter" Adventure="@guideAdventure" HasAdventure="@HasAdventure" View="@guideView"
-                                Link="@(IsLiveSave ? mapLink : null)" Track="TrackOnMap" CancelTracking="StopTracking"
+                                Link="@(IsLiveSave ? mapLink : null)" Track="TrackOnMap" TrackDirect="TrackDirectly" CancelTracking="StopTracking"
                                 NoCharacter="@(Character == null)" ChangeMode="ChangeGuideMode"
                                 ClearQuery='() => OnFilterChanged("")' OpenWiki="SearchItem" />
                 </MudTabPanel>
@@ -165,24 +165,35 @@
         BuildMissingItemsTree();
     }
 
-    private void TrackOnMap(GuideIndex.Hit hit)
+    private void TrackOnMap(GuideIndex.Hit hit) => StartTracking(hit, true);
+    private void TrackDirectly(GuideIndex.Hit hit) => StartTracking(hit, false);
+
+    private void ContinuePlan(string id)
+    {
+        if (IsLiveSave && guide?.Hits.FirstOrDefault(h => h.Id == id) is { Missing: true } goal)
+            mapLink.Navigate(guide, goal, guideAdventure, selectedIndex);
+    }
+
+    private void StartTracking(GuideIndex.Hit hit, bool guided)
     {
         if (!IsLiveSave || loading || guide == null || Character == null) return;
         if (mapLink.Active) mapLink.Poll();
         hit = guide.Hits.FirstOrDefault(h => h.Id == hit.Id) ?? hit;
-        mapLink.Start(guide, hit, guideAdventure, selectedIndex);
+        if (guided) mapLink.Navigate(guide, hit, guideAdventure, selectedIndex);
+        else mapLink.Start(guide, hit, guideAdventure, selectedIndex);
         if (!mapLink.Active) return;
         pulse ??= new System.Threading.Timer(_ => InvokeAsync(() =>
         {
             if (!mapLink.Active) return;
             var lastStatus = mapLink.Status;
+            var lastTarget = mapLink.Id;
             mapLink.Poll();
             if (!mapLink.Active)
             {
                 pulse?.Dispose();
                 pulse = null;
             }
-            if (!mapLink.Active || mapLink.Status != lastStatus) StateHasChanged();
+            if (!mapLink.Active || mapLink.Status != lastStatus || mapLink.Id != lastTarget) StateHasChanged();
         }), null, 400, 400);
     }
 
@@ -216,7 +227,7 @@
     {
         if (!Loc.IsSimplifiedChinese) return;
         if (adventure.HasValue) ChangeGuideMode(adventure.Value);
-        if (guideView.Filter == "puzzles") guideView = new() { Filter = "items" };
+        if (guideView.Filter is "puzzles" or "quest") guideView = new() { Filter = "items" };
         tabIndex = 0;
         OnFilterChanged(item.Name);
     }
@@ -275,6 +286,7 @@
         if (IsLiveSave)
         {
             mapLink.PickedUp += OnPickedUp;
+            mapLink.ContinueTo += ContinuePlan;
             SaveWatcher.SaveUpdated += SaveWatcher_SaveUpdated;
             State.BackupSaveRestored += OnBackupSaveRestored;
         }
@@ -742,6 +754,7 @@
     public void Dispose()
     {
         mapLink.PickedUp -= OnPickedUp;
+        mapLink.ContinueTo -= ContinuePlan;
         StopTracking();
         Settings.Default.PropertyChanged -= Settings_PropertyChanged;
         Loc.CultureChanged -= OnCultureChanged;
