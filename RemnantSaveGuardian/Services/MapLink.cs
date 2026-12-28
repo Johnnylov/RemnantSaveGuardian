@@ -22,6 +22,8 @@ public sealed class MapLink
     public string Title { get; private set; } = "";
     public string Status { get; private set; } = "";
     public bool Active => Id != null;
+    public event Action<string>? PickedUp;
+    private long lastWrite;
 
     public MapLink(string? directory = null) => folder = directory ??
         Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "RemnantSaveGuardian", "MapLink");
@@ -118,6 +120,22 @@ public sealed class MapLink
     private static long Now => DateTimeOffset.UtcNow.ToUnixTimeSeconds();
 
     // Replace whole snapshots. A crashed/closed manager cannot leave a permanent stale marker.
+    public void Poll()
+    {
+        if (!Active) return;
+        if (Now - lastWrite >= 3) Pulse();
+        else AcceptReply();
+    }
+
+    private void AcceptReply()
+    {
+        if (Id is not { } id) return;
+        var status = ReadStatus();
+        if (status != null) { Status = status; return; }
+        Stop();
+        PickedUp?.Invoke(id);
+    }
+
     public void Pulse()
     {
         if (!Active) return;
@@ -131,9 +149,8 @@ public sealed class MapLink
                 File.Move(temp, Request, true);
             }
             finally { File.Delete(temp); }
-            var status = ReadStatus();
-            if (status == null) { Stop(); return; }
-            Status = status;
+            lastWrite = Now;
+            AcceptReply();
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {

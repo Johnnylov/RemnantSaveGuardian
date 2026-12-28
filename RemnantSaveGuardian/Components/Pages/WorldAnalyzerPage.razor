@@ -74,12 +74,14 @@
             }
             <MudTabPanel Text="@Loc.T("Campaign")">
                 <EventGrid Items="@filteredCampaign" ShowPossibleItems="@Settings.Default.ShowPossibleItems"
+                           HidePickup="@((entry, item) => IsPickedUp(false, entry, item))"
                            HighlightMissing="@HighlightMissing" CurrentLocation="@Character?.CampaignLocation"
                            OnNavigate="@(item => ShowRoute(item, false))"
                            @bind-SelectedItem="selectedItem" OnItemContextMenu="OpenItemMenu" />
             </MudTabPanel>
             <MudTabPanel Text="@Loc.T("Adventure")" Disabled="@(!HasAdventure)">
                 <EventGrid Items="@filteredAdventure" ShowPossibleItems="@Settings.Default.ShowPossibleItems"
+                           HidePickup="@((entry, item) => IsPickedUp(true, entry, item))"
                            HighlightMissing="@HighlightMissing" CurrentLocation="@Character?.AdventureLocation"
                            OnNavigate="@(item => ShowRoute(item, true))"
                            @bind-SelectedItem="selectedItem" OnItemContextMenu="OpenItemMenu" />
@@ -140,25 +142,48 @@
     private bool guideAdventure;
     private bool modeChosen;
     private readonly MapLink mapLink = new();
+    private readonly LivePickups pickups = new();
     private System.Threading.Timer? pulse;
+
+    private bool IsPickedUp(bool mode, RemnantWorldEvent entry, RemnantItem item) =>
+        Character != null && pickups.IsPending(Character.WorldIndex, mode, item, entry);
+
+    private void RebuildGuide()
+    {
+        guide = new GuideIndex(Character, guideAdventure);
+        pickups.Apply(Character, guide, guideAdventure);
+    }
+
+    private void OnPickedUp(string id)
+    {
+        if (guide == null || Character == null) return;
+        var hit = guide.Hits.FirstOrDefault(h => h.Id == id);
+        if (!pickups.Record(Character.WorldIndex, guideAdventure, hit)) return;
+        // Replace the index, so TrailGuide drops its cached result list even before autosave.
+        RebuildGuide();
+        ApplyFilter();
+        BuildMissingItemsTree();
+    }
 
     private void TrackOnMap(GuideIndex.Hit hit)
     {
         if (!IsLiveSave || loading || guide == null || Character == null) return;
+        if (mapLink.Active) mapLink.Poll();
+        hit = guide.Hits.FirstOrDefault(h => h.Id == hit.Id) ?? hit;
         mapLink.Start(guide, hit, guideAdventure, selectedIndex);
         if (!mapLink.Active) return;
         pulse ??= new System.Threading.Timer(_ => InvokeAsync(() =>
         {
             if (!mapLink.Active) return;
             var lastStatus = mapLink.Status;
-            mapLink.Pulse();
+            mapLink.Poll();
             if (!mapLink.Active)
             {
                 pulse?.Dispose();
                 pulse = null;
             }
             if (!mapLink.Active || mapLink.Status != lastStatus) StateHasChanged();
-        }), null, 3000, 3000);
+        }), null, 400, 400);
     }
 
     private void StopTracking()
@@ -173,7 +198,7 @@
         modeChosen = true;
         guideView = new();
         guideAdventure = adventure && HasAdventure;
-        guide = new GuideIndex(Character, guideAdventure);
+        RebuildGuide();
         RefreshTracking();
     }
 
@@ -249,6 +274,7 @@
         Loc.CultureChanged += OnCultureChanged;
         if (IsLiveSave)
         {
+            mapLink.PickedUp += OnPickedUp;
             SaveWatcher.SaveUpdated += SaveWatcher_SaveUpdated;
             State.BackupSaveRestored += OnBackupSaveRestored;
         }
@@ -261,6 +287,7 @@
         if (newSave)
         {
             StopTracking();
+            pickups.Clear();
             guideView = new();
             modeChosen = false;
         }
@@ -294,6 +321,18 @@
         }
         loading = false;
         RefreshCharacter();
+        if (newSave && IsLiveSave && guide != null && Character != null &&
+            Environment.GetEnvironmentVariable("RSG_MAP_HANDOFF") is string handoff)
+        {
+            Environment.SetEnvironmentVariable("RSG_MAP_HANDOFF", null);
+            var resume = pickups.Import(handoff, Character.WorldIndex, guideAdventure, guide);
+            RefreshCharacter();
+            if (resume != null && guide?.Hits.FirstOrDefault(h => h.Id == resume.Id && !h.PickupPending) is { } target)
+            {
+                guideView.SelectedId = target.Id;
+                TrackOnMap(target);
+            }
+        }
         StateHasChanged();
     }
 
@@ -302,6 +341,7 @@
     private void OnBackupSaveRestored(object? sender, EventArgs e) => InvokeAsync(() =>
     {
         StopTracking();
+        pickups.Clear();
         return LoadAsync(newSave: false);
     });
 
@@ -364,7 +404,7 @@
         {
             if (!modeChosen) guideAdventure = Character?.ActiveMode == RemnantCharacter.ProcessMode.Adventure;
             guideAdventure &= HasAdventure;
-            guide = new GuideIndex(Character, guideAdventure);
+            RebuildGuide();
         }
         else guide = null;
         RefreshTracking();
@@ -449,7 +489,8 @@
             treeModes.Add(new TreeNode { Name = modes[i], Tag = ModeTags[i], Expanded = GetExpandedSetting(ModeTags[i], true) });
         }
 
-        var missing = character.GetMissingItems().Where(item => string.IsNullOrWhiteSpace(filter) ||
+        var missing = character.GetMissingItems().Where(item => !pickups.IsPending(character.WorldIndex, guideAdventure, item))
+            .Where(item => string.IsNullOrWhiteSpace(filter) ||
             item.Name.Contains(filter, StringComparison.OrdinalIgnoreCase) ||
             item.Type.Contains(filter, StringComparison.OrdinalIgnoreCase) ||
             GuideIndex.English(item.RawName).Contains(filter, StringComparison.OrdinalIgnoreCase)).ToList();
@@ -700,6 +741,7 @@
 
     public void Dispose()
     {
+        mapLink.PickedUp -= OnPickedUp;
         StopTracking();
         Settings.Default.PropertyChanged -= Settings_PropertyChanged;
         Loc.CultureChanged -= OnCultureChanged;

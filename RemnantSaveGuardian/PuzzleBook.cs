@@ -31,6 +31,12 @@ public static class PuzzleBook
 {
     public static readonly IReadOnlyList<Puzzle> All =
     [
+        new("ember", "灰烬荒原的积水墙洞", "根蔓地球 · 隐藏梯子", "AshenWasteland", null, "Dying Ember",
+            ["Ring_DyingEmber"], "路面和戒指隔着楼层。不要从金标正下方贴墙找路，先绕到第二个小存档点。",
+            [new("火车场后到第二个小存档点", "打完火车场的围攻，向前走到第二个小存档点。"),
+             new("进右侧 ULTHANE 楼", "面朝前进方向，找右侧外墙写着 ULTHANE 的建筑，进入楼内。"),
+             new("从室内地洞跳到积水层", "找到楼内地板的缺口，跳下去进入有积水的区域。"),
+             new("穿积水区墙洞再爬梯子", "沿水边找墙上不显眼的开口，穿过去，爬上梯子拿将熄余烬。")]),
         new("ford", "福特的箱子", "13 号实验区 · 固定密码", null, null, "Cargo Control Key",
             ["Weapon_SMG"], "回忆福特交给你的物品。检查物品时可以旋转它。",
             [new("检查手电筒底部", "在背包中检查手电筒，翻到底部看四位数字。"),

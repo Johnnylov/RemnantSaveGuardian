@@ -56,13 +56,91 @@ function Route.dist(a,b)
     return math.sqrt(x*x + y*y + z*z)
 end
 
+local function horizontal(a,b)
+    local dx,dy=a.X-b.X,a.Y-b.Y
+    return math.sqrt(dx*dx+dy*dy)
+end
+
+-- The navigation system can project a target onto a different floor, even for
+-- a "complete" path. Allow for the pawn capsule and the pickup's height above ground.
+function Route.walkable(points,start,goal)
+    if #points<2 then return false end
+    local a,b=points[1],points[#points]
+    if horizontal(a,start)>125 or math.abs(a.Z-start.Z)>155 or
+       horizontal(b,goal)>115 or math.abs(b.Z-goal.Z)>130 then return false end
+    for i,pt in ipairs(points) do
+        if not (math.abs(pt.X)<1e9 and math.abs(pt.Y)<1e9 and math.abs(pt.Z)<1e9) then return false end
+        local prev=points[i-1]
+        if prev then
+            local dz=math.abs(pt.Z-prev.Z)
+            if dz>180 and dz>1.25*horizontal(pt,prev) then return false end
+        end
+    end
+    return true
+end
+
+function Route.atLink(a,b)
+    return horizontal(a,b)<=35 and math.abs(a.Z-b.Z)<=110
+end
+
+function Route.inPickupRange(player,pin)
+    return math.abs(player.Z-pin.Z)<=175 and Route.dist(player,pin)<750
+end
+
+local function distanceAlong(points)
+    local total=0
+    for i=2,#points do total=total+Route.dist(points[i-1],points[i]) end
+    return total
+end
+
+-- ENavLinkDirection: both, start->end, end->start. Only the approach to the
+-- chosen ladder is drawn. The exit leg is a reachability check, never a line
+-- through the ceiling. Cap synchronous path queries on the game thread.
+function Route.ladderPlan(player,goal,links,walk)
+    local candidates={}
+    local function consider(entry,exit)
+        local climb=Route.dist(entry,exit)
+        local estimate=Route.dist(player,entry)+climb+Route.dist(exit,goal)
+        local mismatch=math.abs(player.Z-entry.Z)+math.abs(goal.Z-exit.Z)
+        candidates[#candidates+1]={entry=entry,exit=exit,climb=climb,order=estimate+mismatch,
+            action=exit.Z>entry.Z and "先上梯" or "先下梯"}
+    end
+    for _,link in ipairs(links) do
+        if math.abs(link.a.Z-link.b.Z)>150 then
+            if link.direction==0 or link.direction==1 then consider(link.a,link.b) end
+            if link.direction==0 or link.direction==2 then consider(link.b,link.a) end
+        end
+    end
+    table.sort(candidates,function(a,b) return a.order<b.order end)
+    local budget,best=8
+    local function leg(a,b)
+        if Route.atLink(a,b) then return {} end
+        if budget<=0 then return end
+        budget=budget-1
+        local points=walk(a,b)
+        if points and #points>=2 then return points end
+    end
+    for _,v in ipairs(candidates) do
+        if budget<=0 then break end
+        local first=leg(player,v.entry)
+        local last=first and leg(v.exit,goal)
+        if last then
+            v.cost=distanceAlong(first)+v.climb+distanceAlong(last)
+            if not best or v.cost<best.cost then
+                v.points=first
+                best=v
+            end
+        end
+    end
+    return best
+end
+
 function Route.betterDoor(player,best,candidate)
     local gap=Route.dist(player,candidate.pin)
     local points=candidate.points
-    candidate.rank=gap<=230 and 0 or #points<2 and 3 or candidate.partial and 2 or 1
-    local total=0
-    for i=2,#points do total=total+Route.dist(points[i-1],points[i]) end
-    candidate.cost=#points>1 and total+Route.dist(points[#points],candidate.pin) or gap
+    local near=gap<=115 and math.abs(player.Z-candidate.pin.Z)<=100
+    candidate.rank=near and 0 or #points<2 and 3 or candidate.partial and 2 or 1
+    candidate.cost=#points>1 and distanceAlong(points)+Route.dist(points[#points],candidate.pin) or gap
     if not best or candidate.rank<best.rank or (candidate.rank==best.rank and
         (candidate.cost<best.cost-50 or (math.abs(candidate.cost-best.cost)<=50 and candidate.preferred))) then
         return candidate
@@ -102,11 +180,11 @@ end
 
 -- The overview has its own title and difficulty badge. Keep the path and target
 -- inside its usable rectangle, even if the 3D point has crossed the camera plane.
-function Route.miniPin(w,h,x,y,behindX,behindY)
+function Route.miniPin(w,h,x,y,behindX,behindY,secondRow)
     local cx,cy=w/2,h/2
     local dx,dy=x and x-cx or behindX,y and y-cy or behindY
     if not dx or not dy or dx~=dx or dy~=dy then return end
-    local limitX,limitY=cx-11,cy-(dy>0 and 36 or 35)
+    local limitX,limitY=cx-11,cy-(dy>0 and (secondRow and 56 or 36) or 35)
     if x and math.abs(dx)<=limitX and math.abs(dy)<=limitY then return x,y end
     local length=math.max(math.abs(dx),math.abs(dy))
     if length<.0001 or length==math.huge then return end
@@ -118,7 +196,7 @@ function Route.miniLabel(name,player,pin,chars)
     local meters=math.floor(Route.dist(player,pin)/100+.5)
     local dz=(pin.Z-player.Z)/100
     local delta=""
-    if math.abs(dz)>3 then delta=(dz>0 and "  高" or "  低")..math.floor(math.abs(dz)+.5).."m" end
+    if math.abs(dz)>=1.8 then delta=(dz>0 and "  高" or "  低")..math.floor(math.abs(dz)+.5).."m" end
     local distance="  "..meters.."m"
     local budget=math.max(2,chars-math.ceil((utf8.len(distance)+utf8.len(delta))*.62))
     return Route.short(name,budget)..distance..delta

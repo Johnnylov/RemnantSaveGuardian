@@ -13,13 +13,17 @@ local function yes()return true end
 local function noop()end
 local function obj(o) o.IsValid=yes; return o end
 local function name(s)return {ToString=function()return s end}end
-local function point(y)return {X=1000,Y=y,Z=1} end
-local player=obj{K2_GetActorLocation=function()return point(playerY)end}
+local playerZ,enabled,blocked,stairs=1,false,false,false
+local function point(y,z)return {X=1000,Y=y,Z=z or 1} end
+local player=obj{K2_GetActorLocation=function()return point(playerY,playerZ)end}
 local pc=obj{IsLocalController=yes,Pawn=player,GetCurrentZone=function()
     return obj{ID=zoneId,Seed=seed,NameID=name("K"..zoneId),ContainsActor=yes}
 end}
 local function actor(y) return obj{IsA=yes,bOnGround=true,K2_GetActorLocation=function()return point(y)end} end
 local item=actor(600)
+local ladder=obj{GetOwner=function()return obj{GetTransform=function()return 1 end}end,
+    Link=obj{IsLinkEnabled=function()return enabled end,LinkRelativeStart=point(500),
+        LinkRelativeEnd=point(500,451),LinkDirection=1}}
 local function gate(id,y)
     return obj{NameID=name(id),GetOwner=function()return actor(y)end,
         GetLinkInfo=function()return {IsDisabled=false,ZoneID=1,DestinationZone=name("K3")}end,GetSpawnPoint=noop}
@@ -56,13 +60,17 @@ local camera=obj{ProjectionType=0,FOVAngle=90,GetFName=function()return name("Sc
 local mm=obj{IsFullscreenMinimapActive=function()return full end,IsMinimapEnabled=yes,CameraSceneComponent=camera,
     GetExplorableMinimapModel=function()return model end}
 function StaticFindObject(id)
+    if id:find("KismetMathLibrary") then
+        return obj{TransformLocation=function(_,transform,position) assert(transform==1);return position end}
+    end
     if id:find("NavigationSystem") then
         return obj{FindPathToLocationSynchronously=function(_,_,origin,goal)
             local pts={1,2,3}
+            local endpoint=stairs and point(goal.Y,origin.Z) or goal
             pts.ForEach=function(_,cb)
-                for i,v in ipairs({origin,point(300),goal})do cb(i,{get=function()return v end}) end
+                for i,v in ipairs({origin,point((origin.Y+goal.Y)/2,origin.Z),endpoint})do cb(i,{get=function()return v end}) end
             end
-            return obj{PathPoints=pts,IsPartial=function()return goal.Y<0 end}
+            return obj{PathPoints=pts,IsPartial=function()return goal.Y<0 or (blocked and origin.Z==451) end}
         end}
     end
     return obj{GetExplorableMinimapManager=function()return mm end}
@@ -70,6 +78,7 @@ end
 function FindAllOf(id)
     if id=="RemnantPlayerController" then return {pc} end
     if id=="Ring_Test_C" then return found and {item} or {} end
+    if id=="LadderCacheComponent" then return stairs and {ladder} or {} end
     if id=="ZoneLinkComponent" then return {gate("Gate",-900),gate("Exit",1500)} end
     if id=="Widget_HUD_Minimap_Holder_C" then return {holder} end
     error(id)
@@ -78,7 +87,8 @@ function FText(s)return name(s)end
 function StaticConstructObject()
     local widget=panel("child")
     widget.Font={}
-    for _,k in ipairs({"SetVisibility","SetFont","SetShadowOffset","SetShadowColorAndOpacity",
+    function widget:SetVisibility(v)self.hidden=v==1 end
+    for _,k in ipairs({"SetFont","SetShadowOffset","SetShadowColorAndOpacity",
         "SetRenderTransformAngle","SetColorAndOpacity"}) do widget[k]=noop end
     function widget:SetToolTipText(s)self.ToolTipText=s end
     function widget:SetText(s)self.value=s:ToString() end
@@ -100,7 +110,7 @@ local function update(expect)
 end
 local function displays(panel,substring)
     for _,v in ipairs(panel.children[1].children) do
-        if v.value and v.value:find(substring,1,true) then return true end
+        if not v.hidden and v.value and v.value:find(substring,1,true) then return true end
     end
     return false
 end
@@ -120,4 +130,28 @@ advance();update("puzzle");assert(displays(mini,"输入0415"))
 full=true;update("puzzle");assert(displays(big,"输入数字开箱"))
 advance();update("puzzle");assert(displays(big,"到办公室找箱子"))
 now=now+20;update();assert(#big.children==0 and #mini.children==0)
+-- The lower floor projects exactly under a pickup. No blue route until both ladder legs exist.
+session=string.rep("d",32)
+stairs,seed,full,found,playerY=true,123,false,true,0
+item.K2_GetActorLocation=function()return point(1000,451)end
+local function stairUpdate(expected)
+    req=target():gsub("zone\t3","hint\t找墙洞\t穿过墙洞再上梯\nzone\t3",1)
+    update(expected)
+end
+stairUpdate("item_pin"); assert(displays(mini,"仅定位") and displays(mini,"找墙洞"))
+enabled,blocked=true,true
+stairUpdate("item_pin"); assert(not displays(mini,"先上梯"))
+blocked=false
+stairUpdate("item_partial");assert(displays(mini,"先上梯") and displays(mini,"找墙洞"))
+full=true
+stairUpdate("item_partial");assert(displays(big,"先上梯") and displays(big,"穿过墙洞"))
+playerY=500
+stairUpdate("item_partial")
+found=false
+stairUpdate("puzzle") -- Only hints remain. Disappearance at the ladder is not a pickup.
+found,playerZ,full=true,451,false
+stairUpdate("item");assert(displays(mini,"戒指") and not displays(mini,"先上梯"))
+playerY,found=950,false
+stairUpdate("collected");assert(#mini.children==0)
 print("MapLink simulated HUD, map handover, duplicate exits, pickup, stale session, F8 and hint-only mode OK.")
+print("MapLink simulated wrong-floor pin, disabled ladder, blocked exit, ascent and real pickup OK.")

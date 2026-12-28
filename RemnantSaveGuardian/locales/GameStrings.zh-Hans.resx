@@ -5251,7 +5251,7 @@
 		<value>在火车场最左侧穿过车厢，检查车后的区域。</value>
 	</data>
 	<data name="Ring_DyingEmber_Notes" xml:space="preserve">
-		<value>通过火车场后进入右侧有 ULTHANE 标志的建筑，从地面破洞下去搜寻。</value>
+		<value>火车场后从第二个小存档点进入右侧 ULTHANE 楼，跳下地洞，在积水区穿过隐蔽墙洞，再爬梯子。</value>
 	</data>
 	<data name="Weapon_Hellfire_Notes" xml:space="preserve">
 		<value>在灰烬荒原穿过中空的树根，绕到翻倒的卡车旁拾取。</value>

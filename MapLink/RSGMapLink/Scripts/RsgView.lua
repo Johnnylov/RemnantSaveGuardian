@@ -118,6 +118,23 @@ local function line(x,y,b,c,w,h,mini)
     rect(midX,midY,length+(mini and 1 or 2),mini and 2.6 or 5,angle,cyan,1)
 end
 
+local function arrow(x,y,angle,color,mini)
+    local arm=mini and 5 or 14
+    for _,turn in ipairs({-40,40}) do
+        local a=math.rad(angle+turn)
+        local cx,cy=x-arm*math.cos(a),y-arm*math.sin(a)
+        rect(cx,cy,mini and 16 or 39,mini and 7 or 16,angle+turn,ink,5)
+        rect(cx,cy,mini and 13 or 32,mini and 3.6 or 9,angle+turn,color,6)
+    end
+end
+
+local function ladder(x,y,via,mini)
+    local size=mini and 17 or 34
+    local up=via.exit.Z>via.entry.Z
+    rect(x,y,size,size,0,ink,5)
+    arrow(x,y+(up and -1 or 1)*size*.27,up and -90 or 90,cyan,mini)
+end
+
 local holder
 local function hud()
     if valid(holder) and holder:IsVisible() and valid(holder.ExplorableMinimapOverview) then return holder end
@@ -161,36 +178,42 @@ function View.mini(model,camera,frame,player)
         local project=Route.projector(model:K2_GetActorLocation(),model.ModelScale,camera:K2_GetComponentLocation(),
             camera:K2_GetComponentRotation(),camera.FOVAngle,w,h)
         local prevX,prevY
-        for i,pt in ipairs(frame.points) do
-            local x,y=project(i==1 and player or pt)
+        for _,pt in ipairs(frame.points) do
+            local x,y=project(pt)
             if x and prevX then line(prevX,prevY,x,y,w,h,true) end
             prevX,prevY=x,y
         end
-        if frame.partial and prevX and prevX>6 and prevX<w-6 and prevY>30 and prevY<h-30 then
-            rect(prevX,prevY,8,8,45,ink,2)
-            rect(prevX,prevY,5,5,45,cyan,3)
+        local function pin(p)
+            local x,y,bx,by=project(p)
+            return Route.miniPin(w,h,x,y,bx,by,frame.hintLine)
         end
-        local x,y,angle=Route.miniPin(w,h,project(frame.pin))
+        local x,y,angle=pin(frame.pin)
         if angle then
-            for _,turn in ipairs({-39,39}) do
-                local a=math.rad(angle+turn)
-                local cx,cy=x-5*math.cos(a),y-5*math.sin(a)
-                rect(cx,cy,16,7,angle+turn,ink,4)
-                rect(cx,cy,13,3.6,angle+turn,gold,5)
-            end
+            if not frame.via then arrow(x,y,angle,gold,true) end
         elseif x then
             rect(x,y,15,15,45,ink,3)
             rect(x,y,12,12,45,gold,4)
             rect(x,y,7,7,45,ink,5)
             rect(x,y,3,3,45,white,6)
         end
-        label=Route.miniLabel(frame.shortName,player,frame.pin,math.floor((w-55)/14))
+        local chars=math.floor((w-55)/14)
+        if frame.via then
+            local v=frame.via
+            local lx,ly,turn=pin(v.entry)
+            if turn then arrow(lx,ly,turn,cyan,true)
+            elseif lx then ladder(lx,ly,v,true) end
+            label=Route.miniLabel(v.action,player,v.entry,chars)
+        else
+            local name=#frame.points==0 and "仅定位·"..frame.shortName or frame.shortName
+            label=Route.miniLabel(name,player,frame.pin,chars)
+        end
     end
     if label then
         local width=w-38
         rect(2+width/2,h-12,width,23,0,ink,6)
-        rect(3,h-12,2,23,0,frame.pin and gold or cyan,7)
-        text(label,9,h-22,11,frame.pin and gold or white)
+        local tint=frame.via and cyan or frame.pin and gold or white
+        rect(3,h-12,2,23,0,tint,7)
+        text(label,9,h-22,11,tint)
     end
     if frame.hintLine then
         local width=w-38
@@ -242,10 +265,8 @@ function View.draw(model,camera,frame)
             if prevX and x then line(prevX,prevY,x,y,w,h) end
             prevX,prevY=x,y
         end
-        if frame.partial and prevX and prevX>0 and prevY>0 and prevX<w and prevY<h then
-            rect(prevX,prevY,14,14,45,ink,2)
-            rect(prevX,prevY,9,9,45,cyan,3)
-        end
+        local lx,ly
+        if frame.via then lx,ly=project(frame.via.entry) end
         local x,y=project(frame.pin)
         if x and x>=24 and x<=w-24 and y>=h*.076 and y<=h*.924 then
             if x>=panel.x-32 and y<panel.y+panel.h+32 then panel.y=math.floor(h*.884-panel.h) end
@@ -260,20 +281,23 @@ function View.draw(model,camera,frame)
                 rect(left+3,top+28,5,56,0,gold,7)
                 text(label,left+16,top+6,23,gold)
             end
-        elseif x then
+        elseif x and not frame.via then
             local ax,ay,angle=Route.edge(x,y,w,h)
             if ax then
                 if ax>=panel.x-48 and ay<panel.y+panel.h+48 then panel.y=math.floor(h*.884-panel.h) end
-                for _,turn in ipairs({-42,42}) do
-                    local a=math.rad(angle+turn)
-                    local cx,cy=ax-14*math.cos(a),ay-14*math.sin(a)
-                    rect(cx,cy,39,16,angle+turn,ink,5)
-                    rect(cx,cy,32,9,angle+turn,gold,6)
-                end
+                arrow(ax,ay,angle,gold)
             end
-            info="沿金色箭头方向找，或缩小地图"
-        else
+            if #points>0 and not frame.hintLine then info="金标在视野外，缩小地图查看" end
+        elseif not frame.via and not frame.hintLine then
             info="目标在视野外，缩小或重置地图"
+        end
+        if lx then
+            if lx>=24 and lx<=w-24 and ly>=h*.076 and ly<=h*.924 then
+                ladder(lx,ly,frame.via,false)
+            else
+                local ax,ay,angle=Route.edge(lx,ly,w,h)
+                if ax then arrow(ax,ay,angle,cyan) end
+            end
         end
     elseif frame.pin then status="layout" end
     local left,top,width=panel.x,panel.y,panel.w

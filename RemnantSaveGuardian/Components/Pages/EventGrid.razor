@@ -18,7 +18,7 @@
         <PropertyColumn Property="e => e.Name" Title="@Loc.T("Name")" />
         <TemplateColumn T="RemnantWorldEvent" Title="@Loc.T("Missing Items")" SortBy="@(e => e.MissingItemsString)">
             <CellTemplate>
-                @ItemList(context.Item.MissingItems, HighlightMissing)
+                @ItemList(context.Item.MissingItems.Where(i => HidePickup?.Invoke(context.Item, i) != true).ToList(), HighlightMissing)
             </CellTemplate>
         </TemplateColumn>
         @if (ShowPossibleItems)
@@ -33,6 +33,7 @@
 </MudDataGrid>
 
 @code {
+    [Parameter] public Func<RemnantWorldEvent, RemnantItem, bool>? HidePickup { get; set; }
     [Parameter, EditorRequired]
     public IReadOnlyList<RemnantWorldEvent> Items { get; set; } = Array.Empty<RemnantWorldEvent>();
 

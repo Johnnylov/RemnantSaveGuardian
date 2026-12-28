@@ -49,23 +49,66 @@ local function walk(pc,player,goal)
     local nav=StaticFindObject("/Script/NavigationSystem.Default__NavigationSystemV1")
     if not valid(nav) then return {} end
     local path=nav:FindPathToLocationSynchronously(pc,player,goal,pc.Pawn,nil)
-    if not valid(path) then return {} end
+    if not valid(path) or path:IsPartial() then return {} end
+    local count=#path.PathPoints
+    if count<2 or count>320 then return {} end
     local points={}
     path.PathPoints:ForEach(function(i,v)
-        if i>160 then return true end
         points[i]=Route.vec(v:get())
     end)
-    if #points<2 or Route.dist(points[1],player)>350 then return {} end
-    local gap=Route.dist(points[#points],goal)
-    local partial=path:IsPartial() or gap>220 or #points<#path.PathPoints
-    if partial and gap>=Route.dist(player,goal) then return {} end
-    return points,partial
+    if #points~=count or not Route.walkable(points,player,goal) then return {} end
+    return points
 end
 
 local function safeWalk(pc,player,goal)
-    local ok,points,partial=pcall(walk,pc,player,goal)
-    if ok then return points,partial end
+    local ok,points=pcall(walk,pc,player,goal)
+    if ok then return points end
     return {}
+end
+
+local function readLadder(component,zone,lib)
+    if not valid(component) then return end
+    local owner=component:GetOwner()
+    if not valid(owner) or not zone:ContainsActor(owner) then return end
+    local link=component.Link
+    if not valid(link) or not link:IsLinkEnabled() then return end
+    local transform=owner:GetTransform()
+    return {a=Route.vec(lib:TransformLocation(transform,link.LinkRelativeStart)),
+            b=Route.vec(lib:TransformLocation(transform,link.LinkRelativeEnd)),
+            direction=tonumber(link.LinkDirection)}
+end
+
+local function ladders(zone)
+    local links={}
+    local lib=StaticFindObject("/Script/Engine.Default__KismetMathLibrary")
+    if not valid(lib) then return links end
+    for _,component in ipairs(FindAllOf("LadderCacheComponent") or {}) do
+        local ok,link=pcall(readLadder,component,zone,lib)
+        if ok and link then links[#links+1]=link end
+    end
+    return links
+end
+
+-- Only keep ordinary Lua values across frames. Recheck the approach when moving,
+-- and periodically re-read enabled links (including when no ladder was reachable).
+local ladderCache
+local function detour(key,pc,zone,player,goal)
+    local now=os.time()
+    local c=ladderCache
+    if c and c.key==key and now-c.time<2 and Route.dist(c.goal,goal)<25
+        and math.abs(c.player.Z-player.Z)<150 then
+        if not c.via then return end
+        local via=c.via
+        via.points=safeWalk(pc,player,via.entry)
+        if #via.points>=2 or Route.atLink(player,via.entry) then return via end
+        return
+    end
+    local ok,links=pcall(ladders,zone)
+    local via=ok and Route.ladderPlan(player,goal,links,function(a,b)
+        return safeWalk(pc,a,b)
+    end) or nil
+    ladderCache={key=key,time=now,player=player,goal=goal,via=via}
+    return via
 end
 
 -- A through-dungeon can have two doors back to the same overworld. Choose a
@@ -80,17 +123,15 @@ local function door(pc,zone,step,player)
                 if info.ZoneID==zone.ID and not info.IsDisabled and info.DestinationZone:ToString()==step.nextKey then
                     local pos=position(actor)
                     if pos then
-                        local points,partial=safeWalk(pc,player,pos)
-                        local gap=Route.dist(player,pos)
-                        if (partial or #points<2) and gap>230 then
+                        local points=safeWalk(pc,player,pos)
+                        if #points<2 then
                             local spawn=component:GetSpawnPoint()
                             local approach=valid(spawn) and position(spawn)
-                            if approach and Route.dist(approach,pos)<600 then
-                                local alt,short=safeWalk(pc,player,approach)
-                                if #alt>=2 and (not short or #points<2) then points,partial=alt,short end
+                            if approach and Route.dist(approach,pos)<600 and math.abs(approach.Z-pos.Z)<150 then
+                                points=safeWalk(pc,player,approach)
                             end
                         end
-                        local candidate={pin=pos,points=points,partial=partial,preferred=component.NameID:ToString()==step.door}
+                        local candidate={pin=pos,points=points,preferred=component.NameID:ToString()==step.door}
                         best=Route.betterDoor(player,best,candidate)
                     end
                 end
@@ -100,7 +141,7 @@ local function door(pc,zone,step,player)
     return best
 end
 
-local function plan(request,pc,zone)
+local function plan(request,pc,zone,key)
     local kind,step=Route.step(request,zone.ID,zone.NameID:ToString(),zone.Seed)
     local frame={title=request.title.."  ·  "..request.mode, status=kind,points={},
         info="目标区域  "..request.goal,tip=request.hint}
@@ -119,7 +160,7 @@ local function plan(request,pc,zone)
     end
     local player=Route.vec(pc.Pawn:K2_GetActorLocation())
     frame.origin=player
-    local points,partial
+    local points
     if kind=="door" then
         frame.info=step.kind.."入口  "..step.nextName
         frame.tip=step.path
@@ -130,7 +171,7 @@ local function plan(request,pc,zone)
             frame.compact="前往  "..Route.short(step.nextName,8)
             return frame
         end
-        frame.pin,points,partial=choice.pin,choice.points,choice.partial
+        frame.pin,points=choice.pin,choice.points
     else
         frame.status="area"
         frame.compact="已到达  "..Route.short(step.name,8)
@@ -141,20 +182,29 @@ local function plan(request,pc,zone)
         if not frame.pin then return frame end
         frame.info="地面物品  "..request.goal
         frame.label=request.title
-        points,partial=safeWalk(pc,player,frame.pin)
+        points=safeWalk(pc,player,frame.pin)
     end
     frame.shortName=frame.label
     local dz=(frame.pin.Z-player.Z)/100
     local distance=math.floor(Route.dist(player,frame.pin)/100+0.5)
     frame.label=Route.short(frame.label,10).."  "..distance.."m"
-    if math.abs(dz)>3 then frame.label=frame.label..(dz>0 and "  高" or "  低")..math.floor(math.abs(dz)+.5).."m" end
+    if math.abs(dz)>=1.8 then frame.label=frame.label..(dz>0 and "  高" or "  低")..math.floor(math.abs(dz)+.5).."m" end
     if #points>=2 then
-        frame.points,frame.partial=points,partial
-        frame.status=kind..(partial and "_partial" or "")
-        frame.info=frame.info..(partial and "  ·  蓝线只到可行路段尽头" or "  ·  沿蓝线前往金色标记")
+        frame.points=points
+        frame.status=kind
+        frame.info=frame.info.."  ·  沿蓝线前往金色标记"
     else
-        frame.status=kind.."_pin"
-        frame.info=frame.info.."  ·  金标指示位置，暂无步行路线"
+        -- Keep the real loot pin for pickup detection, even when the next step
+        -- is a ladder. An unreachable path must never look like a way through a wall.
+        if distance>=2 then frame.via=detour(key,pc,zone,player,frame.pin) end
+        if frame.via then
+            frame.points=frame.via.points
+            frame.status=kind.."_partial"
+            frame.info=frame.via.action.."  ·  蓝标是梯子，金标是目标"
+        else
+            frame.status=kind.."_pin"
+            frame.info="仅标位置  ·  请找楼梯、暗门或落差入口"
+        end
     end
     return frame
 end
@@ -171,7 +221,8 @@ local function applyHint()
     local index=hintIndex.."/"..#request.hints
     frame.hintLine=index.."  "..step.short
     frame.tip=step.text
-    frame.info="解谜 "..index.."  ·  "..step.short.."   F8 下一步"
+    local action=frame.via and frame.via.action or frame.status=="item_pin" and "仅标位置" or "提示"
+    frame.info=action.."  "..index.."   F8 下一步  ·  "..step.short
     if not frame.pin then
         frame.compact=Route.short(request.title,11)
         frame.status="puzzle"
@@ -195,7 +246,7 @@ local function wasFinished(session)
 end
 local function clear()
     if frame then View.clear() end
-    frame,lastKey=nil,""
+    frame,lastKey,ladderCache=nil,"",nil
     pc=nil
 end
 
@@ -231,9 +282,9 @@ local function tick()
     -- after meaningful movement or a periodic refresh of the target actor.
     local moved=frame and frame.pin and frame.origin and ticks>=8 and Route.dist(frame.origin,player)>125
     if key~=lastKey or os.time()-lastPlan>=2 or not frame or moved or (missingSince and ticks>=12) then
-        local nextFrame=plan(request,pc,zone)
+        local nextFrame=plan(request,pc,zone,key)
         if key==lastKey and frame and frame.pin and frame.status:match("^item") and
-            nextFrame.status=="area" and Route.dist(frame.pin,player)<750 then
+            nextFrame.status=="area" and Route.inPickupRange(player,frame.pin) then
             missingSince=os.time()
         elseif key~=lastKey or nextFrame.status~="area" then
             missingSince=nil
@@ -273,4 +324,4 @@ end)
 LoopInGameThreadWithDelay(33,function()
     if request and frame and os.time()>=delay then update() end
 end)
-print("[RSGMapLink] Listening for local targets\n")
+print("[RSGMapLink] Listening for local targets (2.0.4-preview.2.1)\n")

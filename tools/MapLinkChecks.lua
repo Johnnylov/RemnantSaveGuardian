@@ -32,11 +32,51 @@ local first={points={zero,p1},pin=p1,partial=true,preferred=true}
 local second={points={zero,p2},pin=p2,partial=false}
 assert(Route.betterDoor(zero,Route.betterDoor(zero,nil,first),second)==second)
 assert(Route.betterDoor(zero,second,first)==second)
+local above={X=900,Y=0,Z=450}
+local foot={X=350,Y=0,Z=0}
+local top={X=350,Y=0,Z=450}
+assert(Route.walkable({zero,foot,p1},zero,p1))
+assert(not Route.walkable({zero,p1},zero,above)) -- projected onto the floor below
+assert(not Route.walkable({zero,p1},zero,{X=900,Y=0,Z=180}))
+assert(not Route.walkable({zero,p1},{X=0,Y=0,Z=300},p1))
+assert(not Route.walkable({zero,foot,top,above},zero,above)) -- no vertical shortcuts
+assert(not Route.walkable({zero,foot},zero,p1))
+assert(Route.walkable({zero,above},zero,above)) -- walkable ramp
+assert(not Route.inPickupRange(foot,top))
+assert(Route.inPickupRange({X=350,Y=0,Z=545},top))
+assert(Route.betterDoor(zero,second,{pin={X=0,Y=0,Z=180},points={}})==second)
+local function onFloor(a,b)
+    if a.Z==b.Z then return {a,b} end
+    return {}
+end
+local up={a=foot,b=top,direction=1}
+local down={a=foot,b=top,direction=2}
+local via=assert(Route.ladderPlan(zero,above,{up},onFloor))
+assert(via.entry==foot and via.exit==top and via.action=="先上梯" and via.points[2]==foot)
+assert(not Route.ladderPlan(above,zero,{up},onFloor))
+assert(not Route.ladderPlan(zero,above,{down},onFloor))
+assert(Route.ladderPlan(above,zero,{down},onFloor).action=="先下梯")
+assert(not Route.ladderPlan(zero,above,{up},function(a,b) if a==zero then return {a,b} end end))
+assert(not Route.ladderPlan(zero,above,{up},function(a,b) if b==above then return {a,b} end end))
+assert(#Route.ladderPlan(foot,above,{up},onFloor).points==0)
+local blind={a={X=200,Y=0,Z=0},b={X=200,Y=0,Z=450},direction=0}
+local real=Route.ladderPlan(zero,above,{blind,up},function(a,b)
+    if a~=blind.b then return onFloor(a,b) end
+end)
+assert(real.entry==foot)
+local calls=0
+local many={}
+for i=1,80 do many[i]=blind end
+assert(not Route.ladderPlan(zero,above,many,function() calls=calls+1 end))
+assert(calls==8)
+print("Rejected partial, disconnected, wrong-floor and vertical routes. Directional ladder legs and query budget OK.")
 assert(Route.miniLabel("测试",zero,{X=0,Y=0,Z=-1200},12):find("低12m",1,true))
 local cx,cy,angle=Route.miniPin(244,244,120,155)
 assert(cx==120 and cy==155 and not angle)
 local x,y,a=Route.miniPin(244,244,120,1000)
 assert(x<122 and y<=208 and a>90)
+local _,paddedY=Route.miniPin(244,244,120,1000,nil,nil,true)
+assert(paddedY<=188)
 local bx,by,bangle=Route.miniPin(244,244,nil,nil,-4,0)
 assert(bx==11 and by==122 and math.abs(bangle)==180)
 local scale={X=.01,Y=.01,Z=.01}

@@ -26,6 +26,8 @@ namespace RemnantSaveGuardian.Services
             {
                 var window = _serviceProvider.GetRequiredService<MainWindow>();
                 Application.Current.MainWindow = window;
+                if (Environment.GetEnvironmentVariable("RSG_MAP_HANDOFF") != null)
+                    window.ShowActivated = false;
                 window.Show();
             }
             return Task.CompletedTask;

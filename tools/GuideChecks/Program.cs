@@ -115,7 +115,7 @@ Check(offline.Contains("图鉴资料") && offline.Contains("终点站") && offli
 Check(!offline.Contains("tieba.baidu") && !offline.Contains("原帖"), "Unexpected external post");
 Check(!offline.Contains("在游戏地图追踪"), "No tracking on offline catalog");
 var puzzles = catalog.Search("", "puzzles").ToArray();
-Check(puzzles.Length == 31 && puzzles.DistinctBy(p => p.Id).Count() == puzzles.Length, "Missing or duplicated puzzle");
+Check(puzzles.Length == 32 && puzzles.DistinctBy(p => p.Id).Count() == puzzles.Length, "Missing or duplicated puzzle");
 Check(catalog.Search("解密", "missing").Count(h => h.Puzzle != null) == puzzles.Length, "Alias for puzzle search");
 Check(catalog.Search("预兆教堂", "puzzles").Count() == 3, "All three shadow puzzles");
 Check(catalog.Search("下水道保险箱", "puzzles").Single().Puzzle?.Id == "safe", "Puzzle search");
@@ -163,7 +163,7 @@ foreach (var goal in new[] {false,true})
         Check((state & mask) == (goal ? mask : 0), "Torch solver");
     }
 }
-Console.WriteLine("31 puzzle cards, hints, safe and 1008 torch patterns OK.");
+Console.WriteLine("32 puzzle cards, hints, safe and 1008 torch patterns OK.");
 Console.WriteLine("Directed routes, landmarks, disconnected zones and 21 offline maps OK.");
 
 var cases = 0;
@@ -205,15 +205,37 @@ if (args.Length > 0)
                 if (index.Hits.FirstOrDefault(h => h.Item != null && h.Missing && MapLink.CanRoute(h)) is { } missing)
                 {
                     var receiver = new MapLink(box.FullName);
+                    var live = new LivePickups();
+                    var count = 0;
+                    receiver.PickedUp += id =>
+                    {
+                        count++;
+                        Check(live.Record(character.WorldIndex, adventure, index.Hits.Single(h => h.Id == id)), "Pending pickup");
+                    };
                     tracking.Stop();
                     receiver.Start(index, missing, adventure, 0);
                     var activeSession = File.ReadLines(file).First().Split('\t')[2];
                     File.WriteAllText(ack, $"RSG1\t{DateTimeOffset.UtcNow.ToUnixTimeSeconds()}\t{session}\tcollected\n");
-                    receiver.Pulse();
-                    Check(receiver.Active && File.Exists(file), "Old pickup notice cannot clear the next target");
+                    receiver.Poll();
+                    Check(count == 0 && receiver.Active && File.Exists(file), "Old pickup notice cannot clear the next target");
                     File.WriteAllText(ack, $"RSG1\t{DateTimeOffset.UtcNow.ToUnixTimeSeconds()}\t{activeSession}\tcollected\n");
-                    receiver.Pulse();
-                    Check(!receiver.Active && !File.Exists(file) && receiver.Status=="", "Pickup must clear the request and indicator");
+                    receiver.Poll();
+                    receiver.Poll();
+                    Check(count == 1 && !receiver.Active && !File.Exists(file) && receiver.Status=="", "Pickup must clear the request and indicator once");
+                    for (int reload = 0; reload < 2; reload++)
+                    {
+                        var preview = new GuideIndex(character, adventure);
+                        live.Apply(character, preview, adventure);
+                        Check(!preview.Search("", "missing").Any(h => h.Id == missing.Id) &&
+                              preview.Hits.Single(h => h.Id == missing.Id).PickupPending &&
+                              preview.Remaining < index.Remaining, "Hide pickups while the saved profile lags");
+                    }
+                    Check(!live.IsPending(character.WorldIndex + 1, adventure, missing.Item!, missing.Encounter), "Pickup leaked to another slot");
+                    live.Clear();
+                    var reset = new GuideIndex(character, adventure);
+                    live.Apply(character, reset, adventure);
+                    Check(reset.Search("", "missing").Any(h => h.Id == missing.Id), "Restore must release the pending state without editing inventory");
+                    Console.WriteLine("Pickup before autosave, repeated refresh and restore OK.");
                     receiver.Start(index, missing, adventure, 0);
                     var slot = index.Hits.IndexOf(missing);
                     index.Hits[slot] = missing with { Missing=false };

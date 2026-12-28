@@ -114,7 +114,7 @@
                         <span>@target.Type</span>
                         @if (!NoCharacter && target.RawName is not ("TraitBook" or "Simulacrum"))
                         {
-                            <span>@(hit.Missing ? "背包未检出" : "背包已有")</span>
+                            <span>@(hit.PickupPending ? "本次已拾取 · 等待存档" : hit.Missing ? "背包未检出" : "背包已有")</span>
                         }
                         @if (target.Coop) { <span>需要联机</span> }
                         @if (target.ItemMode != RemnantItem.RemnantItemMode.Normal)

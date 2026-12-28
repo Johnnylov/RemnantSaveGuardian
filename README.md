@@ -4,6 +4,12 @@
 
 打开游戏存档，搜一件想要的装备，查看本局能走哪条路、到达后要做什么。工具保留存档备份和恢复功能。寻路页只读取存档，不会移动角色或重置世界。
 
+## 2.0.4-preview.2.1 热补丁
+
+收到拾取回报后，物品立即移出“本局未收集”，等自动存档后再核对背包。新增“将熄余烬”的四步提示，共 32 组攻略。
+
+地图会检查路线两端的高度。遇到可用的梯子，蓝标指示下一步，金标保留最终目标。路线中断或错层时显示“仅定位”。更新游戏插件后需要重启游戏，详见[热补丁安装说明](MapLink/README.md)。下面的预览版 2 下载链接为基础包。
+
 ## 2.0.4 预览版 2 · 小地图导航与解谜
 
 [完整包（含管理器和 Mod）](https://github.com/Johnnylov/RemnantSaveGuardian/releases/download/2.0.4-preview.2/RemnantSaveGuardian-CN-2.0.4-preview.2-win-x64.zip) · [独立 Mod](https://github.com/Johnnylov/RemnantSaveGuardian/releases/download/2.0.4-preview.2/RSGMapLink-2.0.4-preview.2-win-x64.zip) · [安装、升级和卸载说明](https://github.com/Johnnylov/RemnantSaveGuardian/blob/2.0.4-preview.2/MapLink/README.md)
@@ -57,6 +63,6 @@ lua tools/MapLinkSessionChecks.lua
 dotnet publish RemnantSaveGuardian/RemnantSaveGuardian.csproj -c Release -r win-x64 --self-contained true -p:DebugType=None -o publish
 ```
 
-如需用本机数据检查，可在第一条命令末尾加 `-- "存档副本文件夹"`。无需上传存档。Lua 5.4 测试检查联动协议、世界匹配、标记投影和图层边界，并模拟拾取、切图与解谜切换。游戏端脚本在 `MapLink/RSGMapLink/Scripts`。
+如需用本机数据检查，可在第一条命令末尾加 `-- "存档副本文件夹"`。无需上传存档。Lua 5.4 测试检查联动协议、世界匹配、标记投影和图层边界，并模拟拾取、切图、路线错层、单向梯子、出口堵塞与解谜切换。游戏端脚本在 `MapLink/RSGMapLink/Scripts`。
 
 代码沿用 [GPL-3.0](LICENSE)。感谢 Razzmatazzz、crackedmind、AuriCrystal、原项目译者及所有贡献者。

@@ -12,6 +12,7 @@ public sealed class GuideIndex
         RemnantItem? Item, ZoneInfo? Zone, RemnantWorldEvent? Encounter, bool Missing)
     {
         public Puzzle? Puzzle { get; init; }
+        public bool PickupPending { get; init; }
         public bool CatalogOnly => Zone == null && Encounter == null;
     }
 
