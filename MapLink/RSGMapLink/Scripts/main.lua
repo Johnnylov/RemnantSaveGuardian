@@ -1,6 +1,8 @@
 -- RSGMapLink for Remnant II / UE4SS 4. All widget and navigation calls stay on the game thread.
 local Route=require("RsgRoute")
 local View=require("RsgView")
+local Guest=require("RsgGuest")
+local Walk=require("RsgWalk")
 local dir=assert(os.getenv("LOCALAPPDATA")).."\\RemnantSaveGuardian\\MapLink\\"
 local function valid(v) return v and v:IsValid() end
 local function read()
@@ -8,20 +10,25 @@ local function read()
     if not f then return end
     local s=f:read(131073)
     f:close()
+    if s and s:sub(1,6)=="RSGG1\t" then return Guest.parse(s,os.time()) end
     return Route.parse(s,os.time())
 end
 
-local previous,lastWrite="",0
+local previous,lastWrite,guestStep="",0,0
 local function report(request,status)
-    local key=request.session..status
+    local key=request.session..status..":"..guestStep
     local now=os.time()
     if previous==key and now-lastWrite<3 then return end
     local f=io.open(dir.."status.tsv","wb")
     if f then
-        f:write("RSG1\t"..now.."\t"..request.session.."\t"..status.."\n")
+        if request.guest then
+            f:write("RSGG1\t"..now.."\t"..request.session.."\t"..status.."\t"..guestStep.."\n")
+        else
+            f:write("RSG1\t"..now.."\t"..request.session.."\t"..status.."\n")
+        end
         f:close()
     end
-    if previous~=key then print("[RSGMapLink] "..status.."\n") end
+    if previous~=key then print("[RSGMapLink] "..(request.guest and ("guest "..guestStep.." ") or "")..status.."\n") end
     previous,lastWrite=key,now
 end
 
@@ -142,8 +149,26 @@ local function door(pc,zone,step,player)
 end
 
 local compactPanel=false
-local function plan(request,pc,zone,key)
-    local kind,step=Route.step(request,zone.ID,zone.NameID:ToString(),zone.Seed)
+local function plan(request,pc,zone,key,guest)
+    local kind,step,livePin
+    if guest then
+        request=guest.request
+        if not guest.owned and guest.node.kind=="pickup" then
+            local origin=Route.vec(pc.Pawn:K2_GetActorLocation())
+            for _,class in ipairs(guest.node.classes) do
+                local p=pickup(zone,class,origin)
+                if p and (not livePin or Route.dist(origin,p)<Route.dist(origin,livePin)) then livePin=p end
+            end
+        end
+        if guest.owned then kind="owned"
+        elseif livePin then kind,step="item",{name=guest.current}
+        elseif guest.route and guest.route.nextKey then kind,step="door",guest.route
+        elseif guest.node.kind~="pickup" or request.quest.verb=="对话" or request.quest.verb=="背包" then kind="action"
+        elseif guest.route and guest.route.here then kind="nearby"
+        else kind="search" end
+    else
+        kind,step=Route.step(request,zone.ID,zone.NameID:ToString(),zone.Seed)
+    end
     local questTitle=(request.quest and request.quest.title~="" and request.quest.title) or request.title
     local verb=(request.quest and request.quest.verb~="" and request.quest.verb) or "拾取"
     local summary=(request.quest and request.quest.summary~="" and request.quest.summary) or nil
@@ -163,6 +188,29 @@ local function plan(request,pc,zone,key)
         compactMode=compactPanel,
         showSteps=false
     }
+    if guest then
+        frame.guestIndex=guest.index
+        frame.guestCount=guest.count
+        frame.guestKnown=guest.known and not guest.owned
+        frame.showSteps=true
+        if kind~="door" and kind~="item" then
+            local area=guest.node.zh
+            if kind=="owned" then
+                frame.actionHeadline="联机背包已有「"..request.title.."」"
+                frame.actionDetail="可切换到指定步骤或取消追踪。"
+            elseif kind=="action" then
+                frame.actionHeadline=verb.."「"..request.title.."」"..(area~="" and (" · "..area) or "")
+                frame.actionDetail=summary or "按下方说明完成操作，背包未同步时可在管理器中选择步骤。"
+            elseif kind=="nearby" then
+                frame.actionHeadline="已在「"..guest.current.."」 · 找"..request.title
+                frame.actionDetail="附近尚未看到物品。请检查生成条件，或确认队友是否已拾取。"
+            else
+                frame.actionHeadline="寻找「"..request.title.."」"..(area~="" and (" · "..area) or "")
+                frame.actionDetail="本区未见实物，未确认过图路线。换区后自动重查。"
+            end
+            return frame
+        end
+    end
     if kind=="puzzle" then
         frame.actionHeadline="解谜："..request.title.."（"..request.goal.."）"
         frame.actionDetail=summary or request.hint
@@ -212,10 +260,10 @@ local function plan(request,pc,zone,key)
         frame.actionHeadline=summary and (verb.."："..summary) or (verb.."「"..request.title.."」（已在"..step.name.."）")
         frame.actionDetail="已抵达目标区域「"..step.name.."」，请按下方步骤完成"
         if kind~="item" then return frame end
-        frame.pin=pickup(zone,request.item,player)
+        frame.pin=livePin or pickup(zone,request.item,player)
         frame.compact=request.item=="Ring_RallyBand" and "树根回跳木架找杰克" or Route.short(request.hint,12)
         if not frame.pin then return frame end
-        frame.info="地面物品  "..request.goal
+        frame.info="地面物品  "..step.name
         frame.label=request.title
         points=safeWalk(pc,player,frame.pin)
     end
@@ -273,7 +321,15 @@ local pc
 local finished,seenSession,missingSince
 local hintIndex=1
 local function applyHint()
-    if not frame or not request or #request.hints==0 or not frame.canHint then return end
+    if not frame or not request or not frame.canHint then return end
+    if request.guest then
+        if not frame.steps or #frame.steps==0 then return end
+        if hintIndex>#frame.steps then hintIndex=1 end
+        frame.stepIndex=hintIndex
+        frame.showSteps=true
+        return
+    end
+    if #request.hints==0 then return end
     if hintIndex>#request.hints then hintIndex=1 end
     local step=request.hints[hintIndex]
     local index=hintIndex.."/"..#request.hints
@@ -292,8 +348,8 @@ end
 if RegisterKeyBind and Key then
     if Key.F8 then
         RegisterKeyBind(Key.F8,function()
-            if request and frame and frame.canHint and #request.hints>0 then
-                hintIndex=hintIndex%#request.hints+1
+            if request and frame and frame.canHint and #frame.steps>0 then
+                hintIndex=hintIndex%#frame.steps+1
                 applyHint()
             end
         end)
@@ -315,6 +371,9 @@ end
 local function clear()
     if frame then View.clear() end
     frame,lastKey,ladderCache=nil,"",nil
+    Guest.reset()
+    Walk.reset()
+    guestStep,missingSince=0,nil
     pc=nil
 end
 
@@ -337,21 +396,36 @@ local function tick()
     if not valid(model) or not valid(zone) then clear(); report(request,"ready"); return end
     if seenSession~=request.session then
         seenSession=request.session
-        finished=wasFinished(request.session)
+        finished=not request.guest and wasFinished(request.session)
+        guestStep=0
+        Guest.reset()
         hintIndex=1
         missingSince=nil
         if finished then View.reset(model) end
     end
     if finished then clear(); report(request,"collected"); return end
-    local key=request.session..":"..zone.ID..":"..zone.Seed
+    local key=request.session..":"..zone.ID..":"..zone.Seed..":"..zone.NameID:ToString()
     local player=Route.vec(pc.Pawn:K2_GetActorLocation())
     ticks=ticks+1
     -- Reproject the line every frame as the camera turns. Only ask for a new path
     -- after meaningful movement or a periodic refresh of the target actor.
     local moved=frame and frame.pin and frame.origin and ticks>=8 and Route.dist(frame.origin,player)>125
     if key~=lastKey or os.time()-lastPlan>=2 or not frame or moved or (missingSince and ticks>=12) then
-        local nextFrame=plan(request,pc,zone,key)
-        if key==lastKey and frame and frame.pin and frame.status:match("^item") and
+        local guest=request.guest and Guest.resolve(request,pc,zone,key) or nil
+        if guest and guestStep~=guest.index then
+            hintIndex,guestStep,ladderCache=1,guest.index,nil
+            Walk.reset()
+        end
+        local nextFrame=plan(request,pc,zone,key,guest)
+        if guest then
+            -- An unloaded actor or a pickup by a teammate is not proof that
+            -- we own it. Only acknowledge a matching live inventory entry.
+            missingSince=nil
+            if guest.owned and key==lastKey and frame and frame.guestIndex==guest.index
+                and (frame.status=="acquired" or frame.guestKnown or (frame.pin and frame.status:match("^item"))) then
+                nextFrame.status="acquired"
+            end
+        elseif key==lastKey and frame and frame.pin and frame.status:match("^item") and
             nextFrame.status=="area" and Route.inPickupRange(player,frame.pin) then
             missingSince=os.time()
         elseif key~=lastKey or nextFrame.status~="area" then
@@ -361,11 +435,20 @@ local function tick()
             finished=true; clear(); report(request,"collected"); return
         end
         frame=nextFrame
-        frame.canHint=(frame.status=="area" or frame.status=="puzzle" or frame.status:match("^item")) and #request.hints>0
+        frame.canHint=(guest or frame.status=="area" or frame.status=="puzzle" or frame.status:match("^item")) and #frame.steps>0
         applyHint()
         lastKey,lastPlan,ticks=key,os.time(),0
     end
     if missingSince then View.clear(); return end
+    if request.guest and frame.pin and (frame.status=="item_pin" or frame.status=="door_pin") then
+        local points=Walk.update(key..":"..guestStep,player,frame.pin,pc.Pawn)
+        if points and Route.walkable(points,player,frame.pin) then
+            frame.points=points
+            frame.status=frame.status=="door_pin" and "door_local" or "item_local"
+            frame.actionHeadline="本机估算 · "..frame.shortName.." · "..Route.distanceText(player,frame.pin)
+            frame.actionDetail="蓝线按附近地形估算。遇到锁门、跳跃或机关，请按提示绕行。"
+        end
+    end
     frame.compactMode=compactPanel
     local status
     if full then status=View.draw(model,mm.CameraSceneComponent,frame)
@@ -393,4 +476,4 @@ end)
 LoopInGameThreadWithDelay(33,function()
     if request and frame and os.time()>=delay then update() end
 end)
-print("[RSGMapLink] Listening for local targets (2.0.4-preview.3 MMO HUD)\n")
+print("[RSGMapLink] Listening for local targets (2.0.4-preview.3.1 MMO HUD + guest)\n")

@@ -145,6 +145,61 @@ foreach (var sheet in GuideAtlas.Sheets)
     Check(html.Contains($"src=\"{sheet.Path}\"") && html.Contains(sheet.Caption) && !html.Contains("https://"), "Offline viewer: " + sheet.Name);
 }
 var offline = await Render<TrailGuide>(new() { ["Index"] = catalog, ["Query"] = "脉冲步枪", ["NoCharacter"] = true });
+var guestFolder = Directory.CreateTempSubdirectory("RsgGuest");
+try
+{
+    var visitor = new GuideIndex(null, false, guest: true);
+    var tracker = new MapLink(guestFolder.FullName);
+    var gear = visitor.Search("鬼魅甲壳", "items").First(h=>h.Item?.RawName=="MetaGem_GhostShell");
+    var html = await Render<TrailGuide>(new(){["Index"]=visitor,["Query"]="鬼魅甲壳",["Link"]=tracker,["NoCharacter"]=true});
+    Check(html.Contains("联机队员") && html.Contains("联机追踪 · 先找前置") && html.Contains("华丽锁箱")
+        && !html.Contains("本局未收集") && !html.Contains("背包未检出") && !html.Contains("当前模式未定位"),"Guest catalog UI");
+    var file = Path.Combine(guestFolder.FullName, "target.tsv");
+    var ack = Path.Combine(guestFolder.FullName, "status.tsv");
+    var count = 0;
+    foreach (var target in visitor.Hits.Where(MapLink.GuestTarget))
+    {
+        tracker.Navigate(visitor,target,false,0);
+        var t = File.ReadAllText(file);
+        Check(t.StartsWith("RSGG1\t") && !t.Contains("\nzone\t") && t.EndsWith("\nend\n") &&
+              System.Text.Encoding.UTF8.GetByteCount(t)<131072 && tracker.Guest && tracker.Id == target.Id &&
+              tracker.GuestStages[^1].Hit == target, "Guest request "+target.Title);
+        count++;
+    }
+    var callbacks = 0;
+    tracker.PickedUp += _ => callbacks++;
+    tracker.Navigate(visitor,gear,false,-1);
+    var data=File.ReadAllLines(file);
+    Check(tracker.GuestStages.Select(n=>n.Hit.Title).SequenceEqual(["华丽锁箱","红鹿魔符","腐烂的塞恩果实","鬼魅甲壳"])
+        && data.Any(l=>l.Contains("Quest_Item_OrnateLockbox\t") && l.Contains("红寡妇王庭")) &&
+        !data.Any(l=>l.Contains("Quest_Item_OrnateLockbox_Key")), "Intact guest lockbox");
+    Check(data.Any(x=>x.StartsWith("node\t2\t") && x.Contains("红王座")), "Guest turn-in area missing");
+    var stamp = data[0];
+    File.WriteAllText(ack,stamp.Replace("RSGG1","RSG1")+"\tcollected\n");
+    tracker.Poll();
+    Check(tracker.Active && callbacks==0, "Host reply leaked to guest");
+    File.WriteAllText(ack,stamp+"\titem\t1\n");
+    tracker.Poll();
+    Check(tracker.GuestStep==1 && tracker.Title=="华丽锁箱 → 鬼魅甲壳", "Guest active target feedback");
+    tracker.SelectGuestStep(3);
+    Check(File.ReadLines(file).Skip(1).First()=="follow\t3" && tracker.GuestStep==0, "Manual override and session rotation");
+    File.WriteAllText(ack,stamp+"\tacquired\t4\n");
+    tracker.Poll();
+    Check(tracker.Active, "Previous room cannot complete a new request");
+    tracker.SelectGuestStep(0);
+    File.WriteAllText(ack,File.ReadLines(file).First()+"\tacquired\t4\n");
+    tracker.Poll();
+    Check(!tracker.Active && callbacks==0 && !File.Exists(file), "Guest confirmation must not touch local pickup state");
+    tracker.Navigate(visitor,gear,false,0);
+    tracker.Refresh(catalog,false,0);
+    Check(!tracker.Active && !File.Exists(file),"Leaving guest mode must cancel");
+    tracker.Start(visitor,gear,false,0);
+    Check(tracker.GuestChoice==tracker.GuestStages.Count,"Explicit direct target");
+    tracker.Refresh(visitor,false,1);
+    Check(!tracker.Active,"Changing character must cancel guest tracking");
+    Console.WriteLine($"Guest catalog, {count} target packets, override, local save and session isolation OK.");
+}
+finally { guestFolder.Delete(true); }
 var boxCard = await Render<TrailGuide>(new(){ ["Index"] = catalog, ["Query"] = "华丽锁箱", ["NoCharacter"] = true });
 Check(boxCard.Contains("前置道具") && boxCard.Contains("红鹿魔符") && boxCard.Contains("假墙") &&
     !boxCard.Contains("先导航到"), "Searchable offline quest card");
@@ -227,6 +282,9 @@ if (args.Length > 0)
     {
         var index = new GuideIndex(character, adventure);
         var roll = index.Map;
+        var guestIndex = new GuideIndex(character, adventure, guest:true);
+        Check(guestIndex.Map.Zones.Count==0 && guestIndex.Hits.All(h=>h.Zone==null && h.QuestState==QuestStatus.Unknown) &&
+            guestIndex.Search("", "quest").All(h=>h.Missing), "Local map/quest state leaked into another host's game");
         if (index.Hits.FirstOrDefault(h => h.Item?.RawName=="MetaGem_GhostShell" && h.Missing) is { } shell &&
             index.Plan(shell)?.Next is { Id: "Q:OrnateLockbox" } lockbox)
         {

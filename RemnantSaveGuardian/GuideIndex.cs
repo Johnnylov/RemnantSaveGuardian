@@ -19,6 +19,7 @@ public sealed partial class GuideIndex
     }
 
     public ZoneMap Map { get; }
+    public bool Guest { get; }
     public List<Hit> Hits { get; } = new();
     public int Remaining => Hits.Count(h => h.Item != null && h.Missing && !h.CatalogOnly);
     private readonly HashSet<string> eventKeys = new();
@@ -42,8 +43,12 @@ public sealed partial class GuideIndex
     }
     public static string ZoneName(ZoneInfo zone) => Label(zone.Label!);
 
-    public GuideIndex(RemnantCharacter? character, bool adventure)
+    public GuideIndex(RemnantCharacter? character, bool adventure, bool guest = false)
     {
+        // A visitor's local world is unrelated to the host. Start with the
+        // complete catalog, including items absent or already consumed at home.
+        Guest = guest;
+        if (guest) character = null;
         Map = (adventure ? character?.AdventureMap : character?.CampaignMap) ?? ZoneMap.Empty;
         var events = adventure ? character?.AdventureEvents : character?.CampaignEvents;
         var inventory = new HashSet<string>(character?.Inventory ?? new(), StringComparer.OrdinalIgnoreCase);
@@ -106,7 +111,11 @@ public sealed partial class GuideIndex
     // of the story's areas happened to be parsed first.
     private ZoneInfo? Destination(string item, ZoneInfo? origin, RemnantWorldEvent e)
     {
-        var stage = item switch
+        var stage = FixedStage(item, e.RawName);
+        return stage == null ? origin : Map.Find(stage) ?? origin;
+    }
+
+    public static string? FixedStage(string item, string? source = null) => item switch
         {
             "Weapon_Monarch" or "Weapon_Wrathbringer" or "Amulet_InsipidTalon" or "Ring_BurdenOfTheDeparted"
                 or "Relic_Consumable_PaperHeart" or "Amulet_CostOfBetrayal" => "ChamberOfTheFaithless",
@@ -122,13 +131,11 @@ public sealed partial class GuideIndex
             "Ring_ShieldAlternator" or "Ring_SpiritAlternator" or "MetaGem_ChargedWounds" => "AgronomySector",
             "Weapon_Mirage" => "GoddesssRest",
             "Weapon_Monorail" or "Weapon_DarkMatterGauntlets" or "Trait_Insight" => "TheConvergence",
-            _ when e.RawName == "LabyrinthBackrooms" => "TheBackrooms",
-            _ when e.RawName == "BicentennialMan" => "AgronomySector",
-            _ when e.RawName == "OneTrueKingStory" => "PalaceOfTheOneTrueKing",
+            _ when source == "LabyrinthBackrooms" => "TheBackrooms",
+            _ when source == "BicentennialMan" => "AgronomySector",
+            _ when source == "OneTrueKingStory" => "PalaceOfTheOneTrueKing",
             _ => null
         };
-        return stage == null ? origin : Map.Find(stage) ?? origin;
-    }
 
     public IEnumerable<Hit> Search(string query, string filter)
     {

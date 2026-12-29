@@ -221,3 +221,191 @@ playerY,found=950,false
 stairUpdate("collected"); assert(#mini.children==0 and #hudRoot.children==0)
 print("MapLink simulated MMO HUD anchor, F7 compact toggle, F8 step progress, map handover, duplicate exits, pickup, stale session OK.")
 print("MapLink simulated wrong-floor pin, disabled ladder, blocked exit, ascent and real pickup OK.")
+-- A guest joins a world whose zones, seeds and slot have no relation to their save.
+do
+    local G=require("RsgGuest")
+    local guestSession=string.rep("e",32)
+    local function packet(choice)
+        return table.concat({
+            "RSGG1\t"..now.."\t"..guestSession,
+            "follow\t"..(choice or 0),
+            "node\t1\t华丽锁箱\tpickup\tQuest_Item_OrnateLockbox\tThe Widow's Court\t红寡妇王庭\tall\t\t1\t拾取",
+            "hint\t1\t假墙\t穿过假墙",
+            "hint\t1\t坐电梯\t上楼找锁箱",
+            "warn\t1\t不要开箱",
+            "node\t2\t红鹿魔符\tpickup\tAmulet_RedDoeSigil\tThe Red Throne\t红王座\tall\t1\t1\t对话",
+            "node\t3\t腐烂的塞恩果实\tpickup\tQuest_Item_RottenFruit\tThe Widow's Court\t红寡妇王庭\tall\t2\t1\t拾取",
+            "node\t4\t鬼魅甲壳\tpickup\tMetaGem_GhostShell\t\t\tall\t2,3\t1\t背包",
+            "end",""},"\n")
+    end
+    assert(not G.parse(packet(5),now) and not G.parse(packet(),now+16))
+    assert(not G.parse(packet():gsub("Quest_Item_OrnateLockbox","../../file"),now))
+    assert(not G.parse(packet():gsub("Quest_Item_OrnateLockbox","RemnantPlayerController"),now))
+    assert(not G.parse(packet():gsub("\t2,3\t","\t2,4\t"),now))
+    assert(not G.parse(packet():gsub("end\n","zone\t1\tguest\nend\n"),now))
+    local parsed=assert(G.parse(packet(),now))
+    local bag,gear={},{}
+    local function array(list)
+        list.ForEach=function(t,cb)
+            for i,v in ipairs(t) do if cb(i,{get=function()return v end}) then break end end
+        end
+        return list
+    end
+    local function grant(list,key)
+        list[#list+1]={ItemBP=obj{GetFName=function()return name(key.."_C")end},InstanceData=obj{Quantity=1}}
+    end
+    local function exit(id,key,disabled)
+        return {Type=0,ZoneID=id,IsDisabled=disabled or false,NameID=name("Door"),DestinationZone=name(key)}
+    end
+    local function room(id,key,label,edges)
+        return obj{ID=id,NameID=name(key),Seed=-99-id,SlotID=6,Label=name(label),ZoneLinks=array(edges or {}),
+            ContainsActor=function(_,a)return a.room==id end,
+            GetQuest=function()return obj{GetRootQuest=function()return obj{SlotID=6,
+                GetQuestInventory=function()return obj{Items=array(bag)} end} end}end}
+    end
+    local entry=room(100,"A","入口",{exit(100,"B"),exit(100,"C",true)})
+    local middle=room(130,"B","通道",{exit(130,"C")})
+    local court=room(190,"C","The Widow’s Court",{exit(190,"D")})
+    local throne=room(220,"D","红王座",{exit(220,"C")})
+    local decoy=room(240,"Wrong","红寡妇王庭")
+    decoy.SlotID=2
+    local current=entry
+    local linkActor=actor(1200)
+    local function doorTo(key)
+        linkActor.room=current.ID
+        return obj{GetOwner=function()return linkActor end,NameID=name("Door"),GetSpawnPoint=noop,
+            GetLinkInfo=function()return {IsDisabled=false,ZoneID=current.ID,DestinationZone=name(key)}end}
+    end
+    pc.GetCurrentZone=function()return current end
+    pc.GetPlayerInventory=function()return obj{Items=array(gear)}end
+    local originalFind,originalAll=StaticFindObject,FindAllOf
+    local canWalk,canTrace=true,false
+    function StaticFindObject(id)
+        if id:find("Default__ZoneManager") then
+            return obj{GetInstance=function()return obj{Zones=array({entry,middle,court,throne,decoy})}end}
+        end
+        if id:find("NavigationSystem") and not canWalk then return nil end
+        if id:find("KismetSystemLibrary") and canTrace then
+            return obj{
+                LineTraceSingle=function(_,pawn,a,b,channel,complex,ignore,debug,hit,skip)
+                    assert(pawn==player and debug==0 and skip and a.Z>b.Z)
+                    hit.ImpactNormal,hit.ImpactPoint={Z=1},{Z=0}
+                    return true
+                end,
+                CapsuleTraceSingle=function()return false end}
+        end
+        return originalFind(id)
+    end
+    local chest=actor(600);chest.room=190
+    local fruit=actor(1050);fruit.room=190
+    local loaded=true
+    function FindAllOf(id)
+        if id=="ZoneLinkComponent" then
+            if current==entry then return {doorTo("B")} end
+            if current==middle or current==throne then return {doorTo("C")} end
+            if current==court then return {doorTo("D")} end
+        end
+        if id=="Quest_Item_OrnateLockbox_C" then return loaded and {chest} or {} end
+        if id=="Quest_Item_RottenFruit_C" then return {fruit} end
+        if id=="Amulet_RedDoeSigil_C" or id=="MetaGem_GhostShell_C" then return {} end
+        return originalAll(id)
+    end
+    local function session(status,index,choice)
+        req=packet(choice)
+        update()
+        assert(ack:find("RSGG1\t",1,true) and ack:find("\t"..status.."\t"..index.."\n",1,true),ack.." expected "..status)
+    end
+    full,stairs,playerY,playerZ=false,false,0,1
+    session("door",1)
+    assert(displays(hudRoot,"通道") and displays(hudRoot,"不要开箱"))
+    current=court
+    session("item",1)
+    assert(displays(hudRoot,"华丽锁箱"))
+    advance()
+    full=true;session("item",1)
+    assert(displays(big,"▶ 2. 上楼找锁箱") and displays(big,"联机队员"))
+    -- Even a nearby disappearance may be streaming or another player's pickup.
+    playerY,loaded=555,false
+    session("nearby",1);session("nearby",1)
+    loaded,canWalk=true,false
+    session("item_pin",1)
+    playerY,canTrace,full=0,true,false
+    session("item_local",1)
+    assert(displays(hudRoot,"本机估算"))
+    canWalk,full=true,false
+    grant(bag,"Quest_Item_OrnateLockbox")
+    session("door",2)
+    current=throne
+    session("action",2)
+    bag={}
+    grant(gear,"Amulet_RedDoeSigil")
+    session("door",3)
+    current=court
+    session("item",3)
+    grant(bag,"Quest_Item_RottenFruit")
+    session("action",4)
+    grant(gear,"MetaGem_GhostShell")
+    session("acquired",4)
+    guestSession=string.rep("9",32)
+    session("owned",4)
+    -- Forced steps remain usable when an item is already held.
+    guestSession=string.rep("f",32)
+    session("item",1,1)
+    -- Disconnected or ambiguous destinations never generate an invented exit.
+    bag,gear,current={}, {},entry
+    guestSession=string.rep("2",32)
+    middle.ZoneLinks=array({})
+    session("search",1)
+    middle.ZoneLinks=array({exit(130,"C")})
+    decoy.SlotID=6
+    session("search",1)
+    decoy.SlotID=2
+    session("door",1)
+    -- Hide optional inventory and world services. A replicated local loot pin still works.
+    current=court
+    current.GetQuest=nil
+    pc.GetPlayerInventory=nil
+    StaticFindObject=originalFind
+    session("item",1)
+    req=nil; update()
+    assert(#big.children==0 and #mini.children==0 and #hudRoot.children==0)
+    print("Guest live zone graph, local loot, foreign slot, missing data, inventory progression, manual target and UI isolation OK.")
+end
+-- Complete paths only. A wall with an opening requires a real detour, while
+-- a gap, a different floor, or missing local collision must never draw a line.
+do
+    local Walk=require("RsgWalk")
+    local function solve(goal,ground,clear)
+        local s=assert(Walk.begin({X=0,Y=0,Z=90},goal))
+        for _=1,40 do
+            if s.finished then break end
+            local before=s.tries
+            Walk.step(s,ground,clear,7)
+            assert(s.tries-before<=7)
+        end
+        assert(s.finished and s.tries<=230)
+        return s.points
+    end
+    local function flat() return 0 end
+    local function open() return true end
+    local goal={X=900,Y=0,Z=35}
+    local straight=assert(solve(goal,flat,open))
+    assert(#straight==11)
+    local function doorway(a,b)
+        if a.X<450 and b.X>=450 then return math.min(a.Y,b.Y)>=180 end
+        return true
+    end
+    local path=assert(solve(goal,flat,doorway))
+    local detour=false
+    for i,p in ipairs(path) do
+        if i>1 then assert(doorway(path[i-1],p)) end
+        if p.Y>=180 then detour=true end
+    end
+    assert(detour)
+    assert(not solve(goal,flat,function(a,b) return b.X<450 end))
+    assert(not solve(goal,function(p) if p.X~=450 then return 0 end end,open))
+    assert(not solve({X=900,Y=0,Z=300},flat,open))
+    assert(not solve(goal,function()end,open))
+    assert(not Walk.begin({X=0,Y=0,Z=0},{X=100000,Y=0,Z=0}))
+    print("Time-sliced local routing: open floor, detour, sealed wall, gap, wrong floor and missing data OK.")
+end

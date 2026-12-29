@@ -8,7 +8,7 @@ using RemnantSaveGuardian.Saves;
 namespace RemnantSaveGuardian.Services;
 
 /// <summary>A short-lived local request for the in-game map. No save path, profile or player identifier.</summary>
-public sealed class MapLink
+public sealed partial class MapLink
 {
     private readonly string folder;
     private string Request => Path.Combine(folder, "target.tsv");
@@ -293,6 +293,7 @@ public sealed class MapLink
 
     public void Navigate(GuideIndex index, GuideIndex.Hit goal, bool isAdventure, int characterIndex)
     {
+        if (index.Guest) { StartGuest(index, goal, characterIndex, true); return; }
         if (characterIndex < 0 || !index.Hits.Contains(goal)) return;
         var plan = index.Plan(goal);
         if (plan?.Blocked is { } reason) { Stop(reason); return; }
@@ -312,6 +313,7 @@ public sealed class MapLink
     public void Start(GuideIndex index, GuideIndex.Hit hit, bool isAdventure, int characterIndex,
         GuideIndex.Hit? goal = null, string? note = null)
     {
+        if (index.Guest) { StartGuest(index, hit, characterIndex, false); return; }
         if (characterIndex < 0 || !index.Hits.Contains(hit) || !Supported(hit)) return;
         var next = Describe(index.Map, hit, isAdventure, note, index, goal);
         if (Active) Stop();
@@ -334,6 +336,13 @@ public sealed class MapLink
     public void Refresh(GuideIndex? index, bool isAdventure, int characterIndex)
     {
         if (!Active) return;
+        if (Guest || index?.Guest == true)
+        {
+            if (!Guest || index?.Guest != true || characterIndex != character || !index.Hits.Any(h => h.Id == Id))
+                Stop("已切换角色或世界模式，追踪已停止。");
+            else Pulse();
+            return;
+        }
         var hit = index?.Hits.FirstOrDefault(h => h.Id == Id);
         GuideIndex.Hit? goal = null;
         if (GoalId is string goalId)
@@ -399,7 +408,7 @@ public sealed class MapLink
             var temp = Path.Combine(folder, session + ".tmp");
             try
             {
-                File.WriteAllText(temp, $"RSG1\t{Now}\t{session}\n" + payload, new UTF8Encoding(false));
+                File.WriteAllText(temp, $"{(Guest ? "RSGG1" : "RSG1")}\t{Now}\t{session}\n" + payload, new UTF8Encoding(false));
                 File.Move(temp, Request, true);
             }
             finally { File.Delete(temp); }
@@ -420,6 +429,7 @@ public sealed class MapLink
             var path = Path.Combine(folder, "status.tsv");
             if (!File.Exists(path) || new FileInfo(path).Length > 1024) return waiting;
             var fields = File.ReadAllText(path).Trim().Split('\t');
+            if (Guest) return ReadGuestStatus(fields) ?? waiting;
             if (fields.Length != 4 || fields[0] != "RSG1" || fields[2] != session ||
                 !long.TryParse(fields[1], out var when) || when < Now - 10 || when > Now + 5) return waiting;
             return fields[3] switch
@@ -461,6 +471,8 @@ public sealed class MapLink
             }
         }
         Id = GoalId = goalZone = goalNote = null;
+        guestNodes = null;
+        GuestChoice = GuestStep = 0;
         goalSeed = null;
         Title = payload = session = "";
         Status = reason;

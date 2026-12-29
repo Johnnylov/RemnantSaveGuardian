@@ -3,19 +3,29 @@
 <div class="trail">
     <div class="trail-tools">
         <div class="trail-group" aria-label="本次查看的模式">
-            <button class="@(!Adventure ? "chosen" : "")" @onclick="() => SwitchMode(false)">战役</button>
-            <button class="@(Adventure ? "chosen" : "")" disabled="@(!HasAdventure)" title="@(HasAdventure ? "查看冒险模式" : "没有检测到冒险存档")"
+            <button class="@(!Adventure && !Index.Guest ? "chosen" : "")" @onclick="() => SwitchMode(false)">战役</button>
+            <button class="@(Adventure && !Index.Guest ? "chosen" : "")" disabled="@(!HasAdventure)" title="@(HasAdventure ? "查看冒险模式" : "没有检测到冒险存档")"
                     @onclick="() => SwitchMode(true)">冒险</button>
+            @if (Link != null)
+            {
+                <button class="@(Index.Guest ? "chosen" : "")" aria-pressed="@Index.Guest" title="加入别人的世界时使用，房主无需安装插件"
+                        @onclick="() => JoinGuest.InvokeAsync()">联机队员</button>
+            }
         </div>
         <div class="trail-group" aria-label="快速筛选">
             @foreach (var option in Filters)
             {
+                if (Index.Guest && option.Key is "zones" or "missing") continue;
                 <button class="@((!Searching || filter is "puzzles" or "quest") && filter == option.Key ? "chosen" : "")"
                         @onclick="() => PickFilter(option.Key)">@option.Name</button>
             }
         </div>
         <span class="trail-muted">@(Searching ? filter == "puzzles" ? "解谜搜索 · " : filter == "quest" ? "任务道具 · " : "已跨分类搜索 · " : "")@results.Count 条结果</span>
     </div>
+    @if (Index.Guest && Link?.Active != true)
+    {
+        <div class="guest-note"><strong>联机队员</strong>　加入房主的世界后，搜索装备或前置道具。只在你的地图上标记，房主无需安装。未加载的物品会在换区后重查。</div>
+    }
     @if (Link is { Status.Length: > 0 })
     {
         <div class="map-link" role="status">
@@ -24,10 +34,22 @@
                 <strong>正在追踪 · @Link.Title</strong>
             }
             <span>@Link.Status</span>
+            @if (Link.Guest && Link.GuestStages.Count > 1)
+            {
+                <label class="guest-step">追踪步骤
+                    <select value="@Link.GuestChoice" @onchange="SelectGuestStage">
+                        <option value="0">根据联机背包自动选择</option>
+                        @for (int i = 0; i < Link.GuestStages.Count; i++)
+                        {
+                            <option value="@(i+1)">@(i+1) · @Link.GuestStages[i].Hit.Title</option>
+                        }
+                    </select>
+                </label>
+            }
             <button class="trail-action" @onclick="CancelTracking">@(Link.Active ? "取消追踪" : "知道了")</button>
         </div>
     }
-    @if (NoCharacter)
+    @if (NoCharacter && !Index.Guest)
     {
         <div class="trail-notice">当前未读到角色，仍可查阅图鉴。请在设置中选择包含 profile.sav 和 save_0.sav 等文件的存档文件夹。</div>
     }
@@ -44,7 +66,7 @@
         var plan = Index.Plan(hit);
         var next = plan?.Next;
         var tracking = Link != null && (Link.Id == hit.Id || Link.GoalId == hit.Id);
-        var canSend = Link != null && !NoCharacter;
+        var canSend = Link != null && (!NoCharacter || Index.Guest);
         <div class="trail-columns">
             <select class="trail-compact" aria-label="选择搜索结果" value="@hit.Id" @onchange="PickCompact">
                 @if (!results.Contains(hit))
@@ -53,7 +75,7 @@
                 }
                 @foreach (var result in results)
                 {
-                    <option value="@result.Id">@result.Title · @(result.Quest != null ? GuideIndex.StateLabel(result) : result.Subtitle)</option>
+                    <option value="@result.Id">@result.Title · @(result.Quest != null && !Index.Guest ? GuideIndex.StateLabel(result) : result.Subtitle)</option>
                 }
             </select>
             <div class="trail-list" aria-label="搜索结果" @key="listKey">
@@ -63,7 +85,7 @@
                             @onclick="() => SelectResult(result)">
                         <span class="trail-title">@result.Title @if (GuideIndex.Recipe(GuideIndex.KeyOf(result)) != null) { <small class="need-badge">有前置</small> } else if (GuideIndex.Avoid(GuideIndex.KeyOf(result)) != null) { <small class="need-badge">注意分支</small> }</span>
                         <span class="trail-sub">@result.Subtitle</span>
-                        @if (result.Quest != null) { <small class="trail-sub">@GuideIndex.StateLabel(result)</small> }
+                        @if (result.Quest != null && !Index.Guest) { <small class="trail-sub">@GuideIndex.StateLabel(result)</small> }
                     </button>
                 }
                 @if (results.Count > limit)
@@ -78,11 +100,21 @@
                 }
                 <div class="trail-heading">
                     <div>
-                        <div class="trail-eyebrow">@(Adventure ? "冒险" : "战役") · @(hit.Quest != null ? hit.Subtitle : hit.Puzzle?.Place ?? (hit.CatalogOnly ? "图鉴资料" : hit.Zone == null ? "事件线索" : "本局地图"))</div>
+                        <div class="trail-eyebrow">@(Index.Guest ? "联机队员" : Adventure ? "冒险" : "战役") · @(hit.Quest != null ? hit.Subtitle : hit.Puzzle?.Place ?? (hit.CatalogOnly ? "图鉴资料" : hit.Zone == null ? "事件线索" : "本局地图"))</div>
                         <h2>@hit.Title</h2>
                     </div>
                     <div class="trail-links">
-                        @if (canSend && (hit.Quest == null || hit.Missing) && plan?.Blocked == null && (next != null || MapLink.Supported(hit)))
+                        @if (canSend && Index.Guest && MapLink.GuestTarget(hit))
+                        {
+                            <button class="track-on-map" disabled="@tracking" @onclick="() => Track.InvokeAsync(hit)">
+                                @(tracking ? "队员追踪中" : plan != null ? "联机追踪 · 先找前置" : "在房主世界追踪")
+                            </button>
+                            @if (plan != null)
+                            {
+                                <button class="trail-action" @onclick="() => TrackDirect.InvokeAsync(hit)">只找当前目标</button>
+                            }
+                        }
+                        else if (canSend && (hit.Quest == null || hit.Missing) && plan?.Blocked == null && (next != null || MapLink.Supported(hit)))
                         {
                             <button class="track-on-map" title="需要游戏端地图联动插件。切回游戏看右上角小地图及下方任务栏（F7收起/展开，F8高亮下一步）。"
                                     disabled="@tracking" @onclick="() => Track.InvokeAsync(hit)">
@@ -105,7 +137,7 @@
                 </div>
                 @if (hit.Quest is { } quest)
                 {
-                    <div class="trail-tags"><span>@GuideIndex.StateLabel(hit)</span><span>@quest.Wiki</span></div>
+                    <div class="trail-tags">@if (!Index.Guest) { <span>@GuideIndex.StateLabel(hit)</span> }<span>@quest.Wiki</span></div>
                 }
                 @if (GuideIndex.Avoid(GuideIndex.KeyOf(hit)) is { } warning)
                 {
@@ -116,7 +148,8 @@
                     <div class="need-panel">
                         <div class="need-top">
                             <strong>@(plan.Complete ? "前置道具 · 核对进度" : plan.Either ? "前置道具 · 任选其一" : "先拿这些道具")</strong>
-                            @if (next != null && canSend) { <small>拾取或存档确认后自动切换</small> }
+                            @if (Index.Guest) { <small>以本次联机背包为准，未同步时可手动选步骤</small> }
+                            else if (next != null && canSend) { <small>拾取或存档确认后自动切换</small> }
                         </div>
                         @foreach (var step in plan.Steps)
                         {
@@ -124,11 +157,11 @@
                                 <span><b>@(next == step ? "先找 · " : "")@step.Title</b>
                                     <small>@(step.Zone == null ? step.Quest?.Place ?? step.Subtitle : GuideIndex.ZoneName(step.Zone))</small>
                                 </span>
-                                <span>@GuideIndex.StateLabel(step) ›</span>
+                                <span>@(Index.Guest ? "查看道具" : GuideIndex.StateLabel(step)) ›</span>
                             </button>
                         }
                         <p>@plan.Note</p>
-                        @if (plan.Blocked != null) { <p class="trail-caution">@plan.Blocked</p> }
+                        @if (!Index.Guest && plan.Blocked != null) { <p class="trail-caution">@plan.Blocked</p> }
                         @if (canSend && !plan.Complete && MapLink.Supported(hit) && Link!.Id != hit.Id)
                         {
                             <button class="trail-action" @onclick="() => TrackDirect.InvokeAsync(hit)">已有前置，直接追踪@hit.Title</button>
@@ -169,7 +202,7 @@
                 {
                     <div class="trail-tags">
                         <span>@target.Type</span>
-                        @if (!NoCharacter && target.RawName is not ("TraitBook" or "Simulacrum"))
+                        @if (!Index.Guest && !NoCharacter && target.RawName is not ("TraitBook" or "Simulacrum"))
                         {
                             <span>@(hit.PickupPending ? "本次已拾取 · 等待存档" : hit.Missing ? "背包未检出" : "背包已有")</span>
                         }
@@ -181,7 +214,7 @@
                         <span title="对应的英文名称">@GuideIndex.English(target.RawName)</span>
                     </div>
                     var needed = Index.Requirements(target.RawName).ToList();
-                    @if (needed.Count > 0)
+                    @if (needed.Count > 0 && !Index.Guest)
                     {
                         <div class="trail-req">
                             <strong>先确认这些区域在同一局</strong>
@@ -198,7 +231,11 @@
                         </div>
                     }
                 }
-                @if (hit.Puzzle != null && !MapLink.CanRoute(hit))
+                @if (Index.Guest)
+                {
+                    <p class="trail-muted">金标指向当前已加载的物品或下一扇门。蓝线只显示游戏能确认的步行路线。对话、开箱和交付请按提示完成。</p>
+                }
+                else if (hit.Puzzle != null && !MapLink.CanRoute(hit))
                 {
                     <p class="trail-notice">这条解谜没有匹配到本局的具体区域。可以看步骤，不会标出未经确认的路线。</p>
                 }
@@ -320,7 +357,7 @@
                         <p><strong>@GuideIndex.Label(tip.Key)</strong> · @tip.Tip</p>
                     }
                 </details>
-                <div class="trail-foot">管理器按本局存档推算过图顺序。装好联动插件后，游戏地图会显示可定位的目标与可行路段。开门条件以游戏为准。</div>
+                <div class="trail-foot">@(Index.Guest ? "队员模式不读取本机战役路线。F7 收起任务栏，F8 切换提示。换房后按新世界重新定位。" : "管理器按本局存档推算过图顺序。装好联动插件后，游戏地图会显示可定位的目标与可行路段。开门条件以游戏为准。")</div>
             </section>
         </div>
     }
@@ -345,6 +382,7 @@
     [Parameter] public EventCallback<GuideIndex.Hit> TrackDirect { get; set; }
     [Parameter] public EventCallback CancelTracking { get; set; }
     [Parameter] public EventCallback<bool> ChangeMode { get; set; }
+    [Parameter] public EventCallback JoinGuest { get; set; }
     [Parameter] public EventCallback ClearQuery { get; set; }
     [Parameter] public EventCallback<RemnantItem> OpenWiki { get; set; }
 
@@ -381,7 +419,7 @@
     protected override void OnParametersSet()
     {
         if (Index == lastIndex && Query == lastQuery) return;
-        if (Index != lastIndex && NoCharacter) filter = "items";
+        if (Index != lastIndex && (NoCharacter || Index.Guest) && filter is "missing" or "zones") filter = "items";
         lastIndex = Index;
         lastQuery = Query;
         Refresh();
@@ -406,6 +444,10 @@
         else Refresh();
     }
     private Task SwitchMode(bool adventure) => ChangeMode.InvokeAsync(adventure);
+    private void SelectGuestStage(ChangeEventArgs args)
+    {
+        if (Index.Guest && int.TryParse(args.Value?.ToString(), out var n)) Link?.SelectGuestStep(n);
+    }
     private void SelectResult(GuideIndex.Hit item)
     {
         History.Clear();

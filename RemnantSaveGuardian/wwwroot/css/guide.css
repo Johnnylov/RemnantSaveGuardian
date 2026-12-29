@@ -52,6 +52,9 @@
 }
 .map-link span { flex: 1 1 185px; }
 .map-link button { margin-left: auto; white-space: nowrap; }
+.guest-note { border-left: 3px solid var(--accent); background: var(--tint); border-radius: 5px; padding: 6px 12px; font-size: .94em; }
+.guest-step { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; min-width: 0; }
+.guest-step select { max-width: 100%; background: var(--mud-palette-surface); color: var(--ink); border: 1px solid var(--line); padding: 4px 7px; border-radius: 5px; font: inherit; }
 .trail-group { padding: 3px; border-radius: 9px; background: var(--mud-palette-action-default-hover); gap: 2px; }
 .trail-group .chosen, .trail-group button.chosen:not(:disabled):hover {
     background: var(--accent);

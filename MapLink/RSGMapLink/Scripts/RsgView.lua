@@ -362,7 +362,7 @@ local function renderQuestPanel(frame)
             for i,st in ipairs(frame.stages) do
                 if st.state=="active" then activeNum=i; break end
             end
-            qText("任务进度 ("..activeNum.."/"..#frame.stages..")",padX,y,10,gold,8)
+            qText("任务进度 ("..(frame.guestIndex or activeNum).."/"..(frame.guestCount or #frame.stages)..")",padX,y,10,gold,8)
             y=y+18
             for _,st in ipairs(frame.stages) do
                 if y>MAX_H-40 then break end
