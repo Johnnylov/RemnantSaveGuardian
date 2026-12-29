@@ -6,9 +6,11 @@ local function fields(row)
     return out
 end
 
+local validStages = { done = true, active = true, todo = true, skip = true }
+
 function Route.parse(data, now)
     if not data or #data > 131072 or data:sub(-5) ~= "\nend\n" then return end
-    local result = { zones = {}, hints = {} }
+    local result = { zones = {}, hints = {}, warns = {}, stages = {} }
     local count = 0
     for row in data:gmatch("[^\n]+") do
         count = count + 1
@@ -23,9 +25,23 @@ function Route.parse(data, now)
                 not f[3]:match("^[%w_]*$") or #f[3] > 128 then return end
             result.id, result.item, result.title, result.goal, result.mode, result.start, result.hint =
                 tonumber(f[2]), f[3], f[4], f[5], f[6], f[7], f[8]
-        elseif f[1] == "hint" and #f == 3 and #result.hints<12 then
-            if #f[2]>120 or #f[3]>500 or not utf8.len(f[2]) or not utf8.len(f[3]) then return end
-            result.hints[#result.hints+1]={short=f[2],text=f[3]}
+        elseif f[1] == "hint" and #f == 3 and #result.hints < 12 then
+            if #f[2] > 120 or #f[3] > 500 or not utf8.len(f[2]) or not utf8.len(f[3]) then return end
+            result.hints[#result.hints+1] = { short = f[2], text = f[3] }
+        elseif f[1] == "quest" and #f == 4 then
+            if #f[2] > 180 or #f[3] > 48 or #f[4] > 480 or
+                not utf8.len(f[2]) or not utf8.len(f[3]) or not utf8.len(f[4]) then return end
+            result.quest = { title = f[2], verb = f[3], summary = f[4] }
+        elseif f[1] == "warn" and #f == 2 and #result.warns < 3 then
+            if #f[2] > 360 or not utf8.len(f[2]) then return end
+            result.warns[#result.warns+1] = f[2]
+        elseif f[1] == "stage" and #f == 5 and #result.stages < 12 then
+            if not validStages[f[2]] or #f[3] > 24 or #f[4] > 200 or #f[5] > 140 or
+                not utf8.len(f[3]) or not utf8.len(f[4]) or not utf8.len(f[5]) then return end
+            result.stages[#result.stages+1] = { state = f[2], num = f[3], title = f[4], place = f[5] }
+        elseif f[1] == "entrance" and #f == 2 then
+            if #f[2] > 420 or not utf8.len(f[2]) then return end
+            result.entrance = f[2]
         elseif f[1] == "zone" and #f == 11 and count < 512 then
             local id = tonumber(f[2])
             if not id or not tonumber(f[4]) or result.zones[id] then return end
@@ -156,6 +172,60 @@ function Route.short(s, max)
     if not s or not utf8.len(s) then return "" end
     local p = utf8.offset(s, max + 1)
     return p and p <= #s and s:sub(1,p-1) .. "…" or s
+end
+
+-- Display-width unit: CJK/full-width characters = 2, ASCII/half-width = 1.
+function Route.charWidth(cp)
+    if cp >= 0x1100 then return 2 end
+    return 1
+end
+
+local noLineStart = {
+    [0x3002]=true, [0xFF0C]=true, [0x3001]=true, [0xFF1B]=true, [0xFF1A]=true,
+    [0xFF01]=true, [0xFF1F]=true, [0xFF09]=true, [0x300B]=true, [0x3011]=true,
+    [0x300D]=true, [0x300F]=true, [0x00B7]=true, [41]=true, [44]=true, [46]=true, [93]=true
+}
+
+-- CJK-aware multi-line wrapper: never drops characters, respects explicit newlines.
+function Route.wrap(text, maxUnits)
+    if not text or text == "" or not utf8.len(text) then return {} end
+    maxUnits = math.max(6, maxUnits or 36)
+    local lines = {}
+    for para in (text .. "\n"):gmatch("([^\n]*)\n") do
+        if para == "" then
+            -- Skip blank trailing lines from the sentinel newline.
+        else
+            local buf, units = {}, 0
+            for _, cp in utf8.codes(para) do
+                local ch = utf8.char(cp)
+                local w = Route.charWidth(cp)
+                if units + w > maxUnits and #buf > 0 then
+                    if noLineStart[cp] and units + w <= maxUnits + 2 then
+                        buf[#buf+1] = ch
+                        lines[#lines+1] = table.concat(buf)
+                        buf, units = {}, 0
+                    else
+                        lines[#lines+1] = table.concat(buf)
+                        buf, units = { ch }, w
+                    end
+                else
+                    buf[#buf+1] = ch
+                    units = units + w
+                end
+            end
+            if #buf > 0 then lines[#lines+1] = table.concat(buf) end
+        end
+    end
+    return lines
+end
+
+function Route.distanceText(player, pin)
+    local meters = math.floor(Route.dist(player, pin) / 100 + 0.5)
+    local dz = (pin.Z - player.Z) / 100
+    if math.abs(dz) >= 1.8 then
+        return meters .. "m · " .. (dz > 0 and "高" or "低") .. math.floor(math.abs(dz) + 0.5) .. "m"
+    end
+    return meters .. "m · 同层"
 end
 
 -- Both maps capture a scaled copy of the zone. Transform by the live capture,

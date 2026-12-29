@@ -1,10 +1,14 @@
-# 游戏地图联动 · 2.0.4-preview.2.2 热补丁
+# 游戏地图联动 · 2.0.4-preview.3 MMO 任务追踪栏版
 
-在存档助手选中装备、事件或区域，回到《遗迹 2》看右上角小地图。金色菱形标记地面物品或下一扇门。蓝线指引步行路线。如果需要爬梯子，请先看蓝色箭头和“先上梯”或“先下梯”的提示。换层后会重新寻路。打开大地图可查看详细步骤。
+在存档助手选中装备、任务道具、解谜或区域，回到《遗迹 2》即可在右上角小地图**正下方**看到完整的 **MMO 风格任务追踪栏**，小地图本身只保留干净的蓝线、金标、梯子蓝标与方向箭头，不再遮挡地形或截断文字。
+
+- **F7**：一键收起 / 展开任务追踪栏（战斗时收成精简 2 行，不挡视野）。
+- **F8**：在当前步骤指引中高亮下一步（已完成的步骤自动打 ✔）。
+- **整条任务链同步**：追踪带前置的最终奖励（如鬼魅甲壳、星火霰弹枪、脉冲步枪）时，任务栏会常驻显示最终目标、防踩坑红字警示、当前立即行动（传送/过图/拾取/对话/背包检查）、完整任务进度清单和自动换行的详细走法，**零字数截断**。
 
 ## 下载和升级
 
-- **已安装预览版 2 或 2.1 热补丁**　退出管理器，把 2.0.4-preview.2.2 增量包中“管理器”里的内容合并到原管理器目录。已更新过 2.1 的地图脚本可直接使用。若仍用预览版 2 的原始地图脚本，退出游戏后把“游戏地图插件”里的 `Win64/ue4ss/Mods/RSGMapLink/Scripts` 中三个 Lua 文件复制到游戏相同位置。重启游戏后加载楼层检查和梯子导航。下方链接为基础包。
+- **从旧版升级**：先退出游戏和旧管理器，将新版的管理器程序覆盖/解压使用，并把 `Win64/ue4ss/Mods/RSGMapLink/Scripts` 中的三个 Lua 文件（`main.lua`、`RsgRoute.lua`、`RsgView.lua`）复制到游戏目录 `Remnant2/Binaries/Win64/ue4ss/Mods/RSGMapLink/Scripts/`。重启游戏即可生效。
 - [完整包，含管理器、Mod、安装说明](https://github.com/Johnnylov/RemnantSaveGuardian/releases/download/2.0.4-preview.2/RemnantSaveGuardian-CN-2.0.4-preview.2-win-x64.zip)。首次使用只需下载这一份，完整解压后双击 `RemnantSaveGuardian.exe`。
 - [单独下载游戏 Mod](https://github.com/Johnnylov/RemnantSaveGuardian/releases/download/2.0.4-preview.2/RSGMapLink-2.0.4-preview.2-win-x64.zip)。这份包含游戏端和安装说明，需搭配同版本的管理器。
 - **从预览版 1 升级**　先退出游戏和旧管理器。将新管理器解压到独立目录。只用新版 `Win64/ue4ss/Mods/RSGMapLink/Scripts` 覆盖游戏中相同目录的三个 Lua 文件，保留原有加载器及其他 Mod。两个版本的管理器不要同时运行。

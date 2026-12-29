@@ -84,7 +84,7 @@
                     <div class="trail-links">
                         @if (canSend && (hit.Quest == null || hit.Missing) && plan?.Blocked == null && (next != null || MapLink.Supported(hit)))
                         {
-                            <button class="track-on-map" title="需要游戏端地图联动插件。切回游戏看右上角小地图。"
+                            <button class="track-on-map" title="需要游戏端地图联动插件。切回游戏看右上角小地图及下方任务栏（F7收起/展开，F8高亮下一步）。"
                                     disabled="@tracking" @onclick="() => Track.InvokeAsync(hit)">
                                 @(tracking ? "追踪中" : next != null ? $"先导航到{next.Title}" : !MapLink.CanRoute(hit) ? "仅同步解谜提示" : Link!.Active ? "改为追踪此处" : "在游戏地图追踪")
                             </button>
@@ -139,7 +139,7 @@
                 {
                     <h3>在哪里拿</h3>
                     <p class="trail-instructions">@pickup.Hint</p>
-                    @if (pickup.Steps != null) { <p class="trail-muted">游戏中按 F8 切换分步提示。</p> }
+                    @if (pickup.Steps != null) { <p class="trail-muted">游戏中会在小地图下方任务栏完整显示分步指引，按 F7 收起/展开，按 F8 高亮下一步。</p> }
                     var uses = Index.Uses(pickup).ToList();
                     @if (uses.Count > 0)
                     {

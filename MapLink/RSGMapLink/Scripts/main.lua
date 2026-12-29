@@ -141,21 +141,49 @@ local function door(pc,zone,step,player)
     return best
 end
 
+local compactPanel=false
 local function plan(request,pc,zone,key)
     local kind,step=Route.step(request,zone.ID,zone.NameID:ToString(),zone.Seed)
-    local frame={title=request.title.."  ·  "..request.mode, status=kind,points={},
-        info="目标区域  "..request.goal,tip=request.hint}
-    if kind=="puzzle" then return frame end
+    local questTitle=(request.quest and request.quest.title~="" and request.quest.title) or request.title
+    local verb=(request.quest and request.quest.verb~="" and request.quest.verb) or "拾取"
+    local summary=(request.quest and request.quest.summary~="" and request.quest.summary) or nil
+    local frame={
+        title=request.title.."  ·  "..request.mode,
+        questTitle=questTitle,
+        targetTitle=request.title,
+        mode=request.mode,
+        status=kind,
+        points={},
+        info="目标区域  "..request.goal,
+        tip=request.hint,
+        warns=request.warns or {},
+        stages=request.stages or {},
+        steps=request.hints or {},
+        stepIndex=1,
+        compactMode=compactPanel,
+        showSteps=false
+    }
+    if kind=="puzzle" then
+        frame.actionHeadline="解谜："..request.title.."（"..request.goal.."）"
+        frame.actionDetail=summary or request.hint
+        frame.showSteps=true
+        return frame
+    end
     if kind=="world" then
         frame.compact="世界不符，请核对角色或模式"
         frame.info="当前世界不匹配，已隐藏旧标记"
         frame.tip="请在管理器中核对角色和模式"
+        frame.actionHeadline="世界不符：请核对角色或战役/冒险模式"
+        frame.actionDetail="当前所在世界与追踪目标不一致，已隐藏地图标记"
         return frame
     end
     if kind=="travel" then
         frame.compact="先前往  "..Route.short(request.start,8)
         frame.info="先前往  "..request.start
         frame.tip="在世界之石传送，再打开地图查看下一段"
+        frame.actionHeadline="传送：在世界之石前往「"..request.start.."」"
+        frame.actionDetail="最终目标位置："..request.goal.."（传送后自动切换过图指引）"
+        frame.entranceTip=request.entrance
         return frame
     end
     local player=Route.vec(pc.Pawn:K2_GetActorLocation())
@@ -164,18 +192,25 @@ local function plan(request,pc,zone,key)
     if kind=="door" then
         frame.info=step.kind.."入口  "..step.nextName
         frame.tip=step.path
+        frame.routeChain=step.path
+        frame.entranceTip=request.entrance
         local choice=door(pc,zone,step,player)
         frame.label=step.nextName
         if not choice then
             frame.status="missing"
             frame.compact="前往  "..Route.short(step.nextName,8)
+            frame.actionHeadline="过图：前往「"..step.nextName.."」（入口尚未加载）"
+            frame.actionDetail="过图路线："..step.path
             return frame
         end
         frame.pin,points=choice.pin,choice.points
     else
         frame.status="area"
+        frame.showSteps=true
         frame.compact="已到达  "..Route.short(step.name,8)
         frame.info="已到"..step.name.."  ·  请按提示查找"
+        frame.actionHeadline=summary and (verb.."："..summary) or (verb.."「"..request.title.."」（已在"..step.name.."）")
+        frame.actionDetail="已抵达目标区域「"..step.name.."」，请按下方步骤完成"
         if kind~="item" then return frame end
         frame.pin=pickup(zone,request.item,player)
         frame.compact=request.item=="Ring_RallyBand" and "树根回跳木架找杰克" or Route.short(request.hint,12)
@@ -187,12 +222,20 @@ local function plan(request,pc,zone,key)
     frame.shortName=frame.label
     local dz=(frame.pin.Z-player.Z)/100
     local distance=math.floor(Route.dist(player,frame.pin)/100+0.5)
+    local distText=Route.distanceText(player,frame.pin)
     frame.label=Route.short(frame.label,10).."  "..distance.."m"
     if math.abs(dz)>=1.8 then frame.label=frame.label..(dz>0 and "  高" or "  低")..math.floor(math.abs(dz)+.5).."m" end
     if #points>=2 then
         frame.points=points
         frame.status=kind
         frame.info=frame.info.."  ·  沿蓝线前往金色标记"
+        if kind=="door" then
+            frame.actionHeadline="过图：沿蓝线穿"..step.kind.."门进「"..step.nextName.."」 · "..distText
+            frame.actionDetail="过图路线："..step.path
+        else
+            frame.actionHeadline=verb.."「"..request.title.."」 · "..distText.."（沿蓝线前往）"
+            frame.actionDetail="已在「"..step.name.."」，沿小地图蓝线直达金标"
+        end
     else
         -- Keep the real loot pin for pickup detection, even when the next step
         -- is a ladder. An unreachable path must never look like a way through a wall.
@@ -201,9 +244,24 @@ local function plan(request,pc,zone,key)
             frame.points=frame.via.points
             frame.status=kind.."_partial"
             frame.info=frame.via.action.."  ·  蓝标是梯子，金标是目标"
+            local viaMeters=math.floor(Route.dist(player,frame.via.entry)/100+0.5)
+            if kind=="door" then
+                frame.actionHeadline=frame.via.action.."（蓝标 "..viaMeters.."m）→ 进「"..step.nextName.."」 · "..distText
+                frame.actionDetail="先爬蓝标梯子换层 · 过图路线："..step.path
+            else
+                frame.actionHeadline=frame.via.action.."（蓝标 "..viaMeters.."m）→ "..verb.."「"..request.title.."」 · "..distText
+                frame.actionDetail="蓝标为可通行梯子，换层后自动重算到金标的蓝线"
+            end
         else
             frame.status=kind.."_pin"
             frame.info="仅标位置  ·  请找楼梯、暗门或落差入口"
+            if kind=="door" then
+                frame.actionHeadline="过图：向金标找"..step.kind.."门进「"..step.nextName.."」 · "..distText
+                frame.actionDetail="过图路线："..step.path.."（蓝线中断，留意楼梯或暗道）"
+            else
+                frame.actionHeadline="仅定位·"..verb.."「"..request.title.."」 · "..distText
+                frame.actionDetail="金标已定位但无法直走，请按下方走法绕行/找梯子/假墙"
+            end
         end
     end
     return frame
@@ -219,6 +277,8 @@ local function applyHint()
     if hintIndex>#request.hints then hintIndex=1 end
     local step=request.hints[hintIndex]
     local index=hintIndex.."/"..#request.hints
+    frame.stepIndex=hintIndex
+    frame.showSteps=true
     frame.hintLine=index.."  "..step.short
     frame.tip=step.text
     local action=frame.via and frame.via.action or frame.status=="item_pin" and "仅标位置" or "提示"
@@ -229,13 +289,21 @@ local function applyHint()
     end
 end
 -- The keybind changes only a Lua cursor; all widget work happens on the game thread.
-if RegisterKeyBind and Key and Key.F8 then
-    RegisterKeyBind(Key.F8,function()
-        if request and frame and frame.canHint and #request.hints>0 then
-            hintIndex=hintIndex%#request.hints+1
-            applyHint()
-        end
-    end)
+if RegisterKeyBind and Key then
+    if Key.F8 then
+        RegisterKeyBind(Key.F8,function()
+            if request and frame and frame.canHint and #request.hints>0 then
+                hintIndex=hintIndex%#request.hints+1
+                applyHint()
+            end
+        end)
+    end
+    if Key.F7 then
+        RegisterKeyBind(Key.F7,function()
+            compactPanel=not compactPanel
+            if frame then frame.compactMode=compactPanel end
+        end)
+    end
 end
 local function wasFinished(session)
     local f=io.open(dir.."status.tsv","rb")
@@ -298,6 +366,7 @@ local function tick()
         lastKey,lastPlan,ticks=key,os.time(),0
     end
     if missingSince then View.clear(); return end
+    frame.compactMode=compactPanel
     local status
     if full then status=View.draw(model,mm.CameraSceneComponent,frame)
     else status=View.mini(model,mm.CameraSceneComponent,frame,player) end
@@ -324,4 +393,4 @@ end)
 LoopInGameThreadWithDelay(33,function()
     if request and frame and os.time()>=delay then update() end
 end)
-print("[RSGMapLink] Listening for local targets (2.0.4-preview.2.1)\n")
+print("[RSGMapLink] Listening for local targets (2.0.4-preview.3 MMO HUD)\n")

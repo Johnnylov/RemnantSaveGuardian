@@ -251,6 +251,13 @@ if (args.Length > 0)
                 var request = File.ReadAllLines(file);
                 Check(bridge.GoalId==shell.Id && bridge.Id==lockbox.Id && request[1].Contains("\tQuest_Item_OrnateLockbox\t") &&
                     request[2].Contains("勿开箱"), "Lockbox class and keep-closed hint");
+                Check(request.Any(r => r.StartsWith("quest\t鬼魅甲壳\t拾取\t")), "MMO quest header for Ghost Shell");
+                Check(request.Any(r => r.StartsWith("warn\t") && r.Contains("不开箱")), "MMO missable branch warning");
+                Check(request.Count(r => r.StartsWith("stage\t")) == 4 &&
+                    request.Any(r => r.StartsWith("stage\tactive\t1\t") && r.Contains("华丽锁箱")) &&
+                    request.Any(r => r.StartsWith("stage\ttodo\t2\t") && r.Contains("红鹿魔符")) &&
+                    request.Any(r => r.StartsWith("stage\ttodo\t3\t") && r.Contains("腐烂的塞恩果实")) &&
+                    request.Any(r => r.StartsWith("stage\ttodo\t4\t") && r.Contains("鬼魅甲壳")), "MMO 4-stage Ghost Shell chain");
                 File.WriteAllText(ack,request[0]+"\tcollected\n");
                 bridge.Poll();
                 Check(bridge.Title=="红鹿魔符 → 鬼魅甲壳", "Continue after picking up the lockbox");

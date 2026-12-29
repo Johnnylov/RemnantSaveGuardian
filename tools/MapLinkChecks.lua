@@ -106,4 +106,25 @@ for _,size in ipairs({{1280,720},{1920,1080},{2560,1440},{3440,1440},{3840,2160}
         {x=.75*w,y=100,h=100})
     assert(lx<w*.5 and ly>0)
 end
-print("MapLink protocol, stale data, world identity, Unicode, projection, clipping, labels and edges OK.")
+-- Verify MMO quest-chain protocol rows and zero-truncation CJK wrapping
+local mmoPacket="RSG1\t100\t"..session.."\n"..
+    "target\t2\tQuest_Item_OrnateLockbox\t华丽锁箱\t红寡妇王庭\t冒险\t红寡妇王庭\t从左楼下积水层\n"..
+    "hint\t勿开箱 · 进左楼\t从红寡妇王庭入口进入左侧建筑，沿楼梯向下，跳到积水层。\n"..
+    "quest\t鬼魅甲壳\t拾取\t在红寡妇王庭拾取华丽锁箱（勿开箱）\n"..
+    "warn\t切勿用钥匙开锁箱！保留完整锁箱回红王座交给女皇。\n"..
+    "stage\tactive\t1\t拾取「华丽锁箱」（勿开箱）\t红寡妇王庭\n"..
+    "stage\ttodo\t2\t交完整锁箱换「红鹿魔符」\t红王座\n"..
+    "entrance\t从海岸起点走时先穿过棉花炉。\n"..
+    "zone\t2\tWidowsCourt\t987\t红寡妇王庭\t\t\t\t\t\t红寡妇王庭\nend\n"
+local mmo=assert(Route.parse(mmoPacket,100))
+assert(mmo.quest and mmo.quest.title=="鬼魅甲壳" and mmo.quest.verb=="拾取")
+assert(#mmo.warns==1 and mmo.warns[1]:find("切勿用钥匙开锁箱",1,true))
+assert(#mmo.stages==2 and mmo.stages[1].state=="active" and mmo.stages[2].place=="红王座")
+assert(mmo.entrance and mmo.entrance:find("棉花炉",1,true))
+assert(not Route.parse(mmoPacket:gsub("stage\tactive","stage\tbadstate"),100))
+local longText="从红寡妇王庭入口进入左侧建筑，沿楼梯向下跳到积水层，找到稀有宝箱后穿过旁边假墙进电梯间。"
+local wrapped=Route.wrap(longText,24)
+assert(#wrapped>=3 and table.concat(wrapped)==longText,"Route.wrap must never drop characters")
+assert(Route.distanceText(zero,{X=4200,Y=0,Z=600})=="42m · 高6m")
+assert(Route.distanceText(zero,{X=1500,Y=0,Z=0})=="15m · 同层")
+print("MapLink protocol, stale data, world identity, Unicode, MMO quest chain, CJK wrap, projection, clipping, labels and edges OK.")
